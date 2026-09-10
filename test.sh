@@ -50,5 +50,24 @@ fi
 echo "==> Browser checks"
 npx playwright test --config tests/e2e/playwright.config.mjs
 
+# The same site, built as if it were served from a subdirectory — which is what
+# GitHub Pages does for a project site, and what the deploy actually passes
+# through --baseURL. It is a separate pass because a whole class of bug is
+# invisible at the root: `relURL` leaves a LEADING SLASH alone, so every
+# hand-written "/downloads/" link worked locally and 404'd on the deploy. The
+# first push to the payara org repo failed on exactly that.
+echo "==> Checking links again, as a project site"
+rm -rf public resources
+hugo --gc --minify --baseURL "https://example.github.io/project-path/" >/dev/null
+npx -y pagefind@1 --site public >/dev/null
+node tests/links.mjs
+SITE_PORT=8124 npx playwright test --config tests/e2e/playwright.config.mjs --grep "renders|social card|index exists"
+
+# Leave public/ as the real build rather than the rehearsal.
+echo "==> Rebuilding"
+rm -rf public resources
+hugo --gc --minify >/dev/null
+npx -y pagefind@1 --site public >/dev/null
+
 echo
 echo "All checks passed."
