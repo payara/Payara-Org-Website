@@ -19,10 +19,10 @@
       releases, in the open, free to use.
     </p>
     <div class="btn-row">
-      <a class="btn btn--primary" href="{{ "/downloads/" | relURL }}">
+      <a class="btn btn--primary" href="{{ "downloads/" | relURL }}">
         {{ partial "icon.html" "download" }} Download {{ $rel.version }}
       </a>
-      <a class="btn btn--on-dark" href="{{ "/get-started/" | relURL }}">Get started in five minutes</a>
+      <a class="btn btn--on-dark" href="{{ "get-started/" | relURL }}">Get started in five minutes</a>
     </div>
     <p class="hero__meta">
       <span>Runs on <strong>{{ $rel.javaVersions }}</strong></span>
@@ -91,7 +91,7 @@
           <li>Domains, node clusters and session replication</li>
           <li>Full platform or Web Profile</li>
         </ul>
-        <a class="link-arrow" href="{{ "/runtimes/payara-server/" | relURL }}">About Payara Server Community</a>
+        <a class="link-arrow" href="{{ "runtimes/payara-server/" | relURL }}">About Payara Server Community</a>
       </article>
 
       <article class="card product-card card--link">
@@ -106,7 +106,7 @@
           <li>Auto-clustering over Hazelcast</li>
           <li>Uber-JAR packaging for immutable images</li>
         </ul>
-        <a class="link-arrow" href="{{ "/runtimes/payara-micro/" | relURL }}">About Payara Micro Community</a>
+        <a class="link-arrow" href="{{ "runtimes/payara-micro/" | relURL }}">About Payara Micro Community</a>
       </article>
     </div>
   </div>
@@ -124,8 +124,8 @@
           then open the admin console on port 4848.
         </p>
         <div class="btn-row" style="margin-top:var(--s-6)">
-          <a class="btn btn--on-dark" href="{{ "/get-started/payara-server/" | relURL }}">Full walkthrough</a>
-          <a class="link-arrow" href="{{ "/get-started/payara-micro/" | relURL }}">Or start with Payara Micro</a>
+          <a class="btn btn--on-dark" href="{{ "get-started/payara-server/" | relURL }}">Full walkthrough</a>
+          <a class="link-arrow" href="{{ "get-started/payara-micro/" | relURL }}">Or start with Payara Micro</a>
         </div>
       </div>
       <div class="steps">
@@ -173,7 +173,7 @@
       {{ end }}
     </ul>
     <div class="btn-row" style="margin-top:var(--s-5)">
-      <a class="btn btn--ghost" href="{{ "/documentation/" | relURL }}">All documentation sections</a>
+      <a class="btn btn--ghost" href="{{ "documentation/" | relURL }}">All documentation sections</a>
     </div>
   </div>
 </section>
@@ -187,19 +187,19 @@
       <p>Bugs, patches, questions and monthly meetups. If you fork it and fix it, we will pull it.</p>
     </div>
     <ul class="tiles">
-      <li><a class="tile" href="{{ "/community/contribute/" | relURL }}">
+      <li><a class="tile" href="{{ "community/contribute/" | relURL }}">
         <strong>Contribute code</strong>
         <span>Pull requests, the contributor agreement, and how a change gets merged.</span>
       </a></li>
-      <li><a class="tile" href="{{ "/community/get-help/" | relURL }}">
+      <li><a class="tile" href="{{ "community/get-help/" | relURL }}">
         <strong>Get help</strong>
         <span>The forum, Stack Overflow and GitHub Issues — which one to use, and when.</span>
       </a></li>
-      <li><a class="tile" href="{{ "/community/meetups/" | relURL }}">
+      <li><a class="tile" href="{{ "community/meetups/" | relURL }}">
         <strong>Monthly meetup</strong>
         <span>Release overviews, roadmap updates and panels, online and recorded.</span>
       </a></li>
-      <li><a class="tile" href="{{ "/community/java-user-groups/" | relURL }}">
+      <li><a class="tile" href="{{ "community/java-user-groups/" | relURL }}">
         <strong>Java User Groups</strong>
         <span>Speakers, workshops, sponsorship and swag for your local JUG.</span>
       </a></li>
@@ -225,7 +225,7 @@
           <li>Community support on the forum and GitHub</li>
           <li>Each release is superseded by the next</li>
         </ul>
-        <a class="btn btn--primary btn--sm" href="{{ "/downloads/" | relURL }}">Download {{ $rel.version }}</a>
+        <a class="btn btn--primary btn--sm" href="{{ "downloads/" | relURL }}">Download {{ $rel.version }}</a>
       </div>
       <div class="compare__col">
         <p class="compare__for">You are in production</p>
@@ -236,7 +236,7 @@
           <li>Patches and CVE fixes without a version jump</li>
           <li>24/7 support from Azul's Java engineers</li>
         </ul>
-        <a class="btn btn--ghost btn--sm" href="{{ "/runtimes/production/" | relURL }}">Compare in full</a>
+        <a class="btn btn--ghost btn--sm" href="{{ "runtimes/production/" | relURL }}">Compare in full</a>
       </div>
     </div>
   </div>
@@ -254,7 +254,7 @@
       {{ range first 3 . }}{{ partial "post-item.html" . }}{{ end }}
     </ul>
     <div class="btn-row" style="margin-top:var(--s-5)">
-      <a class="btn btn--ghost" href="{{ "/blog/" | relURL }}">All posts</a>
+      <a class="btn btn--ghost" href="{{ "blog/" | relURL }}">All posts</a>
     </div>
   </div>
 </section>

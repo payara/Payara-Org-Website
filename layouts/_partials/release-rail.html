@@ -21,7 +21,7 @@
     <div class="rail__track">
       {{ range first 6 (sort $train "sortKey" "desc") }}
         <a class="rail__stop{{ if eq .version $rel.version }} rail__stop--now{{ end }}"
-           href="{{ "/releases/" | relURL }}#{{ anchorize .version }}">
+           href="{{ "releases/" | relURL }}#{{ anchorize .version }}">
           <span class="rail__month">{{ .month }}</span>
           <span class="rail__version">{{ .version }}</span>
           <span class="rail__note">
@@ -30,7 +30,7 @@
           </span>
         </a>
       {{ end }}
-      <a class="rail__tail" href="{{ "/releases/" | relURL }}">all {{ len $train }} releases →</a>
+      <a class="rail__tail" href="{{ "releases/" | relURL }}">all {{ len $train }} releases →</a>
     </div>
   </div>
 </div>

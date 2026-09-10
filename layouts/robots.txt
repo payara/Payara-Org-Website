@@ -1,0 +1,7 @@
+{{- /* A template, not a static file: the sitemap URL has to follow the real
+       baseURL. Hard-coded, it pointed at payara.org from a build deployed to
+       payara.github.io, telling crawlers to index a site this build is not. */ -}}
+User-agent: *
+Allow: /
+
+Sitemap: {{ "sitemap.xml" | absURL }}

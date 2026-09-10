@@ -11,7 +11,9 @@ test('the index exists and the page finds things in it', async ({ page, problems
   // Fail loudly when the index is missing rather than reporting "no results":
   // a build that forgot the Pagefind step must not look like a working search
   // that happens to match nothing.
-  const res = await page.request.get('pagefind/pagefind.js');
+  // Relative to the page, so this is the same URL the page itself loads —
+  // on a project site the index sits under the base path.
+  const res = await page.request.get(new URL('pagefind/pagefind.js', page.url()).toString());
   expect(res.status(), 'pagefind.js — did the build run `pagefind --site public`?').toBe(200);
 
   await page.locator('#search-page-input').fill('clustering');
@@ -78,8 +80,11 @@ test('the index records only each page\'s own content', async ({ page }) => {
   // say "reference" and "documentation".
   //
   // So read the fragment the index actually stored and check what is in it.
+  // The import path is read off the page rather than hard-coded: on a project
+  // site the index lives under the base path, so '/pagefind/pagefind.js' is a
+  // different URL from the one the page itself loads.
   const content = await page.evaluate(async () => {
-    const pagefind = await import('/pagefind/pagefind.js');
+    const pagefind = await import(new URL('pagefind/pagefind.js', document.baseURI).href);
     const search = await pagefind.search('asadmin');
     const first = await search.results[0].data();
     return first.content;

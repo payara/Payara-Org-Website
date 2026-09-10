@@ -13,7 +13,7 @@
 {{- $label := "Search" -}}
 {{- if reflect.IsMap . }}{{ with .label }}{{ $label = . }}{{ end }}{{ end -}}
 <form class="site-search" role="search" aria-label="{{ $label }}"
-      action="{{ "/search/" | relURL }}" data-search>
+      action="{{ "search/" | relURL }}" data-search>
   <label>
     <span class="visually-hidden">Search payara.org</span>
     <input type="search" name="q" placeholder="Search" autocomplete="off">

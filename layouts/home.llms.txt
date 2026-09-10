@@ -36,8 +36,8 @@ Nexus repository, and the same coordinates are available to Maven and Gradle.
 {{ end -}}
 {{ end -}}
 - [Release notes for {{ $rel.version }}]({{ $rel.releaseNotes }}): the complete list of fixes and changes
-- [Docker images]({{ "/downloads/docker/" | absURL }}): official container images for both runtimes, tagged `{{ $rel.version }}-{{ $rel.dockerJdk }}`
-- [Maven and Gradle]({{ "/downloads/maven/" | absURL }}): the repository, the plugins and the coordinates
+- [Docker images]({{ "downloads/docker/" | absURL }}): official container images for both runtimes, tagged `{{ $rel.version }}-{{ $rel.dockerJdk }}`
+- [Maven and Gradle]({{ "downloads/maven/" | absURL }}): the repository, the plugins and the coordinates
 
 ## Pages on this site
 

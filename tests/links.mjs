@@ -23,7 +23,7 @@
  */
 import { readdirSync, statSync, existsSync, readFileSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
-import { PUBLIC_DIR, ROOT } from './e2e/site.mjs';
+import { PUBLIC_DIR, ROOT, basePath } from './e2e/site.mjs';
 
 const remote = process.argv.includes('--remote');
 const failures = [];
@@ -39,11 +39,40 @@ function htmlFiles(dir, out = []) {
   return out;
 }
 
-/** Does a site-relative href resolve to something on disk? */
+// Where the site is addressed from, read from the home page's own canonical.
+// "/" for a production build, "/Payara-Org-Website/" for a GitHub Pages project
+// build — the workflow passes whichever through --baseURL.
+const base = basePath();
+
+/**
+ * Does a site-relative href resolve to something on disk?
+ *
+ * The base path has to come off first. public/ IS the base-path root, so a
+ * project build's "/Payara-Org-Website/downloads/" lives at
+ * public/downloads/ — resolving it verbatim looks for
+ * public/Payara-Org-Website/downloads/ and reports every internal link on the
+ * site as dead. That is precisely what it did on the first push to the payara
+ * org repo: 340 "dead" links, all of them fine.
+ */
 function resolves(href) {
-  const clean = href.split('#')[0].split('?')[0];
+  let clean = href.split('#')[0].split('?')[0];
   if (!clean) return true;
-  const p = join(PUBLIC_DIR, clean.replace(/^\//, ''));
+
+  if (clean.startsWith('/')) {
+    if (base === '/') {
+      clean = clean.slice(1);
+    } else if (clean === base || clean === base.slice(0, -1)) {
+      clean = '';
+    } else if (clean.startsWith(base)) {
+      clean = clean.slice(base.length);
+    } else {
+      // A site-absolute link that escapes the base path can never resolve on
+      // Pages, and is worth reporting rather than quietly stripping.
+      return false;
+    }
+  }
+
+  const p = join(PUBLIC_DIR, clean);
   return existsSync(p) || existsSync(join(p, 'index.html')) || existsSync(`${p}.html`);
 }
 

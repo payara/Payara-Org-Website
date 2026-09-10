@@ -10,7 +10,8 @@
     <div class="btn-row">
       {{ range $i, $a := . }}
       {{ $label := replace $a.label "VERSION" hugo.Data.release.version }}
-      <a class="btn {{ if eq $i 0 }}btn--primary{{ else }}btn--on-dark{{ end }}" href="{{ $a.url }}" {{ partial "link-attrs.html" $a.url }}>{{ $label }}</a>
+      {{ $href := partial "site-url.html" $a.url }}
+      <a class="btn {{ if eq $i 0 }}btn--primary{{ else }}btn--on-dark{{ end }}" href="{{ $href }}" {{ partial "link-attrs.html" $a.url }}>{{ $label }}</a>
       {{ end }}
     </div>
     {{ end }}
