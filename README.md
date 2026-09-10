@@ -175,6 +175,13 @@ Three layers, in increasing cost:
    `data/` actually answer.
 3. **`tests/e2e/`** — Playwright over the built output, at 1440×900 and on a
    phone viewport. See [tests/e2e/README.md](tests/e2e/README.md).
+4. **The same checks again, against a build served from a subdirectory.** This
+   is not paranoia — a whole class of bug is invisible at the root. `relURL`
+   treats a **leading slash** as "already absolute" and returns the path
+   untouched, so every hand-written `"/downloads/" | relURL` worked locally and
+   404'd on the deploy, and `url("/fonts/…")` in the stylesheet meant no font
+   loaded at all. The first push to the payara org repo failed on the first of
+   those; the subdirectory pass found the second.
 
 `tests/links.mjs` also checks that every `## ` heading in a content file appears
 as a heading in the built page. A page can lose a whole section and still build,
@@ -194,6 +201,23 @@ The `--remote` half exists for a specific escape: a download button was built by
 extrapolating `payara-ml-web` from `payara-ml`, and the real artifact is
 `payara-web-ml`. It was a valid-looking link to a 404, and only asking nexus
 could have found it.
+
+### Linking, at any base path
+
+GitHub Pages serves a project site from `/<repo>/`, and the workflow passes
+that through `--baseURL`. Three rules keep links working there:
+
+- **Never write a leading slash into `relURL` or `absURL`.** Hugo reads it as
+  "already absolute" and skips the base path — `{{ "/x" | relURL }}` gives
+  `/x`, while `{{ "x" | relURL }}` gives `/<repo>/x`. Prefer a page's own
+  `.RelPermalink` and `.Permalink` where there is one.
+- **Content and front matter may write plain paths** — `/downloads/`,
+  `/downloads/#micro`. `layouts/_partials/site-url.html` strips the slash and
+  runs them through `relURL`; the markdown link render hook and the page-head
+  actions both call it, so prose stays readable.
+- **CSS asset paths are relative to the stylesheet**, not the site root. The
+  sheet is published at `<base>/css/…`, so `url("../fonts/x.woff2")` resolves
+  correctly at any base path.
 
 ## Search
 

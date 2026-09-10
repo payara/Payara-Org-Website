@@ -35,11 +35,16 @@ test.describe('every page', () => {
 
 test.describe('aliases', () => {
   for (const path of aliases) {
-    test(`/${path} redirects`, async ({ page }) => {
+    test(`/${path} redirects`, async ({ page, baseURL }) => {
+      const from = new URL(path, baseURL).pathname;
       await page.goto(path);
       // A meta-refresh alias lands somewhere else, and that somewhere must be
       // a real page rather than the 404.
-      await page.waitForURL((u) => !u.pathname.endsWith(`/${path}`), { timeout: 10_000 });
+      //
+      // Compared as whole paths, not suffixes: /documentation/ redirects to
+      // /get-started/documentation/, which still ENDS WITH the alias — so a
+      // suffix test waited for a change that had already happened.
+      await page.waitForURL((u) => u.pathname !== from, { timeout: 10_000 });
       await expect(page.locator('h1')).toHaveCount(1);
       expect(page.url()).not.toContain('404');
     });

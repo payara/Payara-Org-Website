@@ -2,9 +2,14 @@
 {{ partial "page-head.html" . }}
 {{ partial "page-art.html" . }}
 
-{{/* The three routes come first: this page's job is to hand the reader off to
-     the right walkthrough, so the hand-off is the largest thing on it. */}}
-{{ with .Pages }}
+{{/* The routes come first: this page's job is to hand the reader off to the
+     right walkthrough, so the hand-off is the largest thing on it.
+
+     Filtered on `route_for` rather than taken from every child page — the
+     section also holds Documentation, which is a destination in the menu but
+     not one of the three ways in, and as a route card it rendered with empty
+     fields. */}}
+{{ with where .Pages "Params.route_for" "!=" nil }}
 <section class="band">
   <div class="wrap">
     <ul class="routes">
@@ -27,14 +32,29 @@
 
 {{ with .Content }}
 <section class="band band--warm">
-  <div class="wrap"><div class="prose">{{ . }}</div></div>
+  <div class="wrap">
+    {{/* The prose sits below the route cards, so the table of contents is
+         beside "What you need first" rather than at the top of the page —
+         which is where the sections it lists actually begin. */}}
+    {{ if partial "wants-toc.html" $ }}
+    <div class="with-toc">
+      <div class="prose" style="max-width:none">{{ . }}</div>
+      <nav class="toc" aria-label="On this page">
+        <strong>On this page</strong>
+        {{ $.TableOfContents }}
+      </nav>
+    </div>
+    {{ else }}
+    <div class="prose">{{ . }}</div>
+    {{ end }}
+  </div>
 </section>
 {{ end }}
 
 <section class="band band--tight">
   <div class="wrap">
     <div class="grid grid--3">
-      <a class="card card--link" href="{{ "documentation/" | relURL }}">
+      <a class="card card--link" href="{{ (site.GetPage "/get-started/documentation").RelPermalink }}">
         <p class="card__kicker">Reference</p>
         <h3>Documentation</h3>
         <p>Every configuration option for both runtimes, the Jakarta EE and MicroProfile APIs, and the tooling.</p>

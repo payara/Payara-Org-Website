@@ -2,7 +2,7 @@
  * The table of contents marks the section being read. It is driven by scroll
  * position, so nothing about it is visible in the built HTML.
  */
-import { test, expect } from './fixtures.mjs';
+import { test, expect, pages } from './fixtures.mjs';
 
 test.describe('table of contents', () => {
   test.skip(({ isMobile }) => !!isMobile, 'the sidebar is stacked below 62rem');
@@ -65,11 +65,19 @@ test.describe('table of contents', () => {
       await expect(page.locator('.toc')).toHaveCount(0);
     });
 
-  test('a page without a TOC loads no TOC script', async ({ page }) => {
-    await page.goto('runtimes/');
-    await expect(page.locator('.toc')).toHaveCount(0);
-    const scripts = await page.locator('script[src]').evaluateAll(
-      (els) => els.map((e) => e.getAttribute('src')));
-    expect(scripts.some((s) => s.includes('toc'))).toBe(false);
-  });
+  test('the TOC script is loaded on exactly the pages that render one',
+    async ({ page }) => {
+      // The invariant rather than one example. baseof.html and the layouts ask
+      // the same partial, but a layout that renders no TOC while its content
+      // has three sections still pulled the script in — which is how
+      // /get-started/ ended up loading it with nothing to drive.
+      for (const path of pages) {
+        await page.goto(path);
+        const hasToc = (await page.locator('.toc').count()) > 0;
+        const hasScript = (await page.locator('script[src]').evaluateAll(
+          (els) => els.map((e) => e.getAttribute('src')))).some((s) => s.includes('toc'));
+        expect(hasScript, `/${path} — TOC ${hasToc ? 'rendered' : 'absent'} ` +
+          `but script ${hasScript ? 'loaded' : 'absent'}`).toBe(hasToc);
+      }
+    });
 });

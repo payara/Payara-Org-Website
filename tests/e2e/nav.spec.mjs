@@ -145,3 +145,38 @@ test.describe('breadcrumbs', () => {
     expect(labels.join(' ')).not.toMatch(/2026/);
   });
 });
+
+test.describe('menu coverage', () => {
+  test.skip(({ isMobile }) => !!isMobile, 'the same menu, checked once');
+
+  test('every destination a reader would scan for is reachable from the menu',
+    async ({ page }) => {
+      // Reachable from the menu, at any level — /documentation/ is a child of
+      // Get started, not a top-level item, because the nav already carries six
+      // groups. It shipped with no menu entry at all: a footer link and a
+      // couple of cards, on a site whose readers are developers, for whom
+      // documentation is one of the first things they look for.
+      await page.goto('');
+      const hrefs = await page.locator('.masthead__list a').evaluateAll(
+        (els) => els.map((e) => e.getAttribute('href')));
+
+      for (const path of ['/downloads/', '/runtimes/', '/get-started/',
+                          '/get-started/documentation/', '/releases/',
+                          '/community/', '/blog/']) {
+        expect(hrefs.some((h) => h && h.endsWith(path)),
+          `${path} is not in the main menu`).toBe(true);
+      }
+    });
+
+  test('every menu link resolves', async ({ page }) => {
+    await page.goto('');
+    const hrefs = await page.locator('.masthead__list a').evaluateAll(
+      (els) => els.map((e) => e.getAttribute('href')).filter((h) => h && !h.startsWith('http')));
+
+    // Deduplicated: a parent and the child that repeats it share a URL.
+    for (const href of [...new Set(hrefs)]) {
+      const res = await page.request.get(href);
+      expect(res.status(), `menu link ${href}`).toBe(200);
+    }
+  });
+});

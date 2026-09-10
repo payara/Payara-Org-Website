@@ -1,73 +1,61 @@
 #!/usr/bin/env bash
 #
-# The gate. Runs against the public/ directory that is about to become the
-# deploy, so a broken build stops here rather than after it has replaced the
-# live site.
+# The gate. Runs against a build of its own, so it can run while `hugo server`
+# is up and you keep reviewing in the browser.
 #
-# Three checks, in increasing cost:
-#   1. Hugo builds, and Pagefind indexes the result.
-#   2. Every internal link resolves, every external link opens in a new tab,
-#      and every URL in data/ answers. --remote is what catches a download
-#      button pointing at an artifact that does not exist.
-#   3. The browser half: search, the menus, the table of contents — all of
-#      which fail silently, with a 200 and a full-looking page.
+# THAT SEPARATION IS THE POINT. `hugo server` continuously rewrites public/
+# with livereload-injected copies — all 27 pages, within seconds of starting —
+# so a gate that graded public/ was grading whichever process wrote last. It
+# produced a page with a half-rendered shortcode and a missing section once,
+# and cost an hour of debugging a shortcode that was fine. The gate now builds
+# into .gate/ and never touches public/.
 #
-# Usage: ./test.sh [--fast]     --fast skips the network half of the links check
+#   ./test.sh            build, index, links, browser checks, then the same as
+#                        a project site served from a subdirectory
+#   ./test.sh --fast     skip the network half of the links check
+#
+# CI does not need any of this: it has no dev server, and builds public/
+# directly with the real Pages base URL.
 set -euo pipefail
 cd "$(dirname "$0")"
 
 FAST=""
 [[ "${1:-}" == "--fast" ]] && FAST=1
 
-# A running `hugo server` keeps REWRITING public/ with livereload-injected
-# copies, so cleaning first is not enough — it would race this build and the
-# checks would grade its output. Refuse rather than kill it: the server is
-# somebody's open browser tab, and stopping it silently is worse than saying so.
-if pgrep -f 'hugo server' >/dev/null 2>&1; then
-  echo "A 'hugo server' is running, and it writes into public/ — this build would" >&2
-  echo "race it and the checks would grade the server's output instead." >&2
-  echo >&2
-  echo "  pkill -f 'hugo server'   then re-run ./test.sh" >&2
-  exit 1
-fi
+GATE_DIR="${GATE_DIR:-.gate}"
+# Both the link checker and the Playwright harness read SITE_DIR (see
+# tests/e2e/site.mjs), so one variable points all of it at the same build.
+export SITE_DIR="$GATE_DIR"
 
-# From scratch, always: a stale directory from an earlier layout keeps serving
-# pages that no longer have a source.
-echo "==> Building"
-rm -rf public resources
-hugo --gc --minify
+links() {
+  if [[ -n "$FAST" ]]; then node tests/links.mjs; else node tests/links.mjs --remote; fi
+}
 
-echo "==> Building the search index"
-npx -y pagefind@1 --site public
+build() {
+  rm -rf "$GATE_DIR"
+  hugo --gc --minify --destination "$GATE_DIR" ${1:+--baseURL "$1"} >/dev/null
+  npx -y pagefind@1 --site "$GATE_DIR" >/dev/null
+}
+
+echo "==> Building into $GATE_DIR"
+build
 
 echo "==> Checking links"
-if [[ -n "$FAST" ]]; then
-  node tests/links.mjs
-else
-  node tests/links.mjs --remote
-fi
+links
 
 echo "==> Browser checks"
 npx playwright test --config tests/e2e/playwright.config.mjs
 
-# The same site, built as if it were served from a subdirectory — which is what
-# GitHub Pages does for a project site, and what the deploy actually passes
-# through --baseURL. It is a separate pass because a whole class of bug is
-# invisible at the root: `relURL` leaves a LEADING SLASH alone, so every
-# hand-written "/downloads/" link worked locally and 404'd on the deploy. The
-# first push to the payara org repo failed on exactly that.
-echo "==> Checking links again, as a project site"
-rm -rf public resources
-hugo --gc --minify --baseURL "https://example.github.io/project-path/" >/dev/null
-npx -y pagefind@1 --site public >/dev/null
-node tests/links.mjs
-SITE_PORT=8124 npx playwright test --config tests/e2e/playwright.config.mjs --grep "renders|social card|index exists"
-
-# Leave public/ as the real build rather than the rehearsal.
-echo "==> Rebuilding"
-rm -rf public resources
-hugo --gc --minify >/dev/null
-npx -y pagefind@1 --site public >/dev/null
+# The same site as if it were served from a subdirectory, which is what GitHub
+# Pages does for a project site. A separate pass because a whole class of bug
+# is invisible at the root: `relURL` leaves a LEADING SLASH alone, so every
+# hand-written "/downloads/" link worked locally and 404'd on the deploy, and
+# url("/fonts/…") in the stylesheet meant no font loaded at all.
+echo "==> Again, as a project site under a subdirectory"
+build "https://example.github.io/project-path/"
+links
+SITE_PORT=8124 npx playwright test --config tests/e2e/playwright.config.mjs \
+  --grep "renders|social card|index exists"
 
 echo
-echo "All checks passed."
+echo "All checks passed. public/ untouched — your hugo server is fine."

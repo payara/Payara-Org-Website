@@ -32,6 +32,21 @@ test('every page declares a social card that actually exists', async ({ page }) 
   }
 });
 
+// Every artwork check scrolls the image into view before asking whether it
+// loaded. All of these carry loading="lazy", and an unloaded lazy image has
+// naturalWidth 0 — which is correct behaviour, not a broken file. Today each
+// one happens to sit near the top of its page; the day one moves below the
+// fold, the assertion would start failing on a perfectly good image.
+async function loaded(locator) {
+  await locator.scrollIntoViewIfNeeded();
+  await expect(locator).toBeVisible();
+  await locator.evaluate((img) => img.complete || new Promise((r) => {
+    img.addEventListener('load', r, { once: true });
+    img.addEventListener('error', r, { once: true });
+  }));
+  return locator.evaluate((img) => img.naturalWidth);
+}
+
 test('the release announcement art is on the pages about the release', async ({ page }) => {
   await page.goto('downloads/');
   const art = page.locator('.release-art');
@@ -39,14 +54,13 @@ test('the release announcement art is on the pages about the release', async ({ 
   // A decorative image with no alt is fine; this one carries the release name,
   // so it has to say it.
   await expect(art).toHaveAttribute('alt', /new release/i);
-  expect(await art.evaluate((i) => i.naturalWidth)).toBeGreaterThan(0);
+  expect(await loaded(art)).toBeGreaterThan(0);
 });
 
 test('a post with artwork shows it, and one without renders no empty slot', async ({ page }) => {
   await page.goto('blog/payara-community-7-2026-8/');
   const art = page.locator('.post-art img');
-  await expect(art).toBeVisible();
-  expect(await art.evaluate((i) => i.naturalWidth)).toBeGreaterThan(0);
+  expect(await loaded(art)).toBeGreaterThan(0);
   // Decorative: the headline above it already says what it says.
   await expect(art).toHaveAttribute('alt', '');
 
@@ -56,14 +70,15 @@ test('a post with artwork shows it, and one without renders no empty slot', asyn
   await page.goto('blog/');
   // One of the three posts has artwork, so exactly one row gets a thumbnail.
   await expect(page.locator('.post-item--art')).toHaveCount(1);
-  await expect(page.locator('.post-item__art img')).toHaveCount(1);
+  const thumb = page.locator('.post-item__art img');
+  await expect(thumb).toHaveCount(1);
+  expect(await loaded(thumb), 'listing thumbnail').toBeGreaterThan(0);
 });
 
 test('page artwork loads on the pages that name it', async ({ page }) => {
   for (const path of ['downloads/docker/', 'get-started/docker/']) {
     await page.goto(path);
     const art = page.locator('.page-art img');
-    await expect(art, `${path} page art`).toBeVisible();
-    expect(await art.evaluate((i) => i.naturalWidth), `${path} loaded`).toBeGreaterThan(0);
+    expect(await loaded(art), `${path} loaded`).toBeGreaterThan(0);
   }
 });

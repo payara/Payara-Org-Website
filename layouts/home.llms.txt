@@ -41,21 +41,36 @@ Nexus repository, and the same coordinates are available to Maven and Gradle.
 
 ## Pages on this site
 
-{{ range site.Menus.main -}}
-{{ if .HasChildren -}}
-{{ range .Children -}}
-{{ with .Page }}- [{{ .Title }}]({{ .Permalink }}){{ with .Description }}: {{ . }}{{ end }}
-{{ end -}}
-{{ end -}}
-{{ else -}}
-{{ with .Page }}- [{{ .Title }}]({{ .Permalink }}){{ with .Description }}: {{ . }}{{ end }}
-{{ end -}}
-{{ end -}}
-{{ end -}}
-{{ with site.GetPage "/documentation" }}- [{{ .Title }}]({{ .Permalink }}): {{ .Description }}
-{{ end -}}
-{{ with site.GetPage "/about" }}- [{{ .Title }}]({{ .Permalink }}): {{ .Description }}
-{{ end }}
+{{/* From the menu, then anything the menu does not reach. The two used to be
+     a menu loop plus a hand-written line per orphan page, which duplicated
+     /about/ the moment it became a Community child and would have duplicated
+     /documentation/ again the moment it joined the nav. */}}
+{{- $seen := slice -}}
+{{- $lines := slice -}}
+{{- range site.Menus.main -}}
+  {{- $entries := cond .HasChildren .Children (slice .) -}}
+  {{- range $entries -}}
+    {{- with .Page -}}
+      {{- if not (in $seen .RelPermalink) -}}
+        {{- $seen = $seen | append .RelPermalink -}}
+        {{- $lines = $lines | append (printf "- [%s](%s)%s" .Title .Permalink (cond (ne .Description "") (printf ": %s" .Description) "")) -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{/* Published pages no menu entry points at. Blog posts have their own section
+     below; the search page is a tool rather than content, and the 404 is not a
+     destination. Both are excluded by path — Hugo gives the 404 the kind
+     "page", so testing .Kind does not catch it. */}}
+{{- range site.RegularPages -}}
+  {{- if and (not (in $seen .RelPermalink))
+             (ne .Section "blog")
+             (not (in (slice "/search/" "/404.html") .RelPermalink)) -}}
+    {{- $seen = $seen | append .RelPermalink -}}
+    {{- $lines = $lines | append (printf "- [%s](%s)%s" .Title .Permalink (cond (ne .Description "") (printf ": %s" .Description) "")) -}}
+  {{- end -}}
+{{- end -}}
+{{ delimit $lines "\n" }}
 
 ## Release history
 

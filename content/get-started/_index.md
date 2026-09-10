@@ -27,3 +27,17 @@ changed.
 
 Applications move between the two runtimes without a rewrite, so this is not a
 decision you are stuck with.
+
+## When a walkthrough runs out
+
+The three above stop at a running application. Everything past that — JVM
+options, security realms, clustering, connection pools, every `asadmin`
+subcommand and every MicroProfile API — is in the
+[reference documentation](/get-started/documentation/), which indexes the
+thirteen sections published at docs.azul.com.
+
+Two more places worth knowing before you need them:
+[Get help](/community/get-help/) for which of the forum, Stack Overflow and
+GitHub Issues fits a given question, and
+[Moving to production](/runtimes/production/) for what changes once the thing
+you built has users who notice an outage.

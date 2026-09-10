@@ -1,5 +1,9 @@
 ---
 title: "Documentation"
+weight: 40
+# It lived at /documentation/ and was deployed there, so the old path keeps
+# working rather than 404ing for anyone who bookmarked or linked it.
+aliases: ["/documentation/"]
 eyebrow: "Reference"
 lede: "The complete reference for both runtimes, the Jakarta EE and MicroProfile APIs, and the tooling around them."
 description: "Reference documentation for Azul Payara Community — Payara Server, Payara Micro, application development, MicroProfile and the ecosystem."

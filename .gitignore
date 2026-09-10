@@ -1,5 +1,8 @@
 # Hugo build output and caches
 /public/
+# test.sh builds here instead of public/, so the gate and a running
+# `hugo server` cannot overwrite each other.
+/.gate/
 /resources/_gen/
 /.hugo_build.lock
 hugo_stats.json
