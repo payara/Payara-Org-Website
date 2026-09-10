@@ -54,8 +54,7 @@ npx playwright test --config tests/e2e/playwright.config.mjs
 echo "==> Again, as a project site under a subdirectory"
 build "https://example.github.io/project-path/"
 links
-SITE_PORT=8124 npx playwright test --config tests/e2e/playwright.config.mjs \
-  --grep "renders|social card|index exists"
+SITE_PORT=8124 npx playwright test --config tests/e2e/playwright.config.mjs
 
 echo
 echo "All checks passed. public/ untouched — your hugo server is fine."

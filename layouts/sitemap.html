@@ -36,7 +36,7 @@
         {{ if and (not (in $listed .RelPermalink))
                   (ne .RelPermalink $.RelPermalink)
                   (ne .Section "blog")
-                  (not (in (slice "/404.html") .RelPermalink)) }}
+                  (not (in (slice "404.md") (string .File.Path))) }}
           {{ $extra = $extra | append . }}
         {{ end }}
       {{ end }}

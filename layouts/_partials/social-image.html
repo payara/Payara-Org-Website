@@ -14,10 +14,13 @@
        One `return`, at the end: Hugo allows exactly one per partial and it has
        to be the last statement, so the result is built into a variable first. */ -}}
 {{- $rel := hugo.Data.release -}}
-{{- $releasePages := slice "/" "/downloads/" "/releases/" -}}
+{{- /* By source file, not by RelPermalink: RelPermalink carries the base path,
+       so on a project site these never matched and the release pages fell back
+       to the generic card with nothing to show it had happened. */ -}}
+{{- $releasePages := slice "_index.md" "downloads/_index.md" "releases/_index.md" -}}
 
 {{- $path := site.Params.socialImage -}}
-{{- if in $releasePages .RelPermalink -}}
+{{- if and .File (in $releasePages (string .File.Path)) -}}
   {{- $path = $rel.artwork -}}
 {{- end -}}
 {{- with .Params.image }}{{ $path = . }}{{ end -}}

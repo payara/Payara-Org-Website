@@ -65,7 +65,7 @@ Nexus repository, and the same coordinates are available to Maven and Gradle.
 {{- range site.RegularPages -}}
   {{- if and (not (in $seen .RelPermalink))
              (ne .Section "blog")
-             (not (in (slice "/search/" "/404.html") .RelPermalink)) -}}
+             (not (in (slice "search.md" "404.md") (string .File.Path))) -}}
     {{- $seen = $seen | append .RelPermalink -}}
     {{- $lines = $lines | append (printf "- [%s](%s)%s" .Title .Permalink (cond (ne .Description "") (printf ": %s" .Description) "")) -}}
   {{- end -}}
