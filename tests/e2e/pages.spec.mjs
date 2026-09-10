@@ -36,28 +36,32 @@ test.describe('every page', () => {
 test.describe('aliases', () => {
   for (const path of aliases) {
     test(`/${path} redirects`, async ({ page, baseURL }) => {
-      // NOT followed. Hugo writes an alias as a meta-refresh to an ABSOLUTE
-      // url built from baseURL — https://payara.org/… — which is right on the
-      // deploy and unreachable here, because the config switches DNS off for
-      // everything but localhost. Following it failed with
-      // ERR_NAME_NOT_RESOLVED, which says nothing about the alias.
+      // Fetched, not navigated to. Hugo writes an alias as a zero-delay
+      // meta-refresh to an ABSOLUTE url built from baseURL —
+      // https://payara.org/… — which is right on the deploy and unreachable
+      // here, because the config switches DNS off for everything but
+      // localhost. In a browser the refresh fires before anything can read
+      // the tag, and the navigation then fails with ERR_NAME_NOT_RESOLVED,
+      // which says nothing at all about the alias.
       //
-      // So read the target and check it, then ask the local server for the
-      // same path. That is the actual claim: the old URL still points at a
-      // page that exists.
-      const res = await page.goto(path);
-      expect(res?.status()).toBe(200);
+      // The claim worth checking needs no browser: the old URL still exists,
+      // and it points at a page that also exists.
+      const res = await page.request.get(path);
+      expect(res.status(), `/${path} is not served`).toBe(200);
 
-      const target = await page.locator('meta[http-equiv="refresh" i]').getAttribute('content');
-      expect(target, `/${path} has no refresh target`).toBeTruthy();
+      const html = await res.text();
+      const meta = html.match(/http-equiv=["']?refresh["']?[^>]*content=["']([^"']+)["']/i)
+                ?? html.match(/content=["']([^"']*url=[^"']+)["'][^>]*http-equiv=["']?refresh/i);
+      expect(meta, `/${path} carries no refresh target`).toBeTruthy();
 
-      const url = new URL(target.replace(/^\s*\d+\s*;\s*url=/i, '').trim());
-      expect(url.pathname, `/${path} redirects to itself`)
+      const target = new URL(meta[1].replace(/^\s*\d+\s*;\s*url=/i, '').trim());
+      expect(target.pathname, `/${path} redirects to itself`)
         .not.toBe(new URL(path, baseURL).pathname);
+      expect(target.pathname).not.toContain('404');
 
-      const landing = await page.request.get(new URL(url.pathname, baseURL).origin + url.pathname);
-      expect(landing.status(), `/${path} lands on ${url.pathname}`).toBe(200);
-      expect(url.pathname).not.toContain('404');
+      // The same path on the local server, which is where it resolves for us.
+      const landing = await page.request.get(new URL(target.pathname, baseURL).href);
+      expect(landing.status(), `/${path} lands on ${target.pathname}`).toBe(200);
     });
   }
 });
