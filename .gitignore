@@ -10,10 +10,11 @@ hugo_stats.json
 # IDE
 /.idea/
 
-# Playwright and the e2e harness
+# Playwright and the e2e harness.
+# package-lock.json is deliberately NOT ignored: `npm ci` refuses to run
+# without it, and actions/setup-node's npm cache needs it to key on.
 /node_modules/
 /test-results/
 /playwright-report/
 /tests/e2e/.pages.json
 /tests/e2e/.pages.json.tmp
-/package-lock.json
