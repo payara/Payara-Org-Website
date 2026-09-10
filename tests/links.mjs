@@ -130,6 +130,32 @@ if (contaminated.length) {
     `grading its output, not the build.`);
 }
 
+/* ----------------------------------------------------------- edit links */
+
+// "Edit it on GitHub" points at a file in this repository, so the path it
+// names has to exist. A wrong prefix or a page whose source moved gives a
+// link that looks fine and lands on GitHub's 404 — and nobody clicks their own
+// edit link often enough to notice.
+//
+// The branch cannot be checked from here; the path can, and the path is what
+// changes when content is reorganised.
+let editLinks = 0;
+for (const file of files) {
+  const html = readFileSync(file, 'utf8');
+  const where = relative(PUBLIC_DIR, file).split(sep).join('/');
+  const m = html.match(/class="?edit-page"?[\s\S]{0,400}?href="?([^"\s>]+)/);
+  if (!m) continue;
+  editLinks += 1;
+
+  const path = m[1].split('/edit/').slice(1).join('/edit/').split('/').slice(1).join('/');
+  if (!path) {
+    failures.push(`${where}: edit link has no file path — ${m[1]}`);
+  } else if (!existsSync(join(ROOT, decodeURIComponent(path)))) {
+    failures.push(`${where}: edit link points at a file that does not exist — ${path}`);
+  }
+}
+console.log(`edit links: ${editLinks} all point at real files`);
+
 /* ---------------------------------------------------- content not truncated */
 
 /** The built page for a content file, or null when it is not published. */

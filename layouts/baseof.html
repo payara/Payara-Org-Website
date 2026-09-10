@@ -32,6 +32,7 @@
         {{- if not $isPager }} data-pagefind-body data-pagefind-filter="section:{{ $section }}"{{ end }}>
     {{ block "main" . }}{{ end }}
   </main>
+  {{ partial "edit-page.html" . }}
   {{ partial "footer.html" . }}
   {{/* Two small scripts, both optional: nothing on the page depends on them. */}}
   {{ $js := slice "js/nav.js" }}

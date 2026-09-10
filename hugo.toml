@@ -53,6 +53,10 @@ summaryLength = 30
   # names one. A lockup-on-gradient banner is right here and wrong at the top
   # of a page, where the masthead already shows the logo.
   socialImage = "artwork/page_header_1.jpg"
+  # Where "Edit it on GitHub" points. The branch is the one Pages deploys from,
+  # so an edit made through that link is an edit to what the site serves.
+  repo = "https://github.com/payara/Payara-Org-Website"
+  repoBranch = "main"
 
 [params.social]
   github     = "https://github.com/payara/Payara"

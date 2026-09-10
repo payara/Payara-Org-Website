@@ -425,6 +425,25 @@ Everything in `data/` is verified: the artifact URLs resolve against
 counts against the published release notes, the container tags against Docker
 Hub, and the Maven coordinates against Maven Central.
 
+## Edit this page
+
+Every page with a source file carries an "Edit it on GitHub" link at the foot,
+pointing at the markdown file behind it. It is rendered from `baseof.html`
+rather than from each page template, so no template can forget it and the
+placement cannot drift between sections.
+
+Three pages deliberately do not have one, because the link would be a trap:
+`/search/` and `/sitemap/` are laid out entirely by their templates and their
+markdown holds nothing but front matter, and the home page is built from
+`data/`. The 404 is skipped too.
+
+`params.repo` and `params.repoBranch` in `hugo.toml` set the target, and the
+branch is the one Pages deploys from — so an edit made through that link is an
+edit to what the site serves. `tests/links.mjs` checks that every edit link
+names a file that actually exists in the repository: a wrong prefix, or a page
+whose source moved, gives a link that looks fine and lands on GitHub's 404, and
+nobody clicks their own edit link often enough to notice.
+
 ## Trademarks
 
 Payara and its logos are trademarks of Payara Foundation. Java and Java EE are

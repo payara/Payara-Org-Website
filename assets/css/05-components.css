@@ -619,3 +619,28 @@
   border-radius: var(--radius);
   border: 1px solid var(--line);
 }
+
+/* --------------------------------------------------------------------------- */
+/* Edit this page                                                              */
+/* Quiet, and the last thing before the footer: an invitation, not a call to    */
+/* action. The path is shown because the useful part of the offer is knowing    */
+/* WHICH file to change.                                                       */
+/* --------------------------------------------------------------------------- */
+.edit-page {
+  border-top: 1px solid var(--line);
+  background: var(--surface-warm-2);
+  padding-block: var(--s-5);
+  font-size: var(--t-sm);
+  color: var(--ink-muted);
+}
+.edit-page p {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-2) var(--s-3);
+}
+.edit-page a { font-weight: 700; }
+.edit-page__path {
+  font-family: var(--font-mono); font-size: var(--t-xs); color: var(--ink-faint);
+  margin-left: auto; word-break: break-all;
+}
+@media (max-width: 40rem) {
+  .edit-page__path { margin-left: 0; }
+}
