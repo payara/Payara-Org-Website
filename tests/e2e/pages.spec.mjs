@@ -36,17 +36,28 @@ test.describe('every page', () => {
 test.describe('aliases', () => {
   for (const path of aliases) {
     test(`/${path} redirects`, async ({ page, baseURL }) => {
-      const from = new URL(path, baseURL).pathname;
-      await page.goto(path);
-      // A meta-refresh alias lands somewhere else, and that somewhere must be
-      // a real page rather than the 404.
+      // NOT followed. Hugo writes an alias as a meta-refresh to an ABSOLUTE
+      // url built from baseURL — https://payara.org/… — which is right on the
+      // deploy and unreachable here, because the config switches DNS off for
+      // everything but localhost. Following it failed with
+      // ERR_NAME_NOT_RESOLVED, which says nothing about the alias.
       //
-      // Compared as whole paths, not suffixes: /documentation/ redirects to
-      // /get-started/documentation/, which still ENDS WITH the alias — so a
-      // suffix test waited for a change that had already happened.
-      await page.waitForURL((u) => u.pathname !== from, { timeout: 10_000 });
-      await expect(page.locator('h1')).toHaveCount(1);
-      expect(page.url()).not.toContain('404');
+      // So read the target and check it, then ask the local server for the
+      // same path. That is the actual claim: the old URL still points at a
+      // page that exists.
+      const res = await page.goto(path);
+      expect(res?.status()).toBe(200);
+
+      const target = await page.locator('meta[http-equiv="refresh" i]').getAttribute('content');
+      expect(target, `/${path} has no refresh target`).toBeTruthy();
+
+      const url = new URL(target.replace(/^\s*\d+\s*;\s*url=/i, '').trim());
+      expect(url.pathname, `/${path} redirects to itself`)
+        .not.toBe(new URL(path, baseURL).pathname);
+
+      const landing = await page.request.get(new URL(url.pathname, baseURL).origin + url.pathname);
+      expect(landing.status(), `/${path} lands on ${url.pathname}`).toBe(200);
+      expect(url.pathname).not.toContain('404');
     });
   }
 });
