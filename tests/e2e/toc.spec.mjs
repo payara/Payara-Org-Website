@@ -12,8 +12,10 @@ test.describe('table of contents', () => {
 
     const toc = page.locator('.toc');
     await expect(toc).toBeVisible();
-    const entries = toc.locator('a');
-    expect(await entries.count()).toBeGreaterThan(3);
+    // Retrying, like every other count in this suite: the TOC is
+    // server-rendered so this one is not a race, but keeping one rule means
+    // nobody has to work out which counts are safe.
+    await expect(toc.locator('a').nth(3)).toBeAttached();
 
     // At the top, the first section is the one being read.
     await expect(toc.locator('a[aria-current]')).toHaveText(/Before you start/);

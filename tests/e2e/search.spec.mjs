@@ -20,12 +20,17 @@ test('the index exists and the page finds things in it', async ({ page, problems
   await page.locator('#search-page-input').fill('clustering');
   await expect(page.locator('#search-page-status')).toContainText(/\d+ pages? matched/);
 
-  const links = page.locator('.search-result h3 a');
-  expect(await links.count()).toBeGreaterThan(0);
+  // Web-first assertions, not `count()`. The status line is set BEFORE the
+  // results are hydrated — each hit is a separate fetch of its fragment — so a
+  // snapshot count taken as soon as the status appears is a race, and it does
+  // fire: once in a full run here, having already been fixed in the sibling
+  // CRaC site and never back-ported. `expect(...).not.toHaveCount(0)` retries;
+  // `expect(await ...count()).toBeGreaterThan(0)` cannot.
+  await expect(page.locator('.search-result h3 a')).not.toHaveCount(0);
 
   // Results are grouped by section, with a count per heading.
   const headings = page.locator('.search-page__section > h2');
-  expect(await headings.count()).toBeGreaterThan(0);
+  await expect(headings).not.toHaveCount(0);
   await expect(headings.first().locator('.search-page__count')).toHaveText(/^\d+$/);
 
   // The excerpt is Pagefind's markup and carries the match, which is the whole

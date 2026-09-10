@@ -69,6 +69,13 @@ than quietly working.
 launch path — the thing CI actually does — is never exercised, so the first real
 run of it is the one that breaks.
 
+**Counts are retrying assertions, always.** `expect(await x.count())` takes a
+snapshot; `expect(x).not.toHaveCount(0)` and `expect(x.nth(n)).toBeAttached()`
+retry. The search results are hydrated one fragment-fetch at a time *after* the
+status line is set, so a snapshot count there is a race — and it fired. Some
+counts in this suite are over server-rendered markup and were never racy, but
+one rule means nobody has to work out which is which.
+
 ## Link checking is separate
 
 `tests/links.mjs` is a plain Node script, not a Playwright test, because it
