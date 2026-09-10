@@ -1,0 +1,379 @@
+/* --------------------------------------------------------------------------- */
+/* Site header                                                                 */
+/* --------------------------------------------------------------------------- */
+.masthead {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--navy);
+  border-bottom: 1px solid var(--line-dark);
+}
+.masthead__inner {
+  position: relative;   /* the open search form is positioned against this */
+  display: flex;
+  align-items: center;
+  gap: var(--s-5);
+  min-height: 4.5rem;
+}
+.masthead__logo { flex: none; display: block; }
+.masthead__logo img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 2rem;
+}
+
+.masthead__nav { margin-left: auto; }
+.masthead__list {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--s-1);
+  flex-wrap: wrap;
+}
+.masthead__list a:not(.btn) {
+  display: block;
+  padding: 0.45rem 0.7rem;
+  border-radius: 999px;
+  font-size: var(--t-sm);
+  font-weight: 600;
+  color: var(--ink-on-navy-link);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.15s var(--ease), color 0.15s var(--ease);
+}
+.masthead__list a:not(.btn):hover { background: rgba(255, 231, 204, 0.1); color: var(--white); }
+/* The page you are on, and the top-level item that contains it. The section
+   marker is quieter than the page marker, so the pair reads as "you are here,
+   inside this". */
+.masthead__list a:not(.btn)[aria-current] {
+  color: var(--o-200);
+  background: rgba(255, 231, 204, 0.12);
+}
+.masthead__list a:not(.btn)[data-in-section] {
+  color: var(--o-200);
+  box-shadow: inset 0 -2px 0 var(--o-500);
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+}
+.masthead .btn { margin-left: var(--s-3); }
+
+.nav-toggle {
+  display: none;
+  margin-left: auto;
+  background: transparent;
+  border: 1px solid var(--line-dark);
+  border-radius: var(--radius-sm);
+  color: var(--o-100);
+  font: inherit;
+  font-size: var(--t-sm);
+  font-weight: 700;
+  padding: 0.45rem 0.8rem;
+  cursor: pointer;
+}
+
+/* --------------------------------------------------------------------------- */
+/* Header sub-menus                                                            */
+/* A parent stays a link to its own page; the chevron beside it is a separate   */
+/* button that opens the sub-menu. Hover opens it for a mouse, focus-within     */
+/* opens it for the keyboard, and the button's own state opens it for touch.    */
+/* --------------------------------------------------------------------------- */
+.nav-item { position: relative; display: flex; align-items: center; }
+
+.nav-sub-toggle {
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-left: -0.4rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #aab4cf;
+  cursor: pointer;
+}
+.nav-sub-toggle svg { width: 0.85rem; height: 0.85rem; transition: transform 0.15s var(--ease); }
+.nav-sub-toggle:hover { color: var(--white); }
+.nav-item--sub:hover .nav-sub-toggle svg,
+.nav-sub-toggle[aria-expanded="true"] svg { transform: rotate(180deg); }
+
+.nav-sub {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 60;
+  min-width: 13rem;
+  margin: 0;
+  padding: var(--s-2);
+  list-style: none;
+  background: var(--navy-800);
+  border: 1px solid var(--line-dark);
+  border-radius: var(--radius);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4);
+  /* display rather than opacity: a closed panel is then out of the tab order
+     as well as out of sight, and there is no transition to get stuck. */
+  display: none;
+}
+/* Hover is the mouse path and needs no script. Keyboard focus is NOT handled
+   here: :focus-within was the obvious rule and was wrong, because closing the
+   panel returns focus to the toggle — which sits inside .nav-item--sub, so the
+   rule re-opened it and Escape appeared to do nothing. nav.js opens on focus
+   entering the panel instead, which is the only focus that should mean open. */
+.nav-item--sub:hover > .nav-sub,
+.nav-sub[data-open="true"] { display: block; }
+.nav-sub a {
+  display: block;
+  padding: 0.5rem 0.7rem;
+  border-radius: var(--radius-sm);
+  font-size: var(--t-sm);
+  font-weight: 600;
+  color: var(--ink-on-navy-link);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.nav-sub a:hover { background: rgba(255, 231, 204, 0.1); color: var(--white); }
+.nav-sub a[aria-current],
+.nav-sub a[data-in-section] { color: var(--o-200); background: rgba(255, 231, 204, 0.12); }
+
+/* A hover-opened menu is a trap for a mouse that drifts off the parent, so
+   bridge the gap between the parent and the panel. */
+.nav-item--sub::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  height: var(--s-3);
+}
+
+@media (max-width: 62rem) {
+  .nav-toggle { display: block; }
+  .masthead__nav {
+    display: none;
+    width: 100%;
+    margin-left: 0;
+    padding-bottom: var(--s-4);
+  }
+  .masthead__nav[data-open="true"] { display: block; }
+  .masthead__inner { flex-wrap: wrap; padding-block: var(--s-3); }
+  .masthead__list { flex-direction: column; align-items: stretch; gap: 0; }
+  .masthead__list a:not(.btn) { padding: 0.7rem 0.8rem; border-radius: var(--radius-sm); }
+  .masthead__list li:last-child { margin-top: var(--s-3); }
+  .masthead .btn { margin-left: 0; width: 100%; justify-content: center; }
+
+  /* In the stacked menu there is no room to fly out and no reason to hide:
+     sub-pages sit indented under their parent, always visible. */
+  .nav-item { display: block; }
+  .nav-sub-toggle { display: none; }
+  .nav-sub {
+    position: static;
+    display: block;
+    min-width: 0;
+    padding: 0 0 var(--s-2) var(--s-4);
+    background: transparent;
+    border: 0;
+    border-left: 1px solid var(--line-dark);
+    border-radius: 0;
+    box-shadow: none;
+    margin-left: 0.8rem;
+  }
+  .nav-sub a { white-space: normal; font-weight: 500; }
+  .nav-item--sub::after { display: none; }
+}
+
+/* --------------------------------------------------------------------------- */
+/* Footer                                                                      */
+/* --------------------------------------------------------------------------- */
+.footer { background: var(--navy); color: var(--ink-invert-muted); padding-block: var(--s-8) var(--s-6); }
+.footer a { color: var(--ink-on-navy-link); text-decoration: none; }
+.footer a:hover { color: var(--o-200); text-decoration: underline; }
+
+/* Stacked on a phone, two columns on a tablet, brand plus four link groups on
+   a desktop. Stated explicitly rather than left to auto-fit, which was forcing
+   a minimum wider than a phone viewport. */
+.footer__top {
+  display: grid;
+  gap: var(--s-6) var(--s-5);
+  grid-template-columns: 1fr;
+  padding-bottom: var(--s-7);
+  border-bottom: 1px solid var(--line-dark);
+}
+@media (min-width: 34rem) {
+  .footer__top { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .footer__brand { grid-column: 1 / -1; }
+}
+@media (min-width: 62rem) {
+  .footer__top {
+    gap: var(--s-7);
+    grid-template-columns: minmax(0, 1.4fr) repeat(4, minmax(0, 1fr));
+  }
+  .footer__brand { grid-column: auto; }
+}
+.footer__brand img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 3.4rem;
+  margin-bottom: var(--s-4);
+}
+.footer__brand p { font-size: var(--t-sm); max-width: 22rem; }
+
+.footer__col h2 {
+  font-size: var(--t-xs);
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--o-200);
+  margin-bottom: var(--s-4);
+  font-weight: 600;
+}
+.footer__col ul { list-style: none; padding: 0; display: grid; gap: var(--s-2); }
+.footer__col a { font-size: var(--t-sm); }
+
+.footer__social { display: flex; gap: var(--s-3); margin-top: var(--s-5); }
+.footer__social a {
+  width: 2.4rem; height: 2.4rem;
+  display: grid; place-items: center;
+  border: 1px solid var(--line-dark);
+  border-radius: 50%;
+  transition: border-color 0.15s var(--ease), background-color 0.15s var(--ease);
+}
+.footer__social a:hover { border-color: var(--o-300); background: rgba(255, 231, 204, 0.08); }
+.footer__social svg { width: 1.05rem; height: 1.05rem; fill: currentColor; }
+
+.footer__bottom {
+  padding-top: var(--s-5);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-4) var(--s-6);
+  align-items: center;
+  justify-content: space-between;
+  font-size: var(--t-xs);
+  line-height: 1.6;
+}
+.footer__utility {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2) var(--s-4);
+  width: 100%;
+  font-family: var(--font-mono);
+  letter-spacing: 0.04em;
+}
+.footer__utility a { color: var(--ink-invert-faint); }
+.footer__utility a:hover { color: var(--o-200); }
+.footer__bottom p { max-width: 52rem; color: var(--ink-invert-faint); }
+
+/* The one place the Azul purple appears — "necessary use only" in the
+   brand guidelines, and crediting the steward is that use. */
+.footer__azul {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  font-weight: 700;
+  font-size: var(--t-xs);
+  letter-spacing: 0.02em;
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid rgba(146, 92, 255, 0.5);
+  color: var(--azul-purple-text);
+  white-space: nowrap;
+}
+.footer__azul::before {
+  content: "";
+  width: 0.5rem; height: 0.5rem;
+  border-radius: 50%;
+  background: var(--azul-purple);
+}
+
+/* --------------------------------------------------------------------------- */
+/* Search box                                                                  */
+/* A magnifier in the bar, because an always-open field costs about 180px in a  */
+/* row that already carries six menu items and a download button.               */
+/*                                                                              */
+/* Opening it must not disturb the bar. An inline field that grows wraps the     */
+/* download button onto a second row, and a form stretched across the whole bar  */
+/* covers the logo and reads as a mode change — so the field opens as a          */
+/* popover under the magnifier instead. Nothing moves and nothing is hidden.     */
+/* In the drawer the field is always open and none of this applies.              */
+/* --------------------------------------------------------------------------- */
+.masthead__logo   { order: 1; }
+.masthead__nav    { order: 2; }
+.masthead__search { order: 3; margin-left: var(--s-4); flex: none; }
+.nav-toggle       { order: 4; }
+.nav-item--drawer-search { display: none; }
+
+.site-search {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+}
+.site-search label { display: contents; }
+.site-search input {
+  /* Positioned against .masthead__inner, not against the 2.1rem button, so the
+     popover hangs clear of the bar's bottom edge and lines up with the content
+     column whatever the bar's height is. */
+  position: absolute;
+  top: calc(100% + 0.6rem);
+  right: var(--s-5);   /* matches .wrap's padding, so it lines up with the magnifier */
+  width: 21rem;
+  max-width: calc(100vw - 3rem);
+  padding: 0.7rem 1.1rem;
+  border: 1px solid var(--line-dark);
+  border-radius: 999px;
+  background: var(--navy-800);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4);
+  color: var(--white);
+  font: inherit;
+  font-size: var(--t-sm);
+  /* Closed: out of sight and out of the tab order, with no transition to get
+     stuck in. */
+  display: none;
+}
+.site-search input::placeholder { color: var(--ink-invert-faint); }
+.site-search[data-open="true"] input { display: block; }
+
+.site-search__toggle {
+  display: grid;
+  place-items: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  flex: none;
+  padding: 0;
+  border: 1px solid var(--line-dark);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink-on-navy-link);
+  cursor: pointer;
+  transition: border-color 0.15s var(--ease), color 0.15s var(--ease),
+              background-color 0.15s var(--ease);
+}
+.site-search__toggle:hover,
+.site-search[data-open="true"] .site-search__toggle {
+  color: var(--white);
+  border-color: var(--o-300);
+  background: rgba(255, 231, 204, 0.08);
+}
+.site-search__toggle svg { width: 1.05rem; height: 1.05rem; }
+
+@media (max-width: 62rem) {
+  /* The bar keeps only the icon — a real submit, so it still reaches the
+     search page without JavaScript — and the drawer carries the open field. */
+  .masthead__search { order: 2; margin-left: auto; }
+  .nav-toggle       { order: 3; }
+  .masthead__nav    { order: 4; }
+  .masthead__search .site-search input { display: none; }
+
+  .nav-item--drawer-search { display: block; margin: var(--s-3) 0; }
+  .nav-item--drawer-search .site-search input {
+    position: static;
+    display: block;
+    width: 100%;
+    max-width: none;
+    box-shadow: none;
+    background: rgba(255, 255, 255, 0.06);
+  }
+  .nav-item--drawer-search .site-search__toggle { display: none; }
+}

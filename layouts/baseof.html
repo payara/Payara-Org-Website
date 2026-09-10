@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="{{ .Site.Language.Locale | default "en" }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ if .IsHome }}{{ .Site.Title }} — Jakarta EE and MicroProfile, open source{{ else }}{{ .Title }} · {{ .Site.Title }}{{ end }}</title>
+  <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}">
+  {{ partial "head-assets.html" . }}
+  {{ partial "seo.html" . }}
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  {{ partial "masthead.html" . }}
+  {{/* data-pagefind-body puts Pagefind into opt-in indexing mode site-wide:
+       only what carries it is indexed, so the header, the nav and the footer
+       stay out of results without being tagged one by one.
+
+       data-pagefind-filter="section:…" tags each page with its top-level
+       section so the search page can group results under headings. Root-level
+       pages (/runtimes/, /payara-server/, /about/ …) have no section of their
+       own, so they file under "platform".
+
+       A pager past the first renders the same page with a different slice of
+       cards below it, so indexing all of them would return one listing several
+       times. The posts it lists are indexed as their own pages regardless. */}}
+  {{/* Asking a page for .Paginator CREATES one, which turned every section
+       into a paginated list with /page/1/ URLs it never asked for. The pager
+       is visible in the address instead: /blog/page/2/. */}}
+  {{ $isPager := strings.Contains .RelPermalink "/page/" }}
+  {{ $section := cond (eq .Section "") "platform" .Section }}
+  <main id="main"
+        {{- if not $isPager }} data-pagefind-body data-pagefind-filter="section:{{ $section }}"{{ end }}>
+    {{ block "main" . }}{{ end }}
+  </main>
+  {{ partial "footer.html" . }}
+  {{/* Two small scripts, both optional: nothing on the page depends on them. */}}
+  {{ $js := slice "js/nav.js" }}
+  {{/* The same question the layouts ask, so the script is loaded exactly
+       where a table of contents is rendered. */}}
+  {{ if partial "wants-toc.html" . }}{{ $js = $js | append "js/toc.js" }}{{ end }}
+  {{ range $js }}
+    {{ with resources.Get . | minify | fingerprint }}
+  <script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>
+    {{ end }}
+  {{ end }}
+</body>
+</html>

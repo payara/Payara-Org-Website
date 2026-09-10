@@ -1,0 +1,9 @@
+{{- /* "1 security fix, 5 bug fixes, 4 improvements" — sections with nothing in
+       them are left out rather than printed as a zero. */ -}}
+{{- $c := . -}}
+{{- $parts := slice -}}
+{{- if gt $c.security 0 }}{{ $parts = $parts | append (printf "%d security %s" $c.security (cond (eq $c.security 1) "fix" "fixes")) }}{{ end -}}
+{{- if gt $c.bugs 0 }}{{ $parts = $parts | append (printf "%d bug %s" $c.bugs (cond (eq $c.bugs 1) "fix" "fixes")) }}{{ end -}}
+{{- if gt $c.improvements 0 }}{{ $parts = $parts | append (printf "%d %s" $c.improvements (cond (eq $c.improvements 1) "improvement" "improvements")) }}{{ end -}}
+{{- if gt $c.upgrades 0 }}{{ $parts = $parts | append (printf "%d component %s" $c.upgrades (cond (eq $c.upgrades 1) "upgrade" "upgrades")) }}{{ end -}}
+{{- delimit $parts ", " -}}

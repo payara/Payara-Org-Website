@@ -1,0 +1,19 @@
+# Hugo build output and caches
+/public/
+/resources/_gen/
+/.hugo_build.lock
+hugo_stats.json
+
+# macOS
+.DS_Store
+
+# IDE
+/.idea/
+
+# Playwright and the e2e harness
+/node_modules/
+/test-results/
+/playwright-report/
+/tests/e2e/.pages.json
+/tests/e2e/.pages.json.tmp
+/package-lock.json

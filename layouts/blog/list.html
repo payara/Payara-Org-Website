@@ -1,0 +1,13 @@
+{{ define "main" }}
+{{ partial "page-head.html" . }}
+<section class="band">
+  <div class="wrap">
+    {{/* Recursive: posts are filed under content/blog/<year>/. */}}
+    {{ $pages := .Paginate (.RegularPagesRecursive.ByDate.Reverse) }}
+    <ul class="post-list">
+      {{ range $pages.Pages }}{{ partial "post-item.html" . }}{{ end }}
+    </ul>
+    {{ template "_internal/pagination.html" . }}
+  </div>
+</section>
+{{ end }}

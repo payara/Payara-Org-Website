@@ -1,0 +1,52 @@
+{{ define "main" }}
+{{ partial "page-head.html" . }}
+
+{{/* The two runtimes first, with their own lockups doing the identifying.
+     `logo` in each page's front matter names the asset. */}}
+<section class="band">
+  <div class="wrap">
+    <div class="grid grid--2">
+      {{ range where .Pages "Params.logo" "!=" nil }}
+      <article class="card product-card card--link">
+        {{ with resources.Get .Params.logo }}
+          {{ with .Resize "600x webp q90" }}
+            <img class="product-card__logo" src="{{ .RelPermalink }}"
+                 width="{{ .Width }}" height="{{ .Height }}" alt="{{ $.Title }}">
+          {{ end }}
+        {{ end }}
+        <p class="card__kicker">{{ .Params.route_for }}</p>
+        <p>{{ .Params.overview }}</p>
+        {{ with .Params.overview_points }}
+        <ul>{{ range . }}<li>{{ . | safeHTML }}</li>{{ end }}</ul>
+        {{ end }}
+        <a class="link-arrow" href="{{ .RelPermalink }}">{{ .Title }}</a>
+      </article>
+      {{ end }}
+    </div>
+  </div>
+</section>
+
+<section class="band band--warm">
+  <div class="wrap"><div class="prose" style="max-width:52rem">{{ .Content }}</div></div>
+</section>
+
+<section class="band band--dark band--tight">
+  <div class="wrap">
+    <div class="grid grid--2" style="align-items:center;gap:var(--s-7)">
+      <div>
+        <p class="eyebrow">When it stops being a project</p>
+        <h2 style="font-size:var(--t-2xl)">Azul Payara Server and Micro</h2>
+        <p style="color:var(--ink-invert-muted);margin-top:var(--s-4)">
+          Ten years of support per release, a published lifecycle to plan
+          against, and CVE fixes backported to the version you shipped.
+          Migrating is a change of distribution, not a port.
+        </p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="{{ "/runtimes/production/" | relURL }}">Compare in full</a>
+        <a class="btn btn--on-dark" href="https://www.azul.com/products/payara-server/" target="_blank" rel="noopener">Azul Payara Server</a>
+      </div>
+    </div>
+  </div>
+</section>
+{{ end }}

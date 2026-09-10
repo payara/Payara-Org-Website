@@ -1,0 +1,22 @@
+{{- /* A post in a listing. The thumbnail is only rendered when the post has
+       artwork — a placeholder tile for the ones that do not would be three
+       empty boxes pretending to be a gallery. */ -}}
+<li class="post-item{{ with .Params.image }}{{ if resources.Get . }} post-item--art{{ end }}{{ end }}">
+  {{ with .Params.image }}
+    {{ with resources.Get . }}
+      {{ with .Fill "560x315 Center webp q82" }}
+      <a class="post-item__art" href="{{ $.RelPermalink }}" tabindex="-1" aria-hidden="true">
+        <img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="" loading="lazy">
+      </a>
+      {{ end }}
+    {{ end }}
+  {{ end }}
+  <div class="post-item__date">{{ .Date.Format "2 Jan 2006" }}</div>
+  <div>
+    <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+    <p>{{ with .Description }}{{ . }}{{ else }}{{ .Summary }}{{ end }}</p>
+    {{ with .Params.tags }}
+    <div class="post-item__tags">{{ range . }}<span class="badge">{{ . }}</span>{{ end }}</div>
+    {{ end }}
+  </div>
+</li>

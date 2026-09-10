@@ -1,0 +1,14 @@
+{{- /* {{< tiles "docs" >}} renders the documentation index from data/docs.yaml. */ -}}
+{{ if eq (.Get 0) "docs" }}
+  {{ $d := hugo.Data.docs }}
+  <ul class="tiles">
+    {{ range $d.sections }}
+    {{ $u := printf "%s%s" $d.base .path }}
+    <li><a class="tile" href="{{ $u }}" {{ partial "link-attrs.html" $u }}>
+      <strong>{{ .title }}</strong>
+      <span>{{ .blurb }}</span>
+      <span class="tile__out">docs.azul.com</span>
+    </a></li>
+    {{ end }}
+  </ul>
+{{ end }}

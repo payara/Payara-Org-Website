@@ -1,0 +1,42 @@
+{{ define "main" }}
+<section class="page-head">
+  <div class="wrap page-head__inner">
+    {{ partial "breadcrumbs.html" . }}
+    <p class="eyebrow">{{ .Date.Format "2 January 2006" }}</p>
+    <h1>{{ .Title }}</h1>
+    {{ with .Description }}<p>{{ . }}</p>{{ end }}
+    {{ with .Params.author }}
+    <p class="post-meta" style="margin-top:var(--s-5);color:var(--ink-invert-faint)">
+      <span>{{ . }}</span>
+      <span>{{ $.ReadingTime }} min read</span>
+    </p>
+    {{ end }}
+  </div>
+</section>
+{{ with .Params.image }}
+  {{ with resources.Get . }}
+    {{ with .Fill "1408x792 Center webp q85" }}
+<div class="wrap post-art">
+  <img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}"
+       alt="" loading="lazy">
+</div>
+    {{ end }}
+  {{ end }}
+{{ end }}
+
+<section class="band{{ with .Params.image }}{{ if resources.Get . }} band--after-art{{ end }}{{ end }}">
+  <div class="wrap">
+    {{ if partial "wants-toc.html" . }}
+    <div class="with-toc">
+      <div class="prose" style="max-width:none">{{ .Content }}</div>
+      <nav class="toc" aria-label="On this page">
+        <strong>On this page</strong>
+        {{ .TableOfContents }}
+      </nav>
+    </div>
+    {{ else }}
+    <div class="prose">{{ .Content }}</div>
+    {{ end }}
+  </div>
+</section>
+{{ end }}

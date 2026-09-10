@@ -1,0 +1,54 @@
+{{ $s := site.Params.social }}
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__top">
+      <div class="footer__brand">
+        {{ with resources.Get "img/logo/Azul_Payara_Community_Stacked_White.png" }}
+          {{ with .Resize "620x webp q90" }}
+            <img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}"
+                 alt="{{ site.Title }}">
+          {{ end }}
+        {{ end }}
+        <p>The open source Jakarta EE and MicroProfile application server. Release early, release often — and everything the community builds stays open.</p>
+        <div class="footer__social">
+          <a href="{{ $s.github }}" aria-label="Payara on GitHub" rel="me noopener" target="_blank">{{ partial "icon.html" "github" }}</a>
+          <a href="{{ $s.linkedin }}" aria-label="Payara on LinkedIn" rel="me noopener" target="_blank">{{ partial "icon.html" "linkedin" }}</a>
+          <a href="{{ $s.youtube }}" aria-label="Payara on YouTube" rel="me noopener" target="_blank">{{ partial "icon.html" "youtube" }}</a>
+        </div>
+      </div>
+
+      {{ range slice (dict "t" "Platform" "m" site.Menus.footer_product) (dict "t" "Learn" "m" site.Menus.footer_learn) (dict "t" "Community" "m" site.Menus.footer_community) }}
+      <div class="footer__col">
+        <h2>{{ .t }}</h2>
+        <ul>{{ range .m }}<li><a href="{{ .URL }}" {{ partial "link-attrs.html" .URL }}>{{ .Name }}</a></li>{{ end }}</ul>
+      </div>
+      {{ end }}
+
+      <div class="footer__col">
+        <h2>Elsewhere</h2>
+        <ul>
+          {{ range slice (dict "u" $s.forum "t" "Payara Forum") (dict "u" $s.stackoverflow "t" "Stack Overflow") (dict "u" (printf "%s/issues" $s.github) "t" "GitHub Issues") (dict "u" "https://docs.azul.com/payara-community/" "t" "Reference docs") (dict "u" "https://www.azul.com/products/payara-server/" "t" "Azul Payara Server") }}
+          <li><a href="{{ .u }}" {{ partial "link-attrs.html" .u }}>{{ .t }}</a></li>
+          {{ end }}
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      {{/* Utility links, not destinations: they belong beside the legal text
+           rather than in a topical column, where they would compete with the
+           pages people actually want. */}}
+      <ul class="footer__utility">
+        <li><a href="{{ "/sitemap/" | relURL }}">Sitemap</a></li>
+        <li><a href="{{ "/llms.txt" | relURL }}">llms.txt</a></li>
+        <li><a href="{{ "/blog/index.xml" | relURL }}">RSS</a></li>
+      </ul>
+      <p>
+        © {{ now.Year }} Azul Systems, Inc. Payara and its logos are trademarks of Payara Foundation.
+        Java and Jakarta EE are trademarks of Oracle and the Eclipse Foundation respectively.
+        GlassFish is a trademark of the Eclipse Foundation.
+      </p>
+      <a class="footer__azul" href="https://www.azul.com/" target="_blank" rel="noopener">Stewarded by Azul</a>
+    </div>
+  </div>
+</footer>

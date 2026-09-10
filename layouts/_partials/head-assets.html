@@ -1,0 +1,22 @@
+{{/* One stylesheet, concatenated in load order, minified and fingerprinted. */}}
+{{ $files := slice "css/00-fonts.css" "css/01-tokens.css" "css/02-base.css" "css/03-chrome.css" "css/04-hero.css" "css/05-components.css" "css/06-code.css" }}
+{{ $sheets := slice }}
+{{ range $files }}
+  {{ with resources.Get . }}
+    {{ $sheets = $sheets | append . }}
+  {{ else }}
+    {{ warnf "stylesheet %q is missing from assets/" . }}
+  {{ end }}
+{{ end }}
+{{ with $sheets | resources.Concat "css/payara.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
+{{ end }}
+<link rel="preload" href="/fonts/mulish-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+{{ with resources.Get "img/logo/Azul_Payara_Community_Icon.png" }}
+  {{ with .Resize "180x png" }}<link rel="icon" href="{{ .RelPermalink }}" type="image/png">{{ end }}
+  {{ with .Resize "180x png" }}<link rel="apple-touch-icon" href="{{ .RelPermalink }}">{{ end }}
+{{ end }}
+<meta name="theme-color" content="#162241">
+{{ with .OutputFormats.Get "rss" }}
+<link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ $.Site.Title }}">
+{{ end }}

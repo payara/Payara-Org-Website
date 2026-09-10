@@ -1,0 +1,36 @@
+{{- /* The release rail. Payara Community version numbers are dates, so the
+       history is drawn as a ruler: one tick per release, the current one lit
+       and leftmost, older ones trailing off to the right. Built from
+       data/releases.yaml.
+
+       Newest first, not oldest first. A ruler running the other way is the
+       truer metaphor — time flowing rightward — and it put the one release
+       anybody came for off the right-hand edge, behind a horizontal scroll.
+       Reading it as a changelog costs the metaphor and gains the answer.
+
+       A release with no named highlight shows what it actually contained —
+       the counts from its own release notes — rather than a made-up headline. */ -}}
+{{ $rel := hugo.Data.release }}
+{{ $train := hugo.Data.releases.train }}
+<div class="wrap rail">
+  <div class="rail__card">
+    <p class="rail__label">
+      <span>Release train</span>
+      A Payara Community version number is a date — {{ $rel.version }} is month {{ index (split $rel.version ".") 2 }} of {{ index (split $rel.version ".") 1 }}
+    </p>
+    <div class="rail__track">
+      {{ range first 6 (sort $train "sortKey" "desc") }}
+        <a class="rail__stop{{ if eq .version $rel.version }} rail__stop--now{{ end }}"
+           href="{{ "/releases/" | relURL }}#{{ anchorize .version }}">
+          <span class="rail__month">{{ .month }}</span>
+          <span class="rail__version">{{ .version }}</span>
+          <span class="rail__note">
+            {{- with .highlight }}{{ . }}
+            {{- else }}{{ partial "release-counts.html" .counts }}{{ end -}}
+          </span>
+        </a>
+      {{ end }}
+      <a class="rail__tail" href="{{ "/releases/" | relURL }}">all {{ len $train }} releases →</a>
+    </div>
+  </div>
+</div>

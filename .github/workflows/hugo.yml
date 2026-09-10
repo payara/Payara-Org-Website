@@ -1,0 +1,111 @@
+name: Build and deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deploy at a time; a queued run replaces an older queued run.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  HUGO_VERSION: 0.165.0
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Install Hugo
+        run: |
+          curl -sSL -o hugo.deb \
+            "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.deb"
+          sudo dpkg -i hugo.deb
+
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          fetch-depth: 0          # so .Lastmod can use git dates if enabled
+
+      - uses: actions/configure-pages@v5
+        id: pages
+
+      - name: Build
+        # baseURL comes from the Pages configuration, so a project-site preview
+        # under /<repo>/ and the eventual payara.org both resolve correctly.
+        run: |
+          hugo \
+            --gc \
+            --minify \
+            --baseURL "${{ steps.pages.outputs.base_url }}/"
+
+      # No search service and no API key: Pagefind crawls the HTML Hugo just
+      # wrote and puts a static, chunked index beside it in public/pagefind/,
+      # which layouts/search.html loads client-side. What gets indexed is set
+      # by data-pagefind-body and data-pagefind-filter in baseof.html.
+      - name: Build search index (Pagefind)
+        run: npx -y pagefind@1 --site public
+
+      # The gate. Runs against the public/ directory that is about to BECOME the
+      # deploy, so a broken build stops here rather than after it has replaced
+      # the live site.
+      #
+      # Static half: every internal link resolves to a file that exists, and
+      # every external link carries target/rel in the HTML rather than only
+      # after nav.js runs. --remote also asks whether the URLs promised by
+      # data/ actually answer — which is the half that catches a download
+      # button built by extrapolating an artifact name that does not exist.
+      - name: Check links
+        run: node tests/links.mjs --remote
+
+      # The browser half. Everything above is static analysis; this is the only
+      # thing that can tell whether the site WORKS — search is filled in
+      # client-side by Pagefind, the menus and the table of contents exist only
+      # after JavaScript runs, and all of those fail silently with a 200 and a
+      # full-looking page.
+      #
+      # The "staging environment" is tests/e2e/server.mjs: the built public/
+      # directory on localhost, reachable only from this run, behaving like
+      # GitHub Pages specifically (pretty URLs, a 301 on a missing trailing
+      # slash, 404.html with a 404 status, everything under the base path).
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install test dependencies
+        run: npm ci
+
+      - name: Install browser
+        run: npx playwright install --with-deps chromium
+
+      - name: Browser checks
+        run: npx playwright test --config tests/e2e/playwright.config.mjs
+
+      - name: Upload report on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 7
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./public
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,50 @@
+{{ define "main" }}
+{{ $rel := hugo.Data.release }}
+{{ $train := hugo.Data.releases.train }}
+{{ partial "page-head.html" . }}
+
+<section class="band">
+  <div class="wrap">
+    {{ with .Content }}<div class="prose" style="margin-bottom:var(--s-7)">{{ . }}</div>{{ end }}
+    <ul class="post-list">
+      {{ range (sort $train "sortKey" "desc") }}
+      <li class="post-item" id="{{ anchorize .version }}">
+        <div class="post-item__date">{{ .month }}</div>
+        <div>
+          <h3>
+            Payara Community {{ .version }}
+            {{ if eq .version $rel.version }}<span class="badge badge--now">current</span>{{ end }}
+          </h3>
+          <p>
+            {{ with .highlight }}{{ . }}. {{ end }}
+            {{ partial "release-counts.html" .counts }}.
+          </p>
+          <p class="post-meta" style="margin-top:var(--s-3)">{{ .specs }}</p>
+          <div class="post-item__tags">
+            <a class="link-arrow" href="https://docs.azul.com/payara-community/release-notes/release-notes-{{ .version }}.html" target="_blank" rel="noopener">Release notes</a>
+          </div>
+        </div>
+      </li>
+      {{ end }}
+    </ul>
+  </div>
+</section>
+
+<section class="band band--dark band--tight">
+  <div class="wrap">
+    <div class="section-head" style="margin-bottom:var(--s-5)">
+      <p class="eyebrow">How the numbering works</p>
+      <h2 style="font-size:var(--t-2xl)">Major line, year, month</h2>
+    </div>
+    <p style="font-family:var(--font-mono);font-size:var(--t-2xl);color:var(--o-200);letter-spacing:-0.03em">
+      7<span style="color:var(--ink-faint)">.</span>2026<span style="color:var(--ink-faint)">.</span>8
+    </p>
+    <p style="color:var(--ink-invert-muted);max-width:38rem;margin-top:var(--s-4)">
+      The first segment is the platform line and tracks the Jakarta EE generation.
+      The second and third are the year and the month the release shipped, so a
+      version number tells you its own age. There is no patch segment: a fix
+      ships in the next month's release rather than as a point update.
+    </p>
+  </div>
+</section>
+{{ end }}

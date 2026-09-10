@@ -1,0 +1,15 @@
+{{- /* Whether a page gets a table of contents.
+
+       A rule rather than a per-page flag, because the flag kept being
+       forgotten: /downloads/maven/ and /downloads/docker/ both had four
+       sections and no way to navigate them, and nothing about the front matter
+       said they were missing anything.
+
+       Three sections is the threshold. Two is a list, not a structure, and a
+       two-item sidebar costs more attention than it saves.
+
+       `toc:` in front matter still wins in both directions — `false` opts a
+       long page out, `true` forces one onto a short page. */ -}}
+{{- $wants := ge (len (findRE "<h2" .Content)) 3 -}}
+{{- if isset .Params "toc" }}{{ $wants = .Params.toc }}{{ end -}}
+{{- return $wants -}}

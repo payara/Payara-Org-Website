@@ -1,0 +1,19 @@
+{{- /* Artwork under a page head, for a page whose front matter names an
+       `image`. Bounded and rounded rather than full-bleed: these are
+       gradient-and-logo cards, and one running edge to edge under the navy
+       head would read as a second, competing header.
+
+       Cropped to a band rather than kept at the source's 2.7:1. At full height
+       the pale Docker card was taller than the head above it and became the
+       loudest thing on the page; short, it reads as an accent that breaks up a
+       page which is otherwise all code. */ -}}
+{{- with .Params.image -}}
+  {{- with resources.Get . -}}
+    {{- with .Fill "1680x400 Center webp q85" }}
+<div class="wrap page-art">
+  <img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}"
+       alt="" loading="lazy">
+</div>
+    {{ end -}}
+  {{- end -}}
+{{- end -}}

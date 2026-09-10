@@ -1,0 +1,27 @@
+{{- /* The artifact list, built from data/release.yaml. `path` carries the
+       literal string VERSION, replaced here, so a release bump is one edit. */ -}}
+{{ $rel := hugo.Data.release }}
+{{ range $rel.groups }}
+<section class="dl-group" id="{{ .id }}">
+  <div class="dl-group__head">
+    <h3>{{ .title }}</h3>
+    <p>{{ .blurb }}</p>
+  </div>
+  <ul class="dl-list">
+    {{ range .artifacts }}
+      {{ $url := printf "%s/%s" $rel.base (replace .path "VERSION" $rel.version) }}
+      <li class="dl-item">
+        <div class="dl-item__text">
+          <div class="dl-item__label">{{ .label }} {{ $rel.version }}</div>
+          <div class="dl-item__note">{{ .note }}</div>
+          <div class="dl-item__file">{{ path.Base $url }}</div>
+        </div>
+        <span class="badge">{{ .format }}</span>
+        <a class="btn btn--primary btn--sm" href="{{ $url }}" {{ partial "link-attrs.html" $url }}>
+          {{ partial "icon.html" "download" }} Download
+        </a>
+      </li>
+    {{ end }}
+  </ul>
+</section>
+{{ end }}

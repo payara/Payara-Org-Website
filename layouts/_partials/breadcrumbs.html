@@ -1,0 +1,37 @@
+{{- /* Breadcrumbs, on every page but the home page — a trail of one step says
+       nothing, and the home page is the root of the trail.
+
+       Built from .Ancestors, which walks up the content tree, so it follows the
+       real hierarchy rather than a hand-kept list. Two things it has to guard:
+
+       - An ancestor that is not rendered has no address to link to.
+         content/blog/2026/ is a filing directory with `render: never`, so the
+         trail for a post has to skip it and go straight to Blog.
+       - A page whose `url` overrides its position still gets the trail its
+         directory implies, which is the one the navigation shows.
+
+       Also emits BreadcrumbList JSON-LD: same data, no second source. */ -}}
+{{- if not .IsHome -}}
+{{- $trail := slice (dict "title" "Home" "url" (relURL "/")) -}}
+{{- range .Ancestors.Reverse -}}
+  {{- if and (not .IsHome) .RelPermalink -}}
+    {{- $trail = $trail | append (dict "title" .LinkTitle "url" .RelPermalink) -}}
+  {{- end -}}
+{{- end -}}
+<nav class="crumbs" aria-label="Breadcrumb">
+  <ol>
+    {{- range $trail }}
+    <li><a href="{{ .url }}">{{ .title }}</a></li>
+    {{- end }}
+    <li><span aria-current="page">{{ .LinkTitle }}</span></li>
+  </ol>
+</nav>
+{{- $items := slice -}}
+{{- range $i, $c := $trail -}}
+  {{- $items = $items | append (dict "@type" "ListItem" "position" (add $i 1) "name" $c.title "item" (absURL $c.url)) -}}
+{{- end -}}
+{{- $items = $items | append (dict "@type" "ListItem" "position" (add (len $trail) 1) "name" .LinkTitle "item" .Permalink) -}}
+<script type="application/ld+json">
+{{ dict "@context" "https://schema.org" "@type" "BreadcrumbList" "itemListElement" $items | jsonify }}
+</script>
+{{- end -}}

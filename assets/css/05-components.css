@@ -1,0 +1,621 @@
+/* --------------------------------------------------------------------------- */
+/* Cards                                                                       */
+/* --------------------------------------------------------------------------- */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: var(--s-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  transition: border-color 0.15s var(--ease), box-shadow 0.15s var(--ease),
+              transform 0.15s var(--ease);
+}
+.card h3 { letter-spacing: -0.02em; }
+.card p { color: var(--ink-muted); font-size: var(--t-sm); }
+.card > :last-child { margin-top: auto; }
+.card--link:hover {
+  border-color: var(--o-300);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+.card--dark {
+  background: var(--navy-800);
+  border-color: var(--line-dark);
+  color: var(--ink-invert-muted);
+}
+.card--dark h3 { color: var(--white); }
+.card--dark p { color: var(--ink-invert-muted); }
+
+.card__kicker {
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+  font-weight: 600;
+}
+.card--dark .card__kicker { color: var(--o-200); }
+
+/* Product pair on the home page: the product lockup does the identifying, so
+   the card itself stays quiet. */
+.product-card { padding: var(--s-6); gap: var(--s-4); }
+.product-card__logo {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 2.4rem;
+  object-fit: contain;
+  object-position: left center;
+}
+.product-card ul {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: var(--s-2);
+  font-size: var(--t-sm);
+  color: var(--ink-muted);
+}
+.product-card li { display: flex; gap: var(--s-3); align-items: baseline; }
+.product-card li::before {
+  content: "";
+  flex: none;
+  width: 0.4rem; height: 0.4rem;
+  margin-top: 0.5em;
+  border-radius: 50%;
+  background: var(--o-500);
+}
+
+/* --------------------------------------------------------------------------- */
+/* Downloads                                                                   */
+/* --------------------------------------------------------------------------- */
+.dl-group { margin-bottom: var(--s-7); }
+.dl-group__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--s-2) var(--s-4);
+  padding-bottom: var(--s-3);
+  border-bottom: 2px solid var(--o-500);
+  margin-bottom: var(--s-4);
+}
+.dl-group__head h3 { font-size: var(--t-lg); }
+.dl-group__head p { color: var(--ink-muted); font-size: var(--t-sm); }
+
+.dl-list { list-style: none; padding: 0; display: grid; gap: var(--s-3); }
+.dl-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-3) var(--s-5);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: var(--s-4) var(--s-5);
+}
+.dl-item__text { flex: 1 1 16rem; }
+.dl-item__label { font-weight: 700; letter-spacing: -0.015em; }
+.dl-item__note { font-size: var(--t-sm); color: var(--ink-muted); }
+.dl-item__file {
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  color: var(--ink-faint);
+  word-break: break-all;
+  margin-top: var(--s-1);
+}
+.dl-item .btn { flex: none; }
+
+.badge {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.5rem;
+  border-radius: 5px;
+  background: var(--surface-warm-2);
+  color: var(--o-900);
+  border: 1px solid var(--line);
+}
+.badge--now { background: var(--o-600); color: #fff; border-color: var(--o-700); }
+
+/* --------------------------------------------------------------------------- */
+/* Steps — a real sequence, so it is numbered                                  */
+/* --------------------------------------------------------------------------- */
+.steps { counter-reset: step; display: grid; gap: var(--s-5); min-width: 0; }
+.step {
+  display: grid;
+  grid-template-columns: 2.6rem 1fr;
+  gap: var(--s-4);
+  align-items: start;
+  min-width: 0;
+}
+.step > * { min-width: 0; }
+.step::before {
+  counter-increment: step;
+  content: counter(step);
+  font-family: var(--font-mono);
+  font-size: var(--t-md);
+  font-weight: 700;
+  width: 2.6rem; height: 2.6rem;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  background: var(--o-100);
+  color: var(--o-900);
+  border: 1px solid var(--o-200);
+}
+.step h3 { font-size: var(--t-md); margin-bottom: var(--s-2); }
+.step p { color: var(--ink-muted); font-size: var(--t-sm); }
+.step pre { margin-top: var(--s-3); }
+.band--dark .step::before { background: rgba(255, 231, 204, 0.12); color: var(--o-200); border-color: rgba(255, 231, 204, 0.3); }
+.band--dark .step p { color: var(--ink-invert-muted); }
+.band--dark .step pre { background: var(--navy-sunk); border: 1px solid var(--line-dark); }
+
+/* --------------------------------------------------------------------------- */
+/* Link tiles — community, docs                                                */
+/* --------------------------------------------------------------------------- */
+.tiles { list-style: none; padding: 0; display: grid; gap: var(--s-4);
+         grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+.tile {
+  display: block;
+  padding: var(--s-5);
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  text-decoration: none;
+  color: var(--ink);
+  transition: border-color 0.15s var(--ease), box-shadow 0.15s var(--ease),
+              transform 0.15s var(--ease);
+}
+.tile:hover { border-color: var(--o-300); box-shadow: var(--shadow-md);
+              transform: translateY(-2px); color: var(--ink); }
+.tile strong { display: block; font-size: var(--t-md); letter-spacing: -0.02em; }
+.tile span { display: block; font-size: var(--t-sm); color: var(--ink-muted); margin-top: var(--s-2); }
+.tile__out { font-family: var(--font-mono); font-size: var(--t-xs); color: var(--ink-faint);
+             margin-top: var(--s-3); display: block; }
+
+.band--dark .tile {
+  background: var(--navy-800);
+  border-color: var(--line-dark);
+  color: var(--ink-invert);
+}
+.band--dark .tile:hover { border-color: var(--o-400); color: var(--white); }
+.band--dark .tile span, .band--dark .tile .tile__out { color: var(--ink-invert-muted); }
+
+/* --------------------------------------------------------------------------- */
+/* Comparison — Community next to the supported build                          */
+/* --------------------------------------------------------------------------- */
+.compare { display: grid; gap: var(--s-5); grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); }
+.compare__col {
+  border-radius: var(--radius);
+  padding: var(--s-6);
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+.compare__col--accent { border-color: var(--o-500); border-width: 2px; background: var(--surface-warm); }
+.compare__col h3 { font-size: var(--t-lg); }
+.compare__for {
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent-text);
+  margin-bottom: var(--s-3);
+  font-weight: 600;
+}
+.compare__col ul { list-style: none; padding: 0; margin: var(--s-4) 0; display: grid; gap: var(--s-3);
+                   font-size: var(--t-sm); color: var(--ink-muted); }
+.compare__col li { display: flex; gap: var(--s-3); }
+.compare__col li::before { content: "→"; color: var(--o-600); flex: none; font-weight: 700; }
+
+/* --------------------------------------------------------------------------- */
+/* Stats                                                                       */
+/* --------------------------------------------------------------------------- */
+.stats { list-style: none; padding: 0; display: grid; gap: var(--s-5);
+         grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); }
+.stats dt, .stat__label { font-size: var(--t-sm); color: var(--ink-muted); }
+.stat__value {
+  font-family: var(--font-mono);
+  font-size: var(--t-2xl);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--o-800);
+  line-height: 1.1;
+}
+.band--dark .stat__value { color: var(--o-200); }
+.band--dark .stat__label { color: var(--ink-invert-muted); }
+
+/* --------------------------------------------------------------------------- */
+/* Blog                                                                        */
+/* --------------------------------------------------------------------------- */
+.post-list { list-style: none; padding: 0; display: grid; gap: var(--s-4); }
+.post-item {
+  display: grid;
+  grid-template-columns: 8rem 1fr;
+  gap: var(--s-5);
+  padding: var(--s-5);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  transition: border-color 0.15s var(--ease), box-shadow 0.15s var(--ease);
+}
+.post-item:hover { border-color: var(--o-300); box-shadow: var(--shadow-md); }
+.post-item__date {
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  padding-top: 0.35rem;
+}
+.post-item h3 { font-size: var(--t-lg); }
+.post-item h3 a { text-decoration: none; color: var(--ink); }
+.post-item h3 a:hover { color: var(--o-900); }
+.post-item p { color: var(--ink-muted); font-size: var(--t-sm); margin-top: var(--s-2); }
+.post-item__tags { margin-top: var(--s-3); display: flex; gap: var(--s-2); flex-wrap: wrap; }
+@media (max-width: 40rem) {
+  .post-item { grid-template-columns: 1fr; gap: var(--s-2); }
+}
+
+.post-meta {
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  display: flex;
+  gap: var(--s-4);
+  flex-wrap: wrap;
+}
+
+/* --------------------------------------------------------------------------- */
+/* Prose — the body of a documentation-ish or blog page                        */
+/* --------------------------------------------------------------------------- */
+.prose { max-width: 42rem; min-width: 0; }
+.prose pre,
+.prose table,
+.prose .highlight { max-width: 100%; }
+/* A long unbroken URL in prose is the other way a page grows sideways. */
+.prose a { overflow-wrap: anywhere; }
+.prose > * + * { margin-top: var(--s-4); }
+.prose > * + h2 { margin-top: var(--s-7); }
+.prose > * + h3 { margin-top: var(--s-6); }
+.prose h2 { font-size: var(--t-2xl); }
+.prose h3 { font-size: var(--t-lg); }
+.prose ul, .prose ol { padding-left: 1.3rem; display: grid; gap: var(--s-2); }
+.prose li > ul, .prose li > ol { margin-top: var(--s-2); }
+.prose blockquote {
+  border-left: 3px solid var(--o-500);
+  padding-left: var(--s-5);
+  color: var(--ink-muted);
+  font-size: var(--t-md);
+}
+.prose img { border-radius: var(--radius); margin-block: var(--s-5); }
+
+/* A table scrolls inside its own box rather than widening the page. The
+   wrapper comes from layouts/_markup/render-table.html; min-width keeps the
+   columns from collapsing into an unreadable concertina inside it. */
+.table-wrap {
+  overflow-x: auto;
+  margin-block: var(--s-5);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.table-wrap table { min-width: 26rem; margin: 0; }
+.table-wrap th, .table-wrap td { padding: var(--s-3) var(--s-4); }
+.table-wrap tr:last-child td { border-bottom: 0; }
+/* A path or a command in a cell breaks rather than setting the column's width. */
+.table-wrap code { overflow-wrap: anywhere; }
+
+.note {
+  border: 1px solid var(--o-200);
+  background: var(--surface-warm-2);
+  border-radius: var(--radius);
+  padding: var(--s-4) var(--s-5);
+  font-size: var(--t-sm);
+}
+.note strong { color: var(--o-900); }
+
+/* Table of contents on longer pages.
+   min-width: 0 on the children is not a detail: a grid item's default minimum
+   is its content's, so one wide code block or one long unbroken URL stretches
+   the column and the whole page scrolls sideways on a phone. */
+.with-toc { display: grid; gap: var(--s-7); grid-template-columns: 1fr; }
+.with-toc > * { min-width: 0; }
+@media (min-width: 62rem) {
+  .with-toc { grid-template-columns: minmax(0, 46rem) 15rem; justify-content: space-between; }
+  .toc { position: sticky; top: 6rem; align-self: start; }
+}
+.toc { font-size: var(--t-sm); }
+.toc > strong {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--ink-faint);
+  margin-bottom: var(--s-3);
+}
+.toc ul { list-style: none; padding: 0; display: grid; gap: var(--s-2);
+          border-left: 1px solid var(--line); }
+.toc li { padding-left: var(--s-4); }
+.toc ul ul { margin-top: var(--s-2); border-left: 0; }
+.toc a { text-decoration: none; color: var(--ink-muted); }
+.toc a:hover { color: var(--o-900); text-decoration: underline; }
+
+.pagination { display: flex; gap: var(--s-4); justify-content: center; margin-top: var(--s-7);
+              font-size: var(--t-sm); }
+
+/* External links in prose say so — they open in a new tab. */
+.prose a[target="_blank"]::after {
+  content: "↗";
+  font-size: 0.8em;
+  margin-left: 0.15em;
+  vertical-align: 0.15em;
+  text-decoration: none;
+  color: var(--ink-faint);
+}
+
+/* --------------------------------------------------------------------------- */
+/* Routes — the three ways into Get started                                    */
+/* The whole card is the link, and it carries the command that characterises   */
+/* the route, so the choice is made on evidence rather than on a label.        */
+/* --------------------------------------------------------------------------- */
+.routes {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: var(--s-5);
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+}
+.route {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  height: 100%;
+  padding: var(--s-6);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  text-decoration: none;
+  color: var(--ink);
+  transition: border-color 0.15s var(--ease), box-shadow 0.15s var(--ease),
+              transform 0.15s var(--ease);
+}
+.route:hover {
+  border-color: var(--o-400);
+  box-shadow: var(--shadow-lift);
+  transform: translateY(-3px);
+  color: var(--ink);
+}
+.route__for {
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+.route__title { font-size: var(--t-xl); letter-spacing: -0.025em; }
+.route__cmd {
+  display: block;
+  padding: var(--s-3) var(--s-4);
+  border-radius: var(--radius-sm);
+  background: var(--navy);
+  color: var(--ink-code);
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  line-height: 1.5;
+  overflow-x: auto;
+  border: 0;
+}
+.route__lede { font-size: var(--t-sm); color: var(--ink-muted); }
+.route__steps {
+  font-size: var(--t-xs);
+  line-height: 1.6;
+  color: var(--ink-faint);
+  padding-top: var(--s-3);
+  border-top: 1px solid var(--line);
+}
+.route__go {
+  margin-top: auto;
+  padding-top: var(--s-2);
+  font-weight: 700;
+  color: var(--accent-text);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+}
+.route__go::after { content: "→"; transition: transform 0.15s var(--ease); }
+.route:hover .route__go::after { transform: translateX(4px); }
+
+/* The current section in the table of contents. The marker is a rule on the
+   left edge, so the highlight reads as a position in the document rather than
+   as a selected control. */
+.toc ul { position: relative; }
+.toc a {
+  display: block;
+  padding: 0.15rem 0;
+  border-left: 2px solid transparent;
+  margin-left: calc(var(--s-4) * -1);
+  padding-left: var(--s-4);
+  transition: color 0.12s var(--ease), border-color 0.12s var(--ease);
+}
+.toc li { padding-left: var(--s-4); }
+.toc a[aria-current] {
+  color: var(--accent-text);
+  font-weight: 700;
+  border-left-color: var(--o-500);
+}
+
+/* --------------------------------------------------------------------------- */
+/* Channels — the address list beside the Community overview                   */
+/* --------------------------------------------------------------------------- */
+.channels {
+  align-self: start;
+  padding: var(--s-5);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.channels h2 {
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--ink-faint);
+  margin-bottom: var(--s-4);
+}
+.channels ul { list-style: none; padding: 0; display: grid; gap: var(--s-4); }
+.channels a { font-weight: 700; text-decoration: none; }
+.channels a:hover { text-decoration: underline; }
+.channels span { display: block; font-size: var(--t-xs); color: var(--ink-muted); }
+
+/* --------------------------------------------------------------------------- */
+/* Search results                                                              */
+/* --------------------------------------------------------------------------- */
+.search-page__form {
+  display: flex;
+  gap: var(--s-3);
+  margin-top: var(--s-6);
+  max-width: 34rem;
+}
+.search-page__form label { display: contents; }
+.search-page__form input {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--line-dark);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--white);
+  font: inherit;
+}
+.search-page__form input::placeholder { color: var(--ink-invert-faint); }
+
+.search-page__status {
+  font-family: var(--font-mono);
+  font-size: var(--t-sm);
+  color: var(--ink-muted);
+}
+.search-page__section { margin-top: var(--s-7); }
+.search-page__section:first-of-type { margin-top: var(--s-5); }
+.search-page__section > h2 {
+  font-size: var(--t-xs);
+  font-family: var(--font-mono);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--ink-faint);
+  padding-bottom: var(--s-3);
+  border-bottom: 1px solid var(--line);
+  margin-bottom: var(--s-4);
+}
+.search-page__count { color: var(--accent-text); }
+
+.search-result {
+  padding: var(--s-4) 0;
+  border-bottom: 1px solid var(--line);
+  max-width: 50rem;
+}
+.search-result h3 { font-size: var(--t-md); }
+.search-result h3 a { text-decoration: none; color: var(--ink); }
+.search-result h3 a:hover { color: var(--o-900); text-decoration: underline; }
+.search-result p { font-size: var(--t-sm); color: var(--ink-muted); margin-top: var(--s-2); }
+.search-result mark {
+  background: var(--o-100);
+  color: var(--o-900);
+  border-radius: 3px;
+  padding: 0 0.15em;
+}
+.search-result__url {
+  font-family: var(--font-mono);
+  font-size: var(--t-xs);
+  color: var(--ink-faint);
+  word-break: break-all;
+}
+
+/* --------------------------------------------------------------------------- */
+/* Sitemap                                                                     */
+/* --------------------------------------------------------------------------- */
+.sitemap {
+  display: grid;
+  gap: var(--s-7) var(--s-6);
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  align-items: start;
+}
+.sitemap__group h2 {
+  font-size: var(--t-md);
+  padding-bottom: var(--s-3);
+  border-bottom: 2px solid var(--o-500);
+  margin-bottom: var(--s-4);
+}
+.sitemap__group h2 a { text-decoration: none; color: var(--ink); }
+.sitemap__group h2 a:hover { color: var(--o-900); }
+.sitemap__group ul { list-style: none; padding: 0; display: grid; gap: var(--s-4); }
+.sitemap__group li a { font-weight: 700; text-decoration: none; }
+.sitemap__group li a:hover { text-decoration: underline; }
+.sitemap__group span,
+.sitemap__note {
+  display: block;
+  font-size: var(--t-xs);
+  line-height: 1.55;
+  color: var(--ink-muted);
+  margin-top: var(--s-1);
+}
+
+/* --------------------------------------------------------------------------- */
+/* Post artwork                                                                */
+/* --------------------------------------------------------------------------- */
+
+/* On a post: overlapping the dark head, so the art reads as belonging to the
+   article rather than floating above it.
+   Capped at the head's own measure — at the full container width a 16:9 card
+   was nearly 500px tall and became the article's subject rather than its
+   illustration. */
+.post-art { margin-top: -3rem; position: relative; z-index: 2; }
+.post-art img { max-width: 44rem; }
+.post-art img {
+  width: 100%;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-lift);
+}
+.band--after-art { padding-top: var(--s-7); }
+
+/* In a listing: a third column before the date, and only for posts that have
+   artwork — the grid switches per item rather than reserving an empty slot. */
+.post-item--art {
+  grid-template-columns: 12rem 6.5rem 1fr;
+  align-items: start;
+}
+.post-item__art { display: block; border-radius: var(--radius-sm); overflow: hidden; }
+.post-item__art img { width: 100%; display: block; }
+
+@media (max-width: 52rem) {
+  .post-item--art { grid-template-columns: 1fr; gap: var(--s-4); }
+  .post-art { margin-top: -2rem; }
+}
+
+/* Page artwork: same overlap as a post's, so the two read as one device. */
+.page-art { margin-top: -3rem; position: relative; z-index: 2; }
+.page-art img {
+  width: 100%;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-lift);
+}
+@media (max-width: 52rem) {
+  .page-art { margin-top: -2rem; }
+}
+
+/* The release announcement, beside the download prerequisites. */
+.release-art {
+  width: 100%;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+}

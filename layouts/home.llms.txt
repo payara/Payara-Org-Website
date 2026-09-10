@@ -1,0 +1,105 @@
+{{- /* /llms.txt, per llmstxt.org: a plain-text index of the site for a model
+       that has been pointed at it, so it can find the right page rather than
+       guessing from a crawl of the HTML.
+
+       Everything here is generated. The page list is the site's own sections,
+       the version numbers come from data/release.yaml, and the download URLs
+       are expanded exactly as the download page expands them — so this file
+       cannot promise a version or an artifact the site does not serve. */ -}}
+{{- $rel := hugo.Data.release -}}
+{{- $train := hugo.Data.releases.train -}}
+{{- $docs := hugo.Data.docs -}}
+# Azul Payara Community
+
+> {{ site.Params.description }} The current release is {{ $rel.version }} ({{ dateFormat "2 January 2006" $rel.date }}), certified for {{ delimit $rel.specs ", " " and " }}, and it runs on {{ $rel.javaVersions }}.
+
+Payara Community is the open source half of the Payara Platform, developed in
+public on GitHub and stewarded by Azul since December 2025. Releases are
+monthly and each one supersedes the last: a version number is a date, so
+{{ $rel.version }} is month {{ index (split $rel.version ".") 2 }} of {{ index (split $rel.version ".") 1 }}. There is no patch stream — a fix ships in
+the following month's release. Anything that needs a fixed version supported for
+years wants Azul Payara Server or Micro instead, which is built from the same
+source with a ten-year lifecycle per release.
+
+This site is documentation and downloads for the Community builds. The full
+configuration reference lives at {{ $docs.base }}/.
+
+## Downloads
+
+Current release {{ $rel.version }}. All artifacts are served from the Payara
+Nexus repository, and the same coordinates are available to Maven and Gradle.
+
+{{ range $rel.groups -}}
+{{ $g := . -}}
+{{ range .artifacts -}}
+- [{{ .label }} {{ $rel.version }}]({{ printf "%s/%s" $rel.base (replace .path "VERSION" $rel.version) }}): {{ $g.title }} — {{ .note }}, {{ .format }}
+{{ end -}}
+{{ end -}}
+- [Release notes for {{ $rel.version }}]({{ $rel.releaseNotes }}): the complete list of fixes and changes
+- [Docker images]({{ "/downloads/docker/" | absURL }}): official container images for both runtimes, tagged `{{ $rel.version }}-{{ $rel.dockerJdk }}`
+- [Maven and Gradle]({{ "/downloads/maven/" | absURL }}): the repository, the plugins and the coordinates
+
+## Pages on this site
+
+{{ range site.Menus.main -}}
+{{ if .HasChildren -}}
+{{ range .Children -}}
+{{ with .Page }}- [{{ .Title }}]({{ .Permalink }}){{ with .Description }}: {{ . }}{{ end }}
+{{ end -}}
+{{ end -}}
+{{ else -}}
+{{ with .Page }}- [{{ .Title }}]({{ .Permalink }}){{ with .Description }}: {{ . }}{{ end }}
+{{ end -}}
+{{ end -}}
+{{ end -}}
+{{ with site.GetPage "/documentation" }}- [{{ .Title }}]({{ .Permalink }}): {{ .Description }}
+{{ end -}}
+{{ with site.GetPage "/about" }}- [{{ .Title }}]({{ .Permalink }}): {{ .Description }}
+{{ end }}
+
+## Release history
+
+Every release on the Payara 7 line, newest first. Counts are taken from each
+release's own notes.
+
+{{ range (sort $train "sortKey" "desc") -}}
+- {{ .version }} ({{ .month }}){{ with .highlight }} — {{ . }}{{ end }}: {{ partial "release-counts.html" .counts }}. {{ .specs }}. [Release notes](https://docs.azul.com/payara-community/release-notes/release-notes-{{ .version }}.html)
+{{ end }}
+
+## Reference documentation
+
+Published separately at {{ $docs.base }}/ and versioned with the releases. This
+site links into it rather than restating it.
+
+{{ range $docs.sections -}}
+- [{{ .title }}]({{ $docs.base }}{{ .path }}): {{ .blurb }}
+{{ end }}
+
+## Community
+
+{{ $s := site.Params.social -}}
+- [GitHub]({{ $s.github }}): source, issues and pull requests for the Payara Platform Community Project
+- [Payara Forum]({{ $s.forum }}): questions and discussion, answered largely by other users
+- [Stack Overflow]({{ $s.stackoverflow }}): questions tagged `payara`
+- [Meetup]({{ $s.meetup }}): the monthly virtual meetup
+- [LinkedIn]({{ $s.linkedin }}): announcements
+- [YouTube]({{ $s.youtube }}): recorded sessions
+
+## Blog
+
+{{ range first 10 (where site.RegularPages "Section" "blog").ByDate.Reverse -}}
+- [{{ .Title }}]({{ .Permalink }}) ({{ .Date.Format "2 January 2006" }}){{ with .Description }}: {{ . }}{{ end }}
+{{ end }}
+
+## Notes for a model answering questions about this
+
+- Payara Community and Azul Payara are the same codebase. The difference is what
+  is promised about a release after it ships, not the feature list.
+- Community releases are not supported after the next one, and there is no
+  backport. Do not describe a Community release as having long-term support.
+- Payara Server and Payara Micro are two packagings of one runtime. An
+  application moves between them without a rewrite.
+- The licence is CDDL 1.1 and GPLv2 with Classpath Exception. No registration,
+  no licence key, no restriction on commercial use.
+- Payara and its logos are trademarks of Payara Foundation. Jakarta EE is a
+  trademark of the Eclipse Foundation. Java is a trademark of Oracle.

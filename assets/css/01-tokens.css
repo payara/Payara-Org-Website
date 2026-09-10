@@ -1,0 +1,99 @@
+/* ---------------------------------------------------------------------------
+   Design tokens — Azul Payara Community
+   Palette and type are taken from the Azul brand guidelines, slides 14-18
+   (typography) and 32/37 (the Payara Community colour ramp).
+   The two rules the guidelines set for contrast are baked in below:
+   text on light uses Orange 900, text on dark uses Orange 100.
+   --------------------------------------------------------------------------- */
+:root {
+  /* Orange ramp, verbatim from the brand deck */
+  --o-100: #ffe7cc;
+  --o-200: #ffd39f;
+  --o-300: #fcb568;
+  --o-400: #f99d41;
+  --o-500: #f48622;
+  --o-600: #e5650e;
+  --o-700: #c44b0e;
+  --o-800: #962d0c;
+  --o-900: #7c1f09;
+
+  --navy: #162241;
+  --navy-800: #1d2c53;
+  --navy-700: #2a3a68;
+  --white: #ffffff;
+
+  /* Azul purple — "necessary use only" in the guidelines, so it appears
+     exactly once on this site: the strip that credits Azul in the footer. */
+  --azul-purple: #925cff;
+
+  /* Surfaces. The warm tint is Orange 100 pulled almost to white so the light
+     pages still read as part of the palette. */
+  --surface:        #ffffff;
+  --surface-warm:   #fffaf4;
+  --surface-warm-2: #fff3e6;
+  --surface-dark:   var(--navy);
+
+  /* Ink */
+  --ink:        #14192b;
+  --ink-muted:  #4d5673;
+  --ink-faint:  #626a85;   /* AA at small sizes on every surface here */
+  --ink-invert: #ffffff;
+  --ink-invert-muted: #b9c2da;
+  --ink-invert-faint: #9aa5c6;  /* 5.5:1 on navy — fine at small sizes */
+  --ink-on-navy-link: #dbe2f4;  /* nav and footer links */
+  --ink-code:         #e7ecfa;  /* unhighlighted code on navy */
+  --navy-sunk:        #0f1730;  /* a code block inside a navy band */
+  --azul-purple-text: #cdb6ff;  /* the purple, lifted to read on navy */
+
+  /* Action colours, chosen for WCAG AA at their actual sizes */
+  --accent:            var(--o-600);  /* graphics, rules, large numerals */
+  --accent-text:       var(--o-900);  /* links and inline emphasis on light */
+  --accent-text-dark:  var(--o-100);  /* links and eyebrows on navy */
+  --accent-fill:       var(--o-700);  /* button background, white label */
+  --accent-fill-hover: var(--o-800);
+
+  --line:      #ecdfd2;
+  --line-firm: #d9c6b3;
+  --line-dark: rgba(255, 231, 204, 0.18);
+
+  /* Type. The licensed brand face wins wherever it is installed; Mulish is the
+     self-hosted stand-in that ships with the site. */
+  --font-sans: "Avenir Next LT Pro", "Avenir Next", Mulish, Avenir,
+               "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  /* A 1.25 scale from 1rem, tightened at the display end where the brand's
+     Bold weight wants less air between the letters. */
+  --t-xs:   0.78rem;
+  --t-sm:   0.875rem;
+  --t-base: 1rem;
+  --t-md:   1.125rem;
+  --t-lg:   1.3rem;
+  --t-xl:   1.65rem;
+  --t-2xl:  2.1rem;
+  --t-3xl:  2.7rem;
+  --t-4xl:  clamp(2.4rem, 5.2vw, 3.9rem);
+  --t-hero: clamp(2.35rem, 6vw, 4.6rem);
+
+  --lh-tight: 1.04;
+  --lh-snug:  1.22;
+  --lh-body:  1.62;
+
+  /* Space, 4px based */
+  --s-1: 0.25rem;  --s-2: 0.5rem;   --s-3: 0.75rem;  --s-4: 1rem;
+  --s-5: 1.5rem;   --s-6: 2rem;     --s-7: 3rem;     --s-8: 4rem;
+  --s-9: 6rem;     --s-10: 8rem;
+
+  --wrap: 76rem;
+  --wrap-narrow: 46rem;
+
+  --radius:    14px;
+  --radius-sm: 8px;
+  --radius-lg: 22px;
+
+  --shadow-sm: 0 1px 2px rgba(22, 34, 65, 0.06), 0 2px 8px rgba(22, 34, 65, 0.05);
+  --shadow-md: 0 2px 4px rgba(22, 34, 65, 0.05), 0 14px 34px rgba(22, 34, 65, 0.09);
+  --shadow-lift: 0 4px 8px rgba(22, 34, 65, 0.06), 0 24px 48px rgba(22, 34, 65, 0.14);
+
+  --ease: cubic-bezier(0.2, 0.7, 0.3, 1);
+}

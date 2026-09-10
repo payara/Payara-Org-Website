@@ -1,0 +1,113 @@
+# The Payara Community release train.
+#
+# Every field here is read off the published release notes at
+# docs.azul.com/payara-community/release-notes/ — the version list, the
+# supported specifications and the counts per section. Nothing is estimated:
+# the release notes carry no publication date, so this file records the month
+# the version number itself names and no day.
+#
+# Adding a release: copy the newest block, change the version, `sortKey` and
+# `month`, and count the entries in each section of its release notes. Leave
+# `highlight` empty unless there is a headline worth naming — the rail falls
+# back to the counts, which is the honest default.
+train:
+  - version: "7.2025.1"
+    sortKey: "2025-01"
+    month: "Jan 2025"
+    specs: "Jakarta EE 11 · MicroProfile 6.1"
+    highlight: "First stable release on the Payara 7 line"
+    counts:
+      security: 0
+      bugs: 3
+      improvements: 1
+      upgrades: 22
+  - version: "7.2025.2"
+    sortKey: "2025-02"
+    month: "Feb 2025"
+    specs: "Jakarta EE 11 · MicroProfile 6.1"
+    highlight: ""
+    counts:
+      security: 1
+      bugs: 6
+      improvements: 3
+      upgrades: 3
+  - version: "7.2026.1"
+    sortKey: "2026-01"
+    month: "Jan 2026"
+    specs: "Jakarta EE 11 · MicroProfile 6.1"
+    highlight: ""
+    counts:
+      security: 3
+      bugs: 3
+      improvements: 1
+      upgrades: 17
+  - version: "7.2026.2"
+    sortKey: "2026-02"
+    month: "Feb 2026"
+    specs: "Jakarta EE 11 · MicroProfile 6.1"
+    highlight: ""
+    counts:
+      security: 0
+      bugs: 2
+      improvements: 9
+      upgrades: 12
+  - version: "7.2026.3"
+    sortKey: "2026-03"
+    month: "Mar 2026"
+    specs: "Jakarta EE 11 · MicroProfile 6.1"
+    highlight: ""
+    counts:
+      security: 0
+      bugs: 11
+      improvements: 5
+      upgrades: 8
+  - version: "7.2026.4"
+    sortKey: "2026-04"
+    month: "Apr 2026"
+    specs: "Jakarta EE 11 · MicroProfile 6.1"
+    highlight: ""
+    counts:
+      security: 0
+      bugs: 7
+      improvements: 3
+      upgrades: 13
+  - version: "7.2026.5"
+    sortKey: "2026-05"
+    month: "May 2026"
+    specs: "Jakarta EE 11 · MicroProfile 6.1"
+    highlight: ""
+    counts:
+      security: 2
+      bugs: 1
+      improvements: 7
+      upgrades: 10
+  - version: "7.2026.6"
+    sortKey: "2026-06"
+    month: "Jun 2026"
+    specs: "Jakarta EE 11 · MicroProfile 6.1"
+    highlight: ""
+    counts:
+      security: 1
+      bugs: 11
+      improvements: 9
+      upgrades: 21
+  - version: "7.2026.7"
+    sortKey: "2026-07"
+    month: "Jul 2026"
+    specs: "Jakarta EE 11 · MicroProfile 6.1"
+    highlight: "Brute-force attack prevention"
+    counts:
+      security: 1
+      bugs: 5
+      improvements: 4
+      upgrades: 10
+  - version: "7.2026.8"
+    sortKey: "2026-08"
+    month: "Aug 2026"
+    specs: "Jakarta EE 11 · MicroProfile 7.1"
+    highlight: "Jakarta Agentic AI preview, MicroProfile 7.1"
+    counts:
+      security: 0
+      bugs: 4
+      improvements: 9
+      upgrades: 9

@@ -1,0 +1,18 @@
+<section class="page-head">
+  <div class="wrap page-head__inner">
+    {{ partial "breadcrumbs.html" . }}
+    {{ with .Params.eyebrow }}<p class="eyebrow">{{ . }}</p>{{ end }}
+    <h1>{{ .Title }}</h1>
+    {{ with .Params.lede }}<p>{{ . }}</p>{{ else }}{{ with .Description }}<p>{{ . }}</p>{{ end }}{{ end }}
+    {{ with .Params.actions }}
+    {{/* Front matter cannot run shortcodes, so a label may write VERSION and
+         have it replaced here — the same placeholder data/release.yaml uses. */}}
+    <div class="btn-row">
+      {{ range $i, $a := . }}
+      {{ $label := replace $a.label "VERSION" hugo.Data.release.version }}
+      <a class="btn {{ if eq $i 0 }}btn--primary{{ else }}btn--on-dark{{ end }}" href="{{ $a.url }}" {{ partial "link-attrs.html" $a.url }}>{{ $label }}</a>
+      {{ end }}
+    </div>
+    {{ end }}
+  </div>
+</section>
