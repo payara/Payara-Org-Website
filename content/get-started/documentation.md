@@ -24,8 +24,8 @@ configuration; this site links into it rather than restating it.
 ## Also there
 
 - [Release notes](https://docs.azul.com/payara-community/release-notes/) — what changed in each monthly release
-- [Certification results](https://docs.azul.com/payara-community/certification/) — Jakarta EE Platform and Web Profile TCK results
-- [Security advisories](https://docs.azul.com/payara-community/security/) — vulnerability notices for the platform
+- [Certification results]({{% doc "jakarta-ee-certification" %}}) — Jakarta EE Platform and Web Profile TCK results
+- [Security advisories]({{% doc "security" %}}) — vulnerability notices for the platform
 
 ## If the documentation is wrong
 
