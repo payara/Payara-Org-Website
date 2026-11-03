@@ -47,9 +47,9 @@ test.describe('desktop header', () => {
       .toHaveText('Payara Micro Community');
   });
 
-  test('a blog post lights the Blog item, which owns no menu child', async ({ page }) => {
-    await page.goto('blog/hello-world-in-one-jar/');
-    await expect(page.locator('.masthead__list a[data-in-section]')).toHaveText('Blog');
+  test('the blog page lights the Blog item, which owns no menu child', async ({ page }) => {
+    await page.goto('blog/');
+    await expect(page.locator('.masthead__list a[aria-current="page"]')).toHaveText('Blog');
   });
 
   test('opening search does not move the download button', async ({ page }) => {
@@ -136,13 +136,10 @@ test.describe('breadcrumbs', () => {
     await expect(page.locator('.crumbs')).toHaveCount(0);
   });
 
-  test('a blog post skips the year directory, which has no page', async ({ page }) => {
-    // content/blog/2026/ is a filing directory with `render: never`, so it has
-    // no address — the trail has to step over it rather than link to nothing.
-    await page.goto('blog/hello-world-in-one-jar/');
+  test('the blog page shows Home, then Blog', async ({ page }) => {
+    await page.goto('blog/');
     const labels = await page.locator('.crumbs a, .crumbs [aria-current]').allInnerTexts();
-    expect(labels.slice(0, 2)).toEqual(['Home', 'Blog']);
-    expect(labels.join(' ')).not.toMatch(/2026/);
+    expect(labels).toEqual(['Home', 'Blog']);
   });
 });
 

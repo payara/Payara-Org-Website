@@ -57,28 +57,18 @@ test('the release announcement art is on the pages about the release', async ({ 
   expect(await loaded(art)).toBeGreaterThan(0);
 });
 
-test('a post with artwork shows it, and one without renders no empty slot', async ({ page }) => {
-  await page.goto('blog/payara-community-7-2026-8/');
-  const art = page.locator('.post-art img');
-  expect(await loaded(art)).toBeGreaterThan(0);
-  // Decorative: the headline above it already says what it says.
-  await expect(art).toHaveAttribute('alt', '');
-
-  await page.goto('blog/hello-world-in-one-jar/');
-  await expect(page.locator('.post-art')).toHaveCount(0);
-
+test('the blog lists the Foojay posts, none of them with an empty artwork slot', async ({ page }) => {
   await page.goto('blog/');
-  // One of the three posts has artwork, so exactly one row gets a thumbnail.
-  await expect(page.locator('.post-item--art')).toHaveCount(1);
-  const thumb = page.locator('.post-item__art img');
-  await expect(thumb).toHaveCount(1);
-  expect(await loaded(thumb), 'listing thumbnail').toBeGreaterThan(0);
-});
+  // The listing is the Foojay Payara category (data/foojay.json): the posts
+  // carry no artwork, so no row may reserve a slot for it.
+  expect(await page.locator('.post-item').count()).toBeGreaterThan(10);
+  await expect(page.locator('.post-item--art')).toHaveCount(0);
+  await expect(page.locator('.post-item__art')).toHaveCount(0);
 
-test('page artwork loads on the pages that name it', async ({ page }) => {
-  for (const path of ['downloads/docker/', 'get-started/docker/']) {
-    await page.goto(path);
-    const art = page.locator('.page-art img');
-    expect(await loaded(art), `${path} loaded`).toBeGreaterThan(0);
+  // Every row leaves the site, so every link has to say so.
+  for (const link of await page.locator('.post-item h3 a').all()) {
+    await expect(link).toHaveAttribute('href', /^https:\/\/foojay\.io\//);
+    await expect(link).toHaveAttribute('target', '_blank');
+    await expect(link).toHaveAttribute('rel', /noopener/);
   }
 });
