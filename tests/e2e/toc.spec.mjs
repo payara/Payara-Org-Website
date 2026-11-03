@@ -56,7 +56,7 @@ test.describe('table of contents', () => {
       // Two content sections is below the threshold — a two-item sidebar costs
       // more attention than it saves. /community/ has plenty of headings in
       // its TEMPLATE, which is exactly why the rule counts only .Content.
-      for (const path of ['community/meetups/', 'community/java-user-groups/']) {
+      for (const path of ['community/java-user-groups/']) {
         await page.goto(path);
         await expect(page.locator('.toc'), `${path} should not have a TOC`).toHaveCount(0);
       }

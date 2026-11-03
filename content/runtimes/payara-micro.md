@@ -64,7 +64,7 @@ java -jar payara-micro.jar --deploy myapp.war --clusterName orders
 
 The full list is long and it is documented:
 
-- [Payara Micro command-line options](https://docs.azul.com/payara-community/documentation/payara-micro/)
+- [Payara Micro command-line options]({{% doc "payara-micro" %}})
 
 ## Packaging an uber-JAR
 

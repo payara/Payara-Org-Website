@@ -66,6 +66,18 @@ jobs:
       - name: Check links
         run: node tests/links.mjs --remote
 
+      # Second opinion on the same public/ directory, from a dedicated checker:
+      # any dead link, including the ones inside prose, fails the build.
+      # 429 is accepted because a rate-limited answer is not a broken link.
+      - name: Check links (lychee)
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --no-progress --max-retries 3 --accept 200..=299,429
+            --root-dir ${{ github.workspace }}/public
+            './public/**/*.html'
+          fail: true
+
       # The browser half. Everything above is static analysis; this is the only
       # thing that can tell whether the site WORKS — search is filled in
       # client-side by Pagefind, the menus and the table of contents exist only

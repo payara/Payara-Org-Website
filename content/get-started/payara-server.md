@@ -113,6 +113,6 @@ admin password. `asadmin change-admin-password` sets one, and
 
 ## Where to go next
 
-- [Payara Server documentation](https://docs.azul.com/payara-community/documentation/payara-server/) — domains, JVM options, security realms, monitoring
+- [Payara Server documentation]({{% doc "payara-server" %}}) — domains, JVM options, security realms, monitoring
 - [Getting started with Payara Micro](/get-started/payara-micro/) — the same application, no domain
 - [Ask on the forum](https://forum.payara.fish/) if step three did not go as described

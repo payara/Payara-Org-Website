@@ -10,8 +10,8 @@
 
        A release with no named highlight shows what it actually contained —
        the counts from its own release notes — rather than a made-up headline. */ -}}
-{{ $rel := hugo.Data.release }}
-{{ $train := hugo.Data.releases.train }}
+{{ $rel := partial "release.html" . }}
+{{ $train := hugo.Data.releases.releases }}
 <div class="wrap rail">
   <div class="rail__card">
     <p class="rail__label">

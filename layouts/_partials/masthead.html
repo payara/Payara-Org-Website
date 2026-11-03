@@ -1,4 +1,4 @@
-{{ $rel := hugo.Data.release }}
+{{ $rel := partial "release.html" . }}
 <header class="masthead">
   <div class="wrap masthead__inner">
     <a class="masthead__logo" href="{{ site.Home.RelPermalink }}" aria-label="{{ .Site.Title }} — home">

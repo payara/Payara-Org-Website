@@ -1,0 +1,200 @@
+[
+  {
+    "title": "What's New In The October 2026 Azul Payara Release?",
+    "link": "https://foojay.io/today/whats-new-in-the-october-2026-azul-payara-release/",
+    "date": "2026-10-14",
+    "summary": "The October 2026 release brings Payara Community 7.2026.10, as well as Azul Payara Server & Micro 7.5.0, 6.43.0, 5.92.0 & 4.1.2.191.60. The headline for Payara Community is day-to-day operations. SSH nodes no longer require elevated permissions, two new commands, delete-jvm-option and…"
+  },
+  {
+    "title": "What's New In The September 2026 Azul Payara Release?",
+    "link": "https://foojay.io/today/whats-new-in-the-september-2026-azul-payara-release/",
+    "date": "2026-09-16",
+    "summary": "The September 2026 release brings Azul Payara Server & Micro 7.4.0, Payara Community 7.2026.9, as well as Azul Payara Server & Micro 6.42.0 5.91.0 & 4.1.2.191.59. The headline for Azul Payara is MicroProfile 7.1. It shipped in the Community release last month; this cycle it arrives on both the…"
+  },
+  {
+    "title": "What's New in the August 2026 Azul Payara Release?",
+    "link": "https://foojay.io/today/whats-new-in-the-august-2026-azul-payara-release/",
+    "date": "2026-08-24",
+    "summary": "The August 2026 release brings Azul Payara Server and Micro 7.3.0, Azul Payara Community 7.2026.8, Azul Payara Server and Micro 6.41.0, Azul Payara Server and Micro 5.90.0, and Azul Payara Server and Micro 4.1.2.191.58. The headline is in the Community edition. Azul Payara Community 7.2026.8 ships…"
+  },
+  {
+    "title": "What's New In The July 2026 Azul Payara Release?",
+    "link": "https://foojay.io/today/whats-new-in-the-july-2026-azul-payara-release/",
+    "date": "2026-07-23",
+    "summary": "The July 2026 release brings Azul Payara 7.2.0, Azul Payara Community 7.2026.7, Azul Payara 6.40.0, Azul Payara 5.89.0, and Azul Payara 4.1.2.191.57. A single security fix runs through every release, backported from the 7 line down to Payara 4: brute force attack prevention for authentication.…"
+  },
+  {
+    "title": "What's New In The June 2026 Azul Payara Release?",
+    "link": "https://foojay.io/today/whats-new-in-the-june-2026-azul-payara-release/",
+    "date": "2026-06-24",
+    "summary": "The June 2026 cycle ships the first regular monthly release of the Payara 7 line, plus a critical security fix that lands across every supported branch. Azul Payara 7.1.0 continues the Jakarta EE 11 line that went generally available in May, and is joined by Azul Payara Community 7.2026.6, Azul…"
+  },
+  {
+    "title": "A New Chapter for the Payara Community",
+    "link": "https://foojay.io/today/a-new-chapter-for-the-payara-community/",
+    "date": "2026-05-18",
+    "summary": "Something has been in the works since Azul completed its acquisition of Payara in December 2025, and today we’re ready to share it: the community edition of Payara has a new name and logo – but not so very different from the one you already know! Payara Platform Community is now Azul Payara…"
+  },
+  {
+    "title": "What's New in the May 2026 Payara Platform Release | Azul",
+    "link": "https://foojay.io/today/whats-new-in-the-may-2026-azul-payara-release/",
+    "date": "2026-05-14",
+    "summary": "The May 2026 release is the largest Payara milestone since the project’s inception. Azul Payara Server 7 and Azul Payara Micro 7 ship as generally available, both certified against Jakarta EE 11. This is the first major Payara product release under the Azul brand, arriving six months after Azul…"
+  },
+  {
+    "title": "Spring Boot Actuator Health for MicroProfile Developers",
+    "link": "https://foojay.io/today/spring-boot-actuator-health-for-microprofile-developers/",
+    "date": "2026-03-26",
+    "summary": "If you worked with MicroProfile Health, you already understand the value of exposing application health information through standardized endpoints. You know about liveness, readiness and startup probes. You implemented the HealthCheck interface and annotated your procedures with @Liveness,…"
+  },
+  {
+    "title": "Shaping Jakarta Agentic AI Together",
+    "link": "https://foojay.io/today/shaping-jakarta-agentic-ai-together-watch-the-open-conversation/",
+    "date": "2026-03-02",
+    "summary": "Last week, Eclipse Foundation and Payara hosted Jakarta Agentic AI, An Open Conversation, an open house Jakarta TechTalk session, exploring a brand new initiative under the Eclipse Foundation. If you could not join us live, the full recording is now available. What is Jakarta Agentic AI? Jakarta…"
+  },
+  {
+    "title": "Personal Branding Tips for Java Developers",
+    "link": "https://foojay.io/today/watch-the-recording-diy-technical-marketing-for-java-developers/",
+    "date": "2026-02-26",
+    "summary": "The software development industry is more competitive than ever. Being a strong technical expert is essential, but on its own it is often not enough to grow your career or open new opportunities. In this short, practical talkDIY Technical Marketing, Real World Tips For Building A Successful…"
+  },
+  {
+    "title": "GlassFish 8 is here with Jakarta EE 11, virtual threads, and Jakarta Data",
+    "link": "https://foojay.io/today/glassfish-8-is-here-with-jakarta-ee-11-virtual-threads-and-jakarta-data/",
+    "date": "2026-02-18",
+    "summary": "The final version of Eclipse GlassFish 8 is here, released on 5 February 2026. As a GlassFish committer, I’d like to share what it brings for the Java community and some behind-the-scenes stories from the development process Recently my company OmniFish published an announcement article introducing…"
+  },
+  {
+    "title": "Enterprise Java in Practice",
+    "link": "https://foojay.io/today/enterprise-java-in-practice-fragmentation-platforms-and-real-world-trade-offs/",
+    "date": "2026-01-29",
+    "summary": "Enterprise Java has matured into one of the most stable and widely adopted ecosystems in software development. Yet for many teams, the biggest challenges no longer come from the language itself, but from the complexity of the environments built around it. Modern enterprise Java teams are dealing…"
+  },
+  {
+    "title": "What’s New in the January 2026 Payara Platform Release?",
+    "link": "https://foojay.io/today/whats-new-in-the-january-2026-payara-platform-release/",
+    "date": "2026-01-26",
+    "summary": "As we begin 2026, we’re pleased to announce new releases across all Payara Platform editions this January: Payara Platform Community 7.2026.1, Payara Platform Enterprise 6.34.0 and 5.83.0. These releases deliver important security fixes, address deployment and administration issues as well as…"
+  },
+  {
+    "title": "Scalable Enterprise Java for the Cloud",
+    "link": "https://foojay.io/today/scalable-enterprise-java-for-the-cloud/",
+    "date": "2025-12-18",
+    "summary": "We’re excited to introduce Scalable Enterprise Java for the Cloud, a new free eBook created through a close collaboration between Payara, Java Champion Otavio Santana, and the Oracle NoSQL team Dario Vega & Michael Brey. This project brings together different parts of the Java ecosystem with a…"
+  },
+  {
+    "title": "From Spring Boot To Jakarta EE 11",
+    "link": "https://foojay.io/today/from-spring-boot-to-jakarta-ee-11-how-payara-starter-eases-the-transition/",
+    "date": "2025-11-28",
+    "summary": "If you’ve been living in the Spring ecosystem, you’re used to fast project setup. Spring Initializr gives you a sleek interface, some starter dependencies and a running project within minutes. Now you’re moving to Jakarta EE, where do you begin? In this blog, you’ll see how Spring developers can…"
+  },
+  {
+    "title": "Spring Framework 7.0 Jakarta EE 11 Compatibility",
+    "link": "https://foojay.io/today/spring-framework-7-0-and-spring-data-2025-1-0-embrace-jakarta-ee-11-compatibility/",
+    "date": "2025-11-21",
+    "summary": "The recent releases ofSpring Framework 7.0 and Spring Data 2025.1.0 mark an important milestone for the Java ecosystem, with both now aligned with Jakarta EE 11. This compatibility represents a continued convergence between the two major Enterprise Java Platforms. Why This Matters Compatibility with…"
+  },
+  {
+    "title": "Goodbye Payara Community 6, welcome Payara Community 7",
+    "link": "https://foojay.io/today/goodbye-payara-community-6-on-to-the-next-chapter-with-payara-community-7/",
+    "date": "2025-11-20",
+    "summary": "With the November 2025 release, Payara community reached an important milestone. Payara Platform Community 6 received its final update , marking the official end of community support for the 6.x line. At the same time, we introduced Payara Platform Community 7, a new generation of the platform built…"
+  },
+  {
+    "title": "Payara Cloud Hackathon is Open for Sign-ups!",
+    "link": "https://foojay.io/today/payara-cloud-hackathon-is-open-for-sign-ups/",
+    "date": "2024-03-07",
+    "summary": "We’re excited to announce that the 2nd edition of Payara Hackathon is now open for sign ups! Find out more and sign up here! The Payara Cloud Hackathon will be running from the 11th until the 31st of March and this time, we are looking for applications that tackle environmental, social, and economic…"
+  },
+  {
+    "title": "Flexible Jakarta EE Apps With Apache CouchDB NoSQL Database",
+    "link": "https://foojay.io/today/build-flexible-jakarta-ee-applications-with-apache-couchdb-nosql-database/",
+    "date": "2024-02-19",
+    "summary": "Are you a Jakarta EE developer interested in leveraging the power of NoSQL databases for your applications? This webinar - watch the recording here - is designed specifically to introduce you to the world of NoSQL through CouchDB, a high-performance, scalable database ideal for cloud-native…"
+  },
+  {
+    "title": "Payara Platform Roadmap 2024",
+    "link": "https://foojay.io/today/payara-platform-roadmap-2024/",
+    "date": "2024-01-17",
+    "summary": "Now that New Year is here, we reflect on 2023 and look ahead to what you can expect from our entire suite of Payara products in 2024. What is the future for Payara Community, Enterprise and Payara Cloud? Read below to find out more about Payara Rodmap in the coming months - Java 21 compatibility,…"
+  },
+  {
+    "title": "Enterprise Java Applications With Jakarta EE and Vaadin",
+    "link": "https://foojay.io/today/enterprise-java-application-development-with-jakarta-ee-and-vaadin/",
+    "date": "2023-07-12",
+    "summary": "Watch this webinar recording to get an overview of the Vaadin framework and learn how to use it to build modern web applications on the Jakarta EE Platform in pure Java, without any frontend framework. Find out more about the core features of Jakarta EE, like its dependency injection (Jakarta CDI)…"
+  },
+  {
+    "title": "Exploring Java Records In A Jakarta EE Context",
+    "link": "https://foojay.io/today/exploring-java-records-in-a-jakarta-ee-context/",
+    "date": "2023-06-14",
+    "summary": "Java Records, one of the major highlights of the Java 16 release, provides a concise and immutable way to define classes for modelling data. This conciseness lends itself useful in a typical Jakarta EE application that can have a number of layers that need to share data. For example, the data layer…"
+  },
+  {
+    "title": "Getting Started With Jakarta EE 10 - Jakarta REST",
+    "link": "https://foojay.io/today/getting-started-with-jakarta-ee-10-jakarta-rest/",
+    "date": "2023-04-12",
+    "summary": "Jakarta EE 10 was released in September of 2022 as the first major release of the venerable Enterprise Java development platform since it was moved to the Eclipse Foundation. As a major release, it did come with a slew of updates to almost all the major specifications, including Jakarta REST. In…"
+  },
+  {
+    "title": "What’s New in Jakarta REST 3.1 in Jakarta EE 10?",
+    "link": "https://foojay.io/today/whats-new-in-jakarta-rest-3-1-in-jakarta-ee-10/",
+    "date": "2023-01-05",
+    "summary": "The Representational State Transfer or RESTful architecture is a stateless, HTTP based communication standard for modern applications. It was originally proposed by Dr. Roy Fielding in his PhD thesis. It has, over the years, become the default programming language-agnostic means of enabling…"
+  },
+  {
+    "title": "Payara Launches Payara Cloud – Serverless for Jakarta EE",
+    "link": "https://foojay.io/today/payara-launches-payara-cloud-serverless-approach-for-jakarta-ee/",
+    "date": "2022-11-15",
+    "summary": "The cloud native application runtime automates tasks like Kubernetes deployment, ingress and YAML. Payara has launched a new product ++Payara Cloud++, designed to run Jakarta EE apps easily and quickly on the cloud. Developers simply upload any web application following the Jakarta Web Profile…"
+  },
+  {
+    "title": "What is Jakarta RPC?",
+    "link": "https://foojay.io/today/what-is-jakarta-rpc/",
+    "date": "2022-11-10",
+    "summary": "Originally written by Alfonso Altamirano Jakarta EE is at the forefront of innovation in enterprise Java. This means staying close to the community and working on new specifications to meet developer needs. Now that Jakarta EE 10 has been released, the first release to bring new features since the…"
+  },
+  {
+    "title": "Payara Launches Jakarta EE 10 Platform Compatible Product",
+    "link": "https://foojay.io/today/payara-launches-jakarta-ee-10-platform-compatible-product/",
+    "date": "2022-09-22",
+    "summary": "22.09. 2022 . With the launch of Jakarta EE 10 today, Payara releases Payara 6 Community Alpha 4 immediately, bringing its new features directly to its product for innovation and learning*.* Payara is one of the few vendors to have a product certified against the Jakarta EE 10 Platform on the launch…"
+  },
+  {
+    "title": "Google Remote Procedure Call (gRPC) Example in Payara Server",
+    "link": "https://foojay.io/today/google-remote-procedure-call-grpc-example-in-payara-server/",
+    "date": "2022-08-25",
+    "summary": "Google Remote Procedure Call, or gRPC, is an open source Remote Procedure Call (RPC) framework focused on high performance and is portable to any environment. It is an alternative to REST, deemed by many as more efficient. After one of our customers requested it, the extension became available in…"
+  },
+  {
+    "title": "Ignore Infrastructure, Focus on Code, with Jakarta EE and Payara",
+    "link": "https://foojay.io/today/ignore-infrastructure-concentrate-on-code-with-jakarta-ee-and-payara-cloud/",
+    "date": "2022-08-09",
+    "summary": "Java EE, now Jakarta EE, makes it possible for developers to focus purely on the development of a Java enterprise application, solving the business logic without needing to think about infrastructure and operations when writing code. Payara Cloud extends this philosophy by also eliminating the need…"
+  },
+  {
+    "title": "What is a Java Uber-JAR and Why Is It Useful?",
+    "link": "https://foojay.io/today/what-is-a-java-uber-jar-and-why-is-it-useful/",
+    "date": "2022-08-04",
+    "summary": "An uber-JAR, also known as a fat JAR or JAR with dependencies, is a JAR file that contains not only a Java program but embeds its dependencies as well, and might also contain the web application that needs to be executed. In this article, we’ll describe the different variants of the artifact and the…"
+  },
+  {
+    "title": "Quick Fire Java: Java After Log4j",
+    "link": "https://foojay.io/today/quick-fire-java-java-after-log4j/",
+    "date": "2022-03-31",
+    "summary": "Watch a 10 minute discussion on Log4j, security processes and prioritization, and how Payara dealt with the vulnerability."
+  },
+  {
+    "title": "The State of Java in 2022",
+    "link": "https://foojay.io/today/the-state-of-java-in-2022/",
+    "date": "2022-01-25",
+    "summary": "While more than 26 years old, Java is still one of the top three most popular programming languages. Find out how to find out why and how!"
+  },
+  {
+    "title": "GlassFish & Payara Auto-Clustering for Jakarta EE Applications",
+    "link": "https://foojay.io/today/glassfish-payara-auto-clustering-jakarta-ee/",
+    "date": "2021-10-13",
+    "summary": "Check out out-of-box GlassFish & Payara auto-clustering implementation details and infrastructure topology specifics!"
+  }
+]

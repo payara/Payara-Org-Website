@@ -1,7 +1,7 @@
 {{- /* {{< release >}} prints the current version. The argument picks another
-       field of data/release.yaml, so prose and snippets stay correct across a
+       field of data/releases.yaml, so prose and snippets stay correct across a
        release bump: date, java, docker, plugin, api. */ -}}
-{{- $r := hugo.Data.release -}}
+{{- $r := partial "release.html" . -}}
 {{- $what := .Get 0 | default "version" -}}
 {{- if eq $what "date" -}}{{ dateFormat "2 January 2006" $r.date }}
 {{- else if eq $what "java" -}}{{ $r.javaVersions }}

@@ -70,4 +70,4 @@ dependencies {
 The ecosystem section of the documentation covers the full plugin
 configuration, the Arquillian containers and the IDE plugins.
 
-- [Ecosystem documentation](https://docs.azul.com/payara-community/documentation/ecosystem/)
+- [Ecosystem documentation]({{% doc "ecosystem" %}})

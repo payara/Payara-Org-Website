@@ -90,4 +90,4 @@ reproducible build needs.
 ## Where to go next
 
 - [All Docker images and tags](/downloads/docker/)
-- [Payara Micro documentation](https://docs.azul.com/payara-community/documentation/payara-micro/)
+- [Payara Micro documentation]({{% doc "payara-micro" %}})

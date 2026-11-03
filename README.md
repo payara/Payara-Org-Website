@@ -36,19 +36,21 @@ Actions.**
 
 ## Release day
 
-Everything that changes on release day lives in two files. No template edits.
+Everything that changes on release day lives in one file, `data/releases.yaml`.
+No template edits.
 
-**`data/release.yaml`** — the current release: version, date, headline,
-summary, the release-notes and blog links, the supported specifications and
-the artifact list. Artifact paths carry the literal string `VERSION`, which is
-replaced with the version above, so bumping `version:` re-points every download
-button. Also holds the values that prose and code samples reference through the
-`release` shortcode: the JDK tag used by the container images, the Payara Maven
-plugin version and the Jakarta EE API version.
+Copy the top block under `releases:` (the list is newest first), set `version`, `sortKey`, `month`,
+`date`, `headline`, `summary`, `blogPost`, `artwork` and `counts` (count the
+entries in each section of the new release notes), and check `javaVersions`,
+`dockerJdk` and `certified`. The entry with the highest `sortKey` is the current
+release. Everything else is derived from it: every download link (artifact paths
+carry the literal string `VERSION`), the "Get" button, the release-notes link,
+the release rail on the home page and the `/releases/` page. Older entries only
+need `version`, `sortKey`, `month`, `specs`, `highlight` and `counts`.
 
-**`data/releases.yaml`** — the release train behind the rail on the home page
-and the `/releases/` page. Copy the newest block, set `version`, `sortKey` and
-`month`, and count the entries in each section of the new release notes.
+The same file holds the shared settings that are not per release: the artifact
+list (`base`, `groups`), the Payara Maven plugin version and the Jakarta EE API
+version.
 
 In content, never hard-code a version:
 
@@ -60,13 +62,41 @@ Pull `payara/micro:{{< release >}}-{{< release docker >}}`.
 `{{< release >}}` takes an optional argument: `date`, `java`, `docker`,
 `plugin`, `api`.
 
+## Links and documentation
+
+**`data/links.yaml`** holds the shared outbound links (GitHub, Issues,
+Discussions, forum, Stack Overflow, social, docs, Azul Payara). GitHub
+Discussions replaces the forum but is not enabled on `payara/Payara` yet, so
+`discussionsEnabled` is `false` and the templates keep showing the forum. Set it
+to `true` once Discussions is on and the Discussions link takes the forum's place.
+The forum links written inside content pages need editing by hand at that point.
+
+Link to the reference documentation with the `doc` shortcode, never a typed URL:
+
+```markdown
+[Security]({{% doc "security" %}})
+```
+
+The key is the `key` of a section in `data/docs.yaml`; an unknown key fails the build.
+
+## The blog feed
+
+`/blog` lists the articles of the [Foojay Payara category](https://foojay.io/today/category/payara/)
+beside the posts in `content/blog/`. The articles live in `data/foojay.json`. The
+category feed (`https://foojay.io/today/category/payara/index.xml`) only holds the
+newest 30, so `scripts/GetFoojayPosts.java` merges new posts into that file
+instead of replacing it.
+`.github/workflows/foojay-feed.yml` runs it daily, commits the file when it
+changed and starts a site build. To run it by hand: `jbang scripts/GetFoojayPosts.java`.
+
 ## Other data files
 
 | File | What it drives |
 | --- | --- |
-| `data/release.yaml` | Current release and every download button |
-| `data/releases.yaml` | The release train: rail + `/releases/` |
-| `data/docs.yaml` | The documentation index tiles, paths verified against the docs sitemap |
+| `data/releases.yaml` | Every release: current release, download buttons, the rail and `/releases/` |
+| `data/docs.yaml` | The documentation index tiles and the `doc` shortcode, paths verified against the docs sitemap |
+| `data/links.yaml` | Shared outbound links, and the GitHub Discussions switch |
+| `data/foojay.json` | The Foojay articles on `/blog`, maintained by `scripts/GetFoojayPosts.java` |
 
 Navigation is in `hugo.toml` under `[menus]` — `main` for the header, and
 `footer_product` / `footer_learn` / `footer_community` for the footer columns.
@@ -95,7 +125,6 @@ content/
 │   ├── _index.md                overview, with the channel list
 │   ├── contribute.md
 │   ├── get-help.md
-│   ├── meetups.md
 │   └── java-user-groups.md
 ├── about.md                     project, Foundation, Azul stewardship
 ├── blog/
@@ -393,7 +422,7 @@ card is.
 
 Three placements, three conventions:
 
-- **A release's art** is named in `data/release.yaml` under `artwork`, so it is
+- **A release's art** is named in `data/releases.yaml` under `artwork`, so it is
   replaced on release day with the version and the download URLs. Name the next
   one `artwork/azul_payara_community_release_<year><month>.jpg`.
 - **A page's art** is `image:` in its front matter, rendered by

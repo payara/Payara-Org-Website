@@ -46,7 +46,7 @@ summaryLength = 30
 
 [params]
   description = "Azul Payara Community is the open source, cloud-native Java application server for building modern Jakarta EE and MicroProfile applications."
-  # Everything about the current release lives in data/release.yaml.
+  # Everything about the current release lives in data/releases.yaml.
   # Font stack: the licensed brand face first, self-hosted Mulish as the public fallback.
   brandFontNote = "Avenir Next LT Pro is licensed; drop the woff2 files in static/fonts/ and it takes over automatically."
   # Fallback image for a shared link, when neither the page nor its section
@@ -57,14 +57,6 @@ summaryLength = 30
   # so an edit made through that link is an edit to what the site serves.
   repo = "https://github.com/payara/Payara-Org-Website"
   repoBranch = "main"
-
-[params.social]
-  github     = "https://github.com/payara/Payara"
-  linkedin   = "https://www.linkedin.com/company/payara"
-  youtube    = "https://www.youtube.com/user/payarafish"
-  forum      = "https://forum.payara.fish/"
-  meetup     = "https://www.meetup.com/payara-global-meetup/"
-  stackoverflow = "https://stackoverflow.com/questions/tagged/payara"
 
 [menus]
   # Top-level items carry an `identifier`; children point at it with `parent`,
@@ -177,11 +169,6 @@ summaryLength = 30
       parent = "community"
       weight = 3
     [[menus.main]]
-      name = "Monthly meetup"
-      pageRef = "/community/meetups"
-      parent = "community"
-      weight = 4
-    [[menus.main]]
       name = "Java User Groups"
       pageRef = "/community/java-user-groups"
       parent = "community"
@@ -248,10 +235,6 @@ summaryLength = 30
     name = "Get help"
     pageRef = "/community/get-help"
     weight = 30
-  [[menus.footer_community]]
-    name = "Meetups"
-    pageRef = "/community/meetups"
-    weight = 40
   [[menus.footer_community]]
     name = "Java User Groups"
     pageRef = "/community/java-user-groups"

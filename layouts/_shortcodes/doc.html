@@ -1,0 +1,11 @@
+{{- /* {{% doc "security" %}} prints the URL of a documentation section, looked
+       up by `key` in data/docs.yaml (use the % form inside a Markdown link, so the link
+       hook sees the real URL), so copy never carries a hand-typed docs
+       URL. An unknown key fails the build rather than shipping a dead link. */ -}}
+{{- $key := .Get 0 -}}
+{{- $docs := hugo.Data.docs -}}
+{{- $found := false -}}
+{{- range $docs.sections -}}
+  {{- if eq .key $key -}}{{- $found = true -}}{{ $docs.base }}{{ .path }}{{- end -}}
+{{- end -}}
+{{- if not $found -}}{{- errorf "doc shortcode: no section %q in data/docs.yaml (%s)" $key .Position -}}{{- end -}}

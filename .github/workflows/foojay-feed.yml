@@ -1,0 +1,44 @@
+name: Update Foojay feed
+
+# The Foojay feed only covers about two weeks, so data/foojay.json keeps what
+# earlier runs found. Commit the file when it changed, then start the site
+# build — a push made with GITHUB_TOKEN does not trigger it by itself.
+on:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: jbangdev/setup-jbang@main
+
+      - name: Fetch the feed
+        run: jbang scripts/GetFoojayPosts.java
+
+      - name: Commit and rebuild
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- data/foojay.json; then
+            echo "No new articles."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/foojay.json
+          git commit -m "Update Foojay feed"
+          git push
+          gh workflow run hugo.yml

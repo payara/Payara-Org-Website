@@ -1,5 +1,5 @@
 {{ define "main" }}
-{{ $rel := hugo.Data.release }}
+{{ $rel := partial "release.html" . }}
 {{ partial "page-head.html" . }}
 
 <section class="band band--tight">
@@ -27,7 +27,7 @@
       <div class="card">
         <p class="card__kicker">Before you download</p>
         <p><strong>Java:</strong> {{ $rel.javaVersions }}. Set <code>JAVA_HOME</code> before starting a domain.</p>
-        <p><strong>Certified for:</strong> {{ delimit $rel.specs ", " " and " }}.</p>
+        <p><strong>Certified for:</strong> {{ delimit $rel.certified ", " " and " }}.</p>
         <p><strong>Licence:</strong> CDDL 1.1 and GPLv2 with Classpath Exception — no registration, no licence key.</p>
         <p><a class="link-arrow" href="https://docs.azul.com/payara-community/general-info/index.html" target="_blank" rel="noopener">Supported platforms</a></p>
       </div>

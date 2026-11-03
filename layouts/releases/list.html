@@ -1,6 +1,6 @@
 {{ define "main" }}
-{{ $rel := hugo.Data.release }}
-{{ $train := hugo.Data.releases.train }}
+{{ $rel := partial "release.html" . }}
+{{ $train := hugo.Data.releases.releases }}
 {{ partial "page-head.html" . }}
 
 <section class="band">

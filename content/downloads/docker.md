@@ -65,5 +65,5 @@ you want in a build that has to reproduce.
 The reference documentation covers the environment variables, the volume
 layout and the health-check endpoints each image exposes.
 
-- [Payara Server Docker documentation](https://docs.azul.com/payara-community/documentation/payara-server/)
-- [Payara Micro documentation](https://docs.azul.com/payara-community/documentation/payara-micro/)
+- [Payara Server Docker documentation]({{% doc "payara-server" %}})
+- [Payara Micro documentation]({{% doc "payara-micro" %}})

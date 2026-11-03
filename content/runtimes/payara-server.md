@@ -51,8 +51,8 @@ and Web Profile, and implements MicroProfile 7.1 on top. That means CDI,
 Faces, Persistence, REST, WebSocket, Messaging, Security and the rest are
 present and configured — there is nothing to add to a WAR to reach them.
 
-- [Application development documentation](https://docs.azul.com/payara-community/documentation/application-development/)
-- [Which implementation backs each spec](https://docs.azul.com/payara-community/documentation/dependencies/)
+- [Application development documentation]({{% doc "application-development" %}})
+- [Which implementation backs each spec]({{% doc "dependencies" %}})
 
 ## Beyond the specification
 
@@ -64,7 +64,7 @@ over a bare specification implementation:
 - **OpenID Connect and OAuth2** — annotation-driven, without a third-party filter.
 - **Hazelcast integration** — a cache and a session store that are already wired up.
 
-- [Public API documentation](https://docs.azul.com/payara-community/documentation/public-api/)
+- [Public API documentation]({{% doc "public-api" %}})
 
 ## Requirements
 

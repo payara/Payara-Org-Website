@@ -1,6 +1,6 @@
-{{- /* The artifact list, built from data/release.yaml. `path` carries the
+{{- /* The artifact list, built from data/releases.yaml. `path` carries the
        literal string VERSION, replaced here, so a release bump is one edit. */ -}}
-{{ $rel := hugo.Data.release }}
+{{ $rel := partial "release.html" . }}
 {{ range $rel.groups }}
 <section class="dl-group" id="{{ .id }}">
   <div class="dl-group__head">

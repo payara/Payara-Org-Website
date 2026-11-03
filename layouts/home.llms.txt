@@ -3,15 +3,15 @@
        guessing from a crawl of the HTML.
 
        Everything here is generated. The page list is the site's own sections,
-       the version numbers come from data/release.yaml, and the download URLs
+       the version numbers come from data/releases.yaml, and the download URLs
        are expanded exactly as the download page expands them — so this file
        cannot promise a version or an artifact the site does not serve. */ -}}
-{{- $rel := hugo.Data.release -}}
-{{- $train := hugo.Data.releases.train -}}
+{{- $rel := partial "release.html" . -}}
+{{- $train := (hugo.Data.releases.releases) -}}
 {{- $docs := hugo.Data.docs -}}
 # Azul Payara Community
 
-> {{ site.Params.description }} The current release is {{ $rel.version }} ({{ dateFormat "2 January 2006" $rel.date }}), certified for {{ delimit $rel.specs ", " " and " }}, and it runs on {{ $rel.javaVersions }}.
+> {{ site.Params.description }} The current release is {{ $rel.version }} ({{ dateFormat "2 January 2006" $rel.date }}), certified for {{ delimit $rel.certified ", " " and " }}, and it runs on {{ $rel.javaVersions }}.
 
 Payara Community is the open source half of the Payara Platform, developed in
 public on GitHub and stewarded by Azul since December 2025. Releases are
@@ -92,11 +92,14 @@ site links into it rather than restating it.
 
 ## Community
 
-{{ $s := site.Params.social -}}
+{{ $s := hugo.Data.links -}}
 - [GitHub]({{ $s.github }}): source, issues and pull requests for the Payara Platform Community Project
+{{ if $s.discussionsEnabled -}}
+- [GitHub Discussions]({{ $s.discussions }}): questions and ideas, answered largely by other users
+{{- else -}}
 - [Payara Forum]({{ $s.forum }}): questions and discussion, answered largely by other users
+{{- end }}
 - [Stack Overflow]({{ $s.stackoverflow }}): questions tagged `payara`
-- [Meetup]({{ $s.meetup }}): the monthly virtual meetup
 - [LinkedIn]({{ $s.linkedin }}): announcements
 - [YouTube]({{ $s.youtube }}): recorded sessions
 

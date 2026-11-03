@@ -2,7 +2,7 @@
  * The link gate. Two halves, run over the built site in public/.
  *
  *   1. Internal links resolve to a file that exists. Static, offline, fast.
- *   2. Every URL in data/release.yaml and data/docs.yaml answers. This one
+ *   2. Every URL in data/releases.yaml and data/docs.yaml answers. This one
  *      goes out to the network.
  *
  * Half two exists because of a specific escape: `payara-ml-web` was
@@ -213,16 +213,19 @@ console.log(`content headings: ${checkedHeadings} all present`);
 function dataUrls() {
   const urls = [];
 
-  const rel = readFileSync(join(ROOT, 'data', 'release.yaml'), 'utf8');
+  const rel = readFileSync(join(ROOT, 'data', 'releases.yaml'), 'utf8');
   const base = rel.match(/^base:\s*"([^"]+)"/m)[1];
-  const version = rel.match(/^version:\s*"([^"]+)"/m)[1];
+  // The current release is the entry with the highest sortKey, as in
+  // layouts/_partials/release.html.
+  const entries = rel.split(/^\s*-\s*version:/m).slice(1);
+  const newest = entries
+    .map((e) => ({ version: e.match(/^\s*"([^"]+)"/)[1], sortKey: e.match(/sortKey:\s*"([^"]+)"/)[1], text: e }))
+    .sort((a, b) => b.sortKey.localeCompare(a.sortKey))[0];
   for (const [, path] of rel.matchAll(/^\s*path:\s*"([^"]+)"/gm)) {
-    urls.push({ what: 'artifact', url: `${base}/${path.replaceAll('VERSION', version)}` });
+    urls.push({ what: 'artifact', url: `${base}/${path.replaceAll('VERSION', newest.version)}` });
   }
-  for (const key of ['releaseNotes', 'blogPost']) {
-    const m = rel.match(new RegExp(`^${key}:\\s*"([^"]+)"`, 'm'));
-    if (m) urls.push({ what: key, url: m[1] });
-  }
+  const blog = newest.text.match(/^\s*blogPost:\s*"([^"]+)"/m);
+  if (blog) urls.push({ what: 'blogPost', url: blog[1] });
 
   const docs = readFileSync(join(ROOT, 'data', 'docs.yaml'), 'utf8');
   const docBase = docs.match(/^base:\s*"([^"]+)"/m)[1];
@@ -230,8 +233,7 @@ function dataUrls() {
     urls.push({ what: 'docs', url: `${docBase}${path}` });
   }
 
-  const train = readFileSync(join(ROOT, 'data', 'releases.yaml'), 'utf8');
-  for (const [, v] of train.matchAll(/^\s*-\s*version:\s*"([^"]+)"/gm)) {
+  for (const { version: v } of entries.map((e) => ({ version: e.match(/^\s*"([^"]+)"/)[1] }))) {
     urls.push({
       what: 'release notes',
       url: `https://docs.azul.com/payara-community/release-notes/release-notes-${v}.html`,

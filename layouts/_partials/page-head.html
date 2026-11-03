@@ -6,10 +6,10 @@
     {{ with .Params.lede }}<p>{{ . }}</p>{{ else }}{{ with .Description }}<p>{{ . }}</p>{{ end }}{{ end }}
     {{ with .Params.actions }}
     {{/* Front matter cannot run shortcodes, so a label may write VERSION and
-         have it replaced here — the same placeholder data/release.yaml uses. */}}
+         have it replaced here — the same placeholder data/releases.yaml uses. */}}
     <div class="btn-row">
       {{ range $i, $a := . }}
-      {{ $label := replace $a.label "VERSION" hugo.Data.release.version }}
+      {{ $label := replace $a.label "VERSION" (partial "release.html" .).version }}
       {{ $href := partial "site-url.html" $a.url }}
       <a class="btn {{ if eq $i 0 }}btn--primary{{ else }}btn--on-dark{{ end }}" href="{{ $href }}" {{ partial "link-attrs.html" $a.url }}>{{ $label }}</a>
       {{ end }}

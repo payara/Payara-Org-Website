@@ -1,0 +1,16 @@
+{{- /* The current release, as one map: the newest entry of data/releases.yaml
+       (highest sortKey) with the shared settings beside it and the release
+       notes URL derived from the version. Every template that used to read
+       the old data/release.yaml read, calls this instead:
+
+         {{ $rel := partial "release.html" . }} */ -}}
+{{- $d := hugo.Data.releases -}}
+{{- $newest := index (sort $d.releases "sortKey" "desc") 0 -}}
+{{- $rel := dict
+      "base" $d.base
+      "groups" $d.groups
+      "mavenPlugin" $d.mavenPlugin
+      "jakartaApi" $d.jakartaApi
+      "releaseNotes" (printf "https://docs.azul.com/payara-community/release-notes/release-notes-%s.html" $newest.version)
+-}}
+{{- return (merge $rel $newest) -}}

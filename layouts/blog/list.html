@@ -2,12 +2,24 @@
 {{ partial "page-head.html" . }}
 <section class="band">
   <div class="wrap">
-    {{/* Recursive: posts are filed under content/blog/<year>/. */}}
-    {{ $pages := .Paginate (.RegularPagesRecursive.ByDate.Reverse) }}
+    {{/* Payara-related articles from Foojay (data/foojay.json, kept up to date
+         by scripts/GetFoojayPosts.java) beside the posts filed under
+         content/blog/<year>/, newest first. Each entry is a dict: the posts keep
+         their own partial, the feed items use feed-item.html. */}}
+    {{ $entries := slice }}
+    {{ range .RegularPagesRecursive }}
+      {{ $entries = $entries | append (dict "date" .Date "page" .) }}
+    {{ end }}
+    {{ range hugo.Data.foojay }}
+      {{ $entries = $entries | append (dict "date" (time.AsTime .date) "item" (merge . (dict "source" "Foojay"))) }}
+    {{ end }}
+    {{ $entries = sort $entries "date" "desc" }}
+    {{/* Paginate only takes pages, and these are a mix; the newest 100 is plenty. */}}
     <ul class="post-list">
-      {{ range $pages.Pages }}{{ partial "post-item.html" . }}{{ end }}
+      {{ range first 100 $entries }}
+        {{ with .page }}{{ partial "post-item.html" . }}{{ else }}{{ partial "feed-item.html" .item }}{{ end }}
+      {{ end }}
     </ul>
-    {{ template "_internal/pagination.html" . }}
   </div>
 </section>
 {{ end }}

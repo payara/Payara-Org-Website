@@ -2,7 +2,8 @@
 title: "Community"
 eyebrow: "Open source, in the open"
 lede: "The code, the conversation and the calendar — everything that happens around Payara Community that isn't a download."
-description: "Contribute to Payara Community, get help on the forum, join the monthly meetup, or bring a speaker to your Java User Group."
+description: "Contribute to Payara Community, get help, or bring a speaker to your Java User Group."
+aliases: ["/community/meetups/"]
 ---
 
 ## How the project works

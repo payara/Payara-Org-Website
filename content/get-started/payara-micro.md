@@ -145,6 +145,6 @@ java -jar hello-runnable.jar
 
 ## Where to go next
 
-- [Payara Micro documentation](https://docs.azul.com/payara-community/documentation/payara-micro/) — every command-line option
-- [MicroProfile documentation](https://docs.azul.com/payara-community/documentation/microprofile/) — Config, Fault Tolerance, Metrics, Telemetry
+- [Payara Micro documentation]({{% doc "payara-micro" %}}) — every command-line option
+- [MicroProfile documentation]({{% doc "microprofile" %}}) — Config, Fault Tolerance, Metrics, Telemetry
 - [Run it in a container](/downloads/docker/)

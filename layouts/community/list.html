@@ -8,15 +8,16 @@
 
       {{/* The channels, beside the prose: an address list rather than a
            narrative, because that is how it gets used. */}}
-      {{ $s := site.Params.social }}
+      {{ $s := hugo.Data.links }}
+      {{ $chat := cond $s.discussionsEnabled (dict "u" $s.discussions "t" "GitHub Discussions" "d" "Questions and ideas") (dict "u" $s.forum "t" "Payara Forum" "d" "Questions and discussion") }}
       <aside class="channels" aria-labelledby="channels-head">
         <h2 id="channels-head">Where the project lives</h2>
         <ul>
           {{ range slice
               (dict "u" $s.github        "t" "GitHub"         "d" "Source, issues, pull requests")
-              (dict "u" $s.forum         "t" "Payara Forum"   "d" "Questions and discussion")
+              $chat
+              (dict "u" $s.issues        "t" "GitHub Issues"  "d" "Bug reports and feature requests")
               (dict "u" $s.stackoverflow "t" "Stack Overflow" "d" "Tagged payara")
-              (dict "u" $s.meetup        "t" "Meetup"         "d" "The monthly virtual meetup")
               (dict "u" $s.linkedin      "t" "LinkedIn"       "d" "Announcements")
               (dict "u" $s.youtube       "t" "YouTube"        "d" "Recorded sessions")
           }}

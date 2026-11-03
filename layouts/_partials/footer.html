@@ -1,4 +1,5 @@
-{{ $s := site.Params.social }}
+{{ $s := hugo.Data.links }}
+{{ $chat := cond $s.discussionsEnabled (dict "u" $s.discussions "t" "GitHub Discussions") (dict "u" $s.forum "t" "Payara Forum") }}
 <footer class="footer">
   <div class="wrap">
     <div class="footer__top">
@@ -27,7 +28,7 @@
       <div class="footer__col">
         <h2>Elsewhere</h2>
         <ul>
-          {{ range slice (dict "u" $s.forum "t" "Payara Forum") (dict "u" $s.stackoverflow "t" "Stack Overflow") (dict "u" (printf "%s/issues" $s.github) "t" "GitHub Issues") (dict "u" "https://docs.azul.com/payara-community/" "t" "Reference docs") (dict "u" "https://www.azul.com/products/payara-server/" "t" "Azul Payara Server") }}
+          {{ range slice $chat (dict "u" $s.stackoverflow "t" "Stack Overflow") (dict "u" $s.issues "t" "GitHub Issues") (dict "u" $s.docs "t" "Reference docs") (dict "u" $s.azulPayara "t" "Azul Payara Server") }}
           <li><a href="{{ .u }}" {{ partial "link-attrs.html" .u }}>{{ .t }}</a></li>
           {{ end }}
         </ul>
