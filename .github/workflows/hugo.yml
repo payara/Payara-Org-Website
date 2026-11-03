@@ -66,15 +66,18 @@ jobs:
       - name: Check links
         run: node tests/links.mjs --remote
 
-      # Second opinion on the same public/ directory, from a dedicated checker:
-      # any dead link, including the ones inside prose, fails the build.
+      # Second opinion on the external links, from a dedicated checker: any
+      # dead one, including those inside prose, fails the build. Internal links
+      # are tests/links.mjs's job — it knows the base path the site is served
+      # under, which lychee reading files from public/ does not.
       # 429 is accepted because a rate-limited answer is not a broken link.
-      - name: Check links (lychee)
+      # Stack Overflow answers 403 to every bot, so it is left out.
+      - name: Check external links (lychee)
         uses: lycheeverse/lychee-action@v2
         with:
           args: >-
             --no-progress --max-retries 3 --accept 200..=299,429
-            --root-dir ${{ github.workspace }}/public
+            --scheme https --exclude 'stackoverflow\.com'
             './public/**/*.html'
           fail: true
 
