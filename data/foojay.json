@@ -1,5 +1,11 @@
 [
   {
+    "title": "Testcontainers Integration Testing: Running Your Real WAR in Docker",
+    "link": "https://foojay.io/today/testcontainers-integration-testing-running-your-real-war-in-docker/",
+    "date": "2026-11-11",
+    "summary": "A blank librarianID field on a loan form silently persisted as an empty string instead of null. That broke a dropdown’s “has this been saved yet?” check on a different page entirely. The bug lived purely in the interaction between JSF’s string-to-property binding and a @PrePersist callback — which…"
+  },
+  {
     "title": "What's New In The October 2026 Azul Payara Release?",
     "link": "https://foojay.io/today/whats-new-in-the-october-2026-azul-payara-release/",
     "date": "2026-10-14",
