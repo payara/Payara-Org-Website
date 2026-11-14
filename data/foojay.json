@@ -1,5 +1,11 @@
 [
   {
+    "title": "Jakarta EE Testing Tools Compared: WeldInitiator, Arquillian and Testcontainers",
+    "link": "https://foojay.io/today/jakarta-ee-testing-tools-compared-weldinitiator-arquillian-and-testcontainers/",
+    "date": "2026-11-13",
+    "summary": "The example project in this series declares fourteen @NamedQuery annotations across its domain classes. Until recently, not one of them was called by anything — no REST resource, no JSF backing bean, no test. Nothing had ever confirmed that their JPQL compiles, let alone returns the right rows. The…"
+  },
+  {
     "title": "Testcontainers Integration Testing: Running Your Real WAR in Docker",
     "link": "https://foojay.io/today/testcontainers-integration-testing-running-your-real-war-in-docker/",
     "date": "2026-11-11",
