@@ -1,5 +1,11 @@
 [
   {
+    "title": "What's New In The November 2026 Azul Payara Release?",
+    "link": "https://foojay.io/today/whats-new-in-the-november-2026-azul-payara-release/",
+    "date": "2026-11-16",
+    "summary": "The November 2026 release brings Payara Community 7.2026.11, as well as Azul Payara Server & Micro 7.6.0, 6.44.0, 5.93.0 & 4.1.2.191.61. This month, security is the headline for Payara Community as well as Azul Payara. Payara Community 7.2026.11 ships five security fixes, including remote code…"
+  },
+  {
     "title": "Jakarta EE Testing Tools Compared: WeldInitiator, Arquillian and Testcontainers",
     "link": "https://foojay.io/today/jakarta-ee-testing-tools-compared-weldinitiator-arquillian-and-testcontainers/",
     "date": "2026-11-13",
