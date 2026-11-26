@@ -8,9 +8,9 @@
  */
 import { test, expect, pages } from './fixtures.mjs';
 
-// Laid out entirely by their templates, so their markdown holds nothing but
-// front matter and an edit link would send someone to the wrong file.
-const NO_LINK = ['', 'search/', 'sitemap/'];
+// Laid out entirely by its template, so its markdown holds nothing but front
+// matter and an edit link would send someone to the wrong file.
+const NO_LINK = [''];
 
 test('every content page offers a way to fix it', async ({ page }) => {
   for (const path of pages) {

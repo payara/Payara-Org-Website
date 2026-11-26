@@ -34,7 +34,6 @@ links() {
 build() {
   rm -rf "$GATE_DIR"
   hugo --gc --minify --destination "$GATE_DIR" ${1:+--baseURL "$1"} >/dev/null
-  npx -y pagefind@1 --site "$GATE_DIR" >/dev/null
 }
 
 echo "==> Building into $GATE_DIR"

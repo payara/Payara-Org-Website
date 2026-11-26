@@ -1,8 +1,8 @@
-# Azul Payara Community — payara.org
+# Payara Community — payara.org
 # Overridden by the GitHub Pages workflow so previews build under their own URL.
 baseURL = "https://payara.org/"
 locale = "en-GB"
-title = "Azul Payara Community"
+title = "Payara Community"
 enableRobotsTXT = true
 enableGitInfo = false
 timeZone = "Europe/Brussels"
@@ -45,7 +45,7 @@ summaryLength = 30
   endLevel = 3
 
 [params]
-  description = "Azul Payara Community is the open source, cloud-native Java application server for building modern Jakarta EE and MicroProfile applications."
+  description = "Payara Community is a free, open source runtime for Jakarta EE and MicroProfile applications. Monthly releases, no registration, no license key."
   # Everything about the current release lives in data/releases.yaml.
   # Font stack: the licensed brand face first, self-hosted Mulish as the public fallback.
   brandFontNote = "Avenir Next LT Pro is licensed; drop the woff2 files in static/fonts/ and it takes over automatically."
@@ -59,187 +59,73 @@ summaryLength = 30
   repoBranch = "main"
 
 [menus]
-  # Top-level items carry an `identifier`; children point at it with `parent`,
-  # which is what gives the header its drop-downs. A parent is still a real
-  # page — the first child repeats it so the drop-down has a way in.
+  # The site has five pages: Home, Downloads, Runtimes, About and Blog. The
+  # rest of what used to be pages is a link out (documentation, GitHub, Docker
+  # Hub, azul.com), so those entries carry a `url` instead of a `pageRef`.
   [[menus.main]]
-    identifier = "downloads"
     name = "Downloads"
     pageRef = "/downloads"
     weight = 10
-    [[menus.main]]
-      name = "All downloads"
-      pageRef = "/downloads"
-      parent = "downloads"
-      weight = 1
-    [[menus.main]]
-      name = "Docker images"
-      pageRef = "/downloads/docker"
-      parent = "downloads"
-      weight = 2
-    [[menus.main]]
-      name = "Maven and Gradle"
-      pageRef = "/downloads/maven"
-      parent = "downloads"
-      weight = 3
-
   [[menus.main]]
-    identifier = "runtimes"
     name = "Runtimes"
     pageRef = "/runtimes"
     weight = 20
-    [[menus.main]]
-      identifier = "runtimes-overview"
-      name = "Overview"
-      pageRef = "/runtimes"
-      parent = "runtimes"
-      weight = 1
-    [[menus.main]]
-      name = "Payara Server Community"
-      pageRef = "/runtimes/payara-server"
-      parent = "runtimes"
-      weight = 2
-    [[menus.main]]
-      name = "Payara Micro Community"
-      pageRef = "/runtimes/payara-micro"
-      parent = "runtimes"
-      weight = 3
-    [[menus.main]]
-      name = "Moving to production"
-      pageRef = "/runtimes/production"
-      parent = "runtimes"
-      weight = 4
-
   [[menus.main]]
-    identifier = "get-started"
-    name = "Get started"
-    pageRef = "/get-started"
-    weight = 40
-    [[menus.main]]
-      name = "Quick start"
-      pageRef = "/get-started"
-      parent = "get-started"
-      weight = 1
-    [[menus.main]]
-      name = "Documentation"
-      pageRef = "/get-started/documentation"
-      parent = "get-started"
-      weight = 2
-    [[menus.main]]
-      name = "Payara Server"
-      pageRef = "/get-started/payara-server"
-      parent = "get-started"
-      weight = 3
-    [[menus.main]]
-      name = "Payara Micro"
-      pageRef = "/get-started/payara-micro"
-      parent = "get-started"
-      weight = 4
-    [[menus.main]]
-      name = "Containers"
-      pageRef = "/get-started/docker"
-      parent = "get-started"
-      weight = 5
-
+    name = "Documentation"
+    url = "https://docs.azul.com/payara-community/"
+    weight = 30
   [[menus.main]]
-    identifier = "releases"
-    name = "Releases"
-    pageRef = "/releases"
-    weight = 50
-
-  [[menus.main]]
-    identifier = "community"
-    name = "Community"
-    pageRef = "/community"
-    weight = 60
-    [[menus.main]]
-      identifier = "community-overview"
-      name = "Overview"
-      pageRef = "/community"
-      parent = "community"
-      weight = 1
-    [[menus.main]]
-      name = "Contribute"
-      pageRef = "/community/contribute"
-      parent = "community"
-      weight = 2
-    [[menus.main]]
-      name = "Get help"
-      pageRef = "/community/get-help"
-      parent = "community"
-      weight = 3
-    [[menus.main]]
-      name = "Java User Groups"
-      pageRef = "/community/java-user-groups"
-      parent = "community"
-      weight = 5
-    [[menus.main]]
-      name = "About the project"
-      pageRef = "/about"
-      parent = "community"
-      weight = 6
-
-  [[menus.main]]
-    identifier = "blog"
     name = "Blog"
     pageRef = "/blog"
-    weight = 70
+    weight = 40
+  [[menus.main]]
+    name = "About"
+    pageRef = "/about"
+    weight = 50
 
   [[menus.footer_product]]
     name = "Downloads"
     pageRef = "/downloads"
     weight = 10
   [[menus.footer_product]]
-    name = "Docker images"
-    pageRef = "/downloads/docker"
+    name = "Runtimes"
+    pageRef = "/runtimes"
     weight = 20
   [[menus.footer_product]]
-    name = "Payara Server Community"
-    pageRef = "/runtimes/payara-server"
-    weight = 30
-  [[menus.footer_product]]
-    name = "Payara Micro Community"
-    pageRef = "/runtimes/payara-micro"
-    weight = 40
-  [[menus.footer_product]]
     name = "Release notes"
-    pageRef = "/releases"
-    weight = 50
+    url = "https://docs.azul.com/payara-community/release-notes/index.html"
+    weight = 30
 
   [[menus.footer_learn]]
-    name = "Get started"
-    pageRef = "/get-started"
+    name = "Documentation"
+    url = "https://docs.azul.com/payara-community/"
     weight = 10
   [[menus.footer_learn]]
-    name = "Documentation"
-    pageRef = "/get-started/documentation"
+    name = "Getting started"
+    url = "https://docs.azul.com/payara-community/general-info/getting-started.html"
     weight = 20
   [[menus.footer_learn]]
     name = "Blog"
     pageRef = "/blog"
     weight = 30
   [[menus.footer_learn]]
-    name = "Moving to production"
-    pageRef = "/runtimes/production"
+    name = "About"
+    pageRef = "/about"
     weight = 40
 
   [[menus.footer_community]]
-    name = "Community"
-    pageRef = "/community"
+    name = "Contribute"
+    url = "https://github.com/payara/Payara?tab=contributing-ov-file"
     weight = 10
   [[menus.footer_community]]
-    name = "Contribute"
-    pageRef = "/community/contribute"
+    name = "GitHub Issues"
+    url = "https://github.com/payara/Payara/issues"
     weight = 20
   [[menus.footer_community]]
-    name = "Get help"
-    pageRef = "/community/get-help"
+    name = "GitHub Discussions"
+    url = "https://github.com/payara/Payara/discussions"
     weight = 30
   [[menus.footer_community]]
-    name = "Java User Groups"
-    pageRef = "/community/java-user-groups"
-    weight = 50
-  [[menus.footer_community]]
-    name = "About"
-    pageRef = "/about"
-    weight = 60
+    name = "Foojay"
+    url = "https://foojay.io"
+    weight = 40

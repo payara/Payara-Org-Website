@@ -17,7 +17,7 @@
 {{- /* By source file, not by RelPermalink: RelPermalink carries the base path,
        so on a project site these never matched and the release pages fell back
        to the generic card with nothing to show it had happened. */ -}}
-{{- $releasePages := slice "_index.md" "downloads/_index.md" "releases/_index.md" -}}
+{{- $releasePages := slice "_index.md" "downloads/_index.md" -}}
 
 {{- $path := site.Params.socialImage -}}
 {{- if and .File (in $releasePages (string .File.Path)) -}}

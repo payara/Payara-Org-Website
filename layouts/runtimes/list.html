@@ -6,20 +6,25 @@
 <section class="band">
   <div class="wrap">
     <div class="grid grid--2">
-      {{ range where .Pages "Params.logo" "!=" nil }}
-      <article class="card product-card card--link">
-        {{ with resources.Get .Params.logo }}
+      {{ range .Params.runtimes }}
+      {{ $rt := . }}
+      <article class="card product-card" id="{{ .id }}">
+        {{ with resources.Get .logo }}
           {{ with .Resize "600x webp q90" }}
             <img class="product-card__logo" src="{{ .RelPermalink }}"
-                 width="{{ .Width }}" height="{{ .Height }}" alt="{{ $.Title }}">
+                 width="{{ .Width }}" height="{{ .Height }}" alt="{{ $rt.title }}">
           {{ end }}
         {{ end }}
-        <p class="card__kicker">{{ .Params.route_for }}</p>
-        <p>{{ .Params.overview }}</p>
-        {{ with .Params.overview_points }}
-        <ul>{{ range . }}<li>{{ . | safeHTML }}</li>{{ end }}</ul>
-        {{ end }}
-        <a class="link-arrow" href="{{ .RelPermalink }}">{{ .Title }}</a>
+        <p class="card__kicker">{{ .kicker }}</p>
+        <p>{{ .overview }}</p>
+        <ul>{{ range .points }}<li>{{ . | safeHTML }}</li>{{ end }}</ul>
+        <div class="btn-row">
+          {{ range hugo.Data.docs.sections }}{{ if eq .key $rt.docs }}
+          {{ $u := printf "%s%s" hugo.Data.docs.base .path }}
+          <a class="link-arrow" href="{{ $u }}" {{ partial "link-attrs.html" $u }}>{{ $rt.title }} documentation</a>
+          {{ end }}{{ end }}
+          <a class="link-arrow" href="{{ printf "downloads/#%s" .download | relURL }}">Download</a>
+        </div>
       </article>
       {{ end }}
     </div>
@@ -34,7 +39,7 @@
   <div class="wrap">
     <div class="grid grid--2" style="align-items:center;gap:var(--s-7)">
       <div>
-        <p class="eyebrow">When it stops being a project</p>
+        <p class="eyebrow">Running it in production?</p>
         <h2 style="font-size:var(--t-2xl)">Azul Payara Server and Micro</h2>
         <p style="color:var(--ink-invert-muted);margin-top:var(--s-4)">
           Ten years of support per release, a published lifecycle to plan
@@ -43,8 +48,8 @@
         </p>
       </div>
       <div class="btn-row">
-        <a class="btn btn--primary" href="{{ "runtimes/production/" | relURL }}">Compare in full</a>
-        <a class="btn btn--on-dark" href="{{ hugo.Data.links.azulPayara }}" target="_blank" rel="noopener">Azul Payara Server</a>
+        <a class="btn btn--primary" href="{{ hugo.Data.links.azulPayara }}" target="_blank" rel="noopener">Azul Payara Server</a>
+        <a class="btn btn--on-dark" href="{{ hugo.Data.links.azulPayaraMicro }}" target="_blank" rel="noopener">Azul Payara Micro</a>
       </div>
     </div>
   </div>

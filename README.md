@@ -16,18 +16,10 @@ uses plain CSS rather than Sass.
 hugo --gc --minify      # production build into public/
 ```
 
-Search needs one more step, because Pagefind reads built HTML rather than
-content files — `hugo server` alone has no index, and the search page says so
-instead of failing silently:
-
-```bash
-hugo --gc --minify && npx -y pagefind@1 --site public && npx -y serve public
-```
-
 ## Deployment
 
-`.github/workflows/hugo.yml` builds on every push to `main`, runs Pagefind over
-the built output, and publishes to GitHub Pages. The workflow passes `--baseURL` from the Pages configuration, so
+`.github/workflows/hugo.yml` builds on every push to `main`, runs the link
+checks and the browser checks, and publishes to GitHub Pages. The workflow passes `--baseURL` from the Pages configuration, so
 a project-site preview at `https://<user>.github.io/payara.org/` and the
 eventual `https://payara.org/` both resolve without editing `hugo.toml`.
 
@@ -45,7 +37,7 @@ entries in each section of the new release notes), and check `javaVersions`,
 `dockerJdk` and `certified`. The entry with the highest `sortKey` is the current
 release. Everything else is derived from it: every download link (artifact paths
 carry the literal string `VERSION`), the "Get" button, the release-notes link,
-the release rail on the home page and the `/releases/` page. Older entries only
+the release rail on the home page, which links each release to its notes on docs.azul.com. Older entries only
 need `version`, `sortKey`, `month`, `specs`, `highlight` and `counts`.
 
 The same file holds the shared settings that are not per release: the artifact
@@ -92,9 +84,10 @@ changed and starts a site build. To run it by hand: `jbang scripts/GetFoojayPost
 
 | File | What it drives |
 | --- | --- |
-| `data/releases.yaml` | Every release: current release, download buttons, the rail and `/releases/` |
+| `data/releases.yaml` | Every release: current release, download buttons and the rail |
 | `data/docs.yaml` | The documentation index tiles and the `doc` shortcode, paths verified against the docs sitemap |
 | `data/links.yaml` | Shared outbound links, and the GitHub Discussions switch |
+| `data/redirects.yaml` | Where every page of the old 26-page site now goes (see Redirects) |
 | `data/foojay.json` | The Foojay articles on `/blog`, maintained by `scripts/GetFoojayPosts.java` |
 
 Navigation is in `hugo.toml` under `[menus]` — `main` for the header, and
@@ -102,42 +95,20 @@ Navigation is in `hugo.toml` under `[menus]` — `main` for the header, and
 
 ## Content
 
+The site has five pages: Home, Downloads, Runtimes, About and Blog. Everything
+else that used to be a page is a link out (documentation, GitHub, Docker Hub,
+azul.com) or a redirect.
+
 ```
 content/
 ├── _index.md                    home (layouts/home.html)
-├── search.md                    Pagefind search page (layouts/search.html)
-├── downloads/                   download hub
-│   ├── docker.md                container images
-│   └── maven.md                 Maven and Gradle
-├── runtimes/                    the platform
-│   ├── _index.md                overview: the two runtimes side by side
-│   ├── payara-server.md         Payara Server Community
-│   ├── payara-micro.md          Payara Micro Community
-│   └── production.md            Community vs. supported Azul Payara
-├── get-started/                 routes into three walkthroughs
-│   ├── payara-server.md
-│   ├── payara-micro.md
-│   └── docker.md
-├── releases/                    the release train
-├── documentation.md             index into docs.azul.com
-├── community/
-│   ├── _index.md                overview, with the channel list
-│   ├── contribute.md
-│   ├── get-help.md
-│   └── java-user-groups.md
+├── _content.gotmpl              builds the redirect pages from data/redirects.yaml
+├── downloads/_index.md          the artifacts, plus Docker images and Maven and Gradle
+├── runtimes/_index.md           Payara Server Community and Payara Micro Community
 ├── about.md                     project, Foundation, Azul stewardship
-├── blog/
-│   └── 2026/                    one directory per year
+├── blog/_index.md               the Foojay feed (data/foojay.json)
 └── 404.md
 ```
-
-The three pages under `content/runtimes/` carry `aliases` for the flat paths
-they used to sit at (`/payara-server/` and so on), so an early link still
-resolves.
-
-Blog posts are filed per year, but the year is not part of the URL: the
-`[permalinks]` rule in `hugo.toml` keeps posts at `/blog/<slug>/` so a
-permalink survives being refiled.
 
 ### Table of contents
 
@@ -146,13 +117,11 @@ Two is a list rather than a structure, and a two-item sidebar costs more
 attention than it saves. Only content headings count, so a template's section
 headings never trigger it.
 
-This used to be a `toc: true` flag and the flag kept being forgotten —
-`/downloads/maven/` and `/downloads/docker/` both had four sections and no way
-to navigate them, with nothing in the front matter to say anything was missing.
-`toc:` still wins in both directions: `false` opts a long page out (only
-`/runtimes/` does, being mostly cards), `true` forces one onto a short page.
-The rule lives in `layouts/_partials/wants-toc.html`, and `baseof.html` asks the
-same partial so `toc.js` loads exactly where a table of contents is rendered.
+`toc:` still wins in both directions: `false` opts a long page out (`/runtimes/`
+is mostly cards and `/downloads/` follows the distribution list), `true` forces
+one onto a short page. The rule lives in `layouts/_partials/wants-toc.html`, and
+`baseof.html` asks the same partial so `toc.js` loads exactly where a table of
+contents is rendered.
 
 ### Front matter used by the layouts
 
@@ -163,8 +132,7 @@ same partial so `toc.js` loads exactly where a table of contents is rendered.
 | `toc` | Overrides the automatic table of contents in either direction |
 | `actions` | List of `{label, url}` — buttons in the page head |
 | `weight` | Order within a section listing |
-| `logo`, `route_for`, `overview`, `overview_points` | The runtime's card on `/runtimes/` |
-| `route_for`, `route_command`, `route_steps` | The walkthrough's card on `/get-started/` |
+| `runtimes` | The two runtime cards on `/runtimes/` (title, logo, overview, points, `docs` key, `download` group) |
 
 An `actions` label may write `VERSION`, which is replaced with the current
 release — front matter cannot run shortcodes.
@@ -176,6 +144,7 @@ release — front matter cannot run shortcodes.
 | `{{< release >}}` | Current version, or a named field (see above) |
 | `{{% note %}}…{{% /note %}}` | Highlighted aside. **Percent delimiters**, not angle brackets: its output is a block, and the angle-bracket form leaves Hugo free to drop that block inside a paragraph |
 | `{{< downloads >}}` | The full artifact list, anywhere |
+| `{{% link "key" %}}` | A URL from `data/links.yaml`, so prose never carries a typed shared link |
 | `{{< tiles "docs" >}}` | The documentation index |
 
 ## Validation
@@ -184,7 +153,7 @@ release — front matter cannot run shortcodes.
 live site.
 
 ```bash
-./test.sh            # clean build, search index, links, browser checks
+./test.sh            # clean build, links, browser checks
 ./test.sh --fast     # same, minus the network half of the links check
 ```
 
@@ -216,13 +185,13 @@ as a heading in the built page. A page can lose a whole section and still build,
 still return 200 and still look complete — nothing else here can see that.
 
 The browser layer is not belt-and-braces. Everything this site can get wrong
-presents as a 200 with a full-looking page: search is filled in client-side, the
-menus and the table of contents only exist after JavaScript runs, and a single
+presents as a 200 with a full-looking page: the table of contents only exists
+after JavaScript runs, and a single
 element wider than the viewport makes a phone scroll sideways with nothing in
 the markup to say so. Writing these checks found six real bugs — 136px of
 sideways scroll from a wide code block, a table with no scroll container, two
-adjacent code blocks with no gap, Escape not closing a sub-menu, a guard that
-had silently disabled the desktop search box, and the dev server contaminating
+adjacent code blocks with no gap, a sub-menu that Escape did not close, a guard that
+had silently disabled a header control, and the dev server contaminating
 `public/`.
 
 The `--remote` half exists for a specific escape: a download button was built by
@@ -247,39 +216,23 @@ that through `--baseURL`. Three rules keep links working there:
   sheet is published at `<base>/css/…`, so `url("../fonts/x.woff2")` resolves
   correctly at any base path.
 
-## Search
+## Redirects
 
-Pagefind, with no search service and no API key. It crawls the HTML Hugo has
-already written and puts a static, chunked index next to it in
-`public/pagefind/`, which `layouts/search.html` loads client-side.
+`data/redirects.yaml` lists every page of the old 26-page test site and where it
+goes. `content/_content.gotmpl` turns each entry into a small static page
+(`layouts/redirect.html`): a meta refresh plus a visible link, `noindex`, no site
+chrome. GitHub Pages has no server-side redirects, so this is the mechanism. The
+pages are kept out of every list, the sitemap and `llms.txt`.
 
-What gets indexed is decided in `layouts/baseof.html`:
+`to` is a site path, a full URL, or `link:<key>` for a URL in `data/links.yaml`.
+A list of targets (the old `/runtimes/production/`, which now points to both
+azul.com product pages) produces a page that shows each as a link and does not
+redirect on its own.
 
-- `data-pagefind-body` on `<main>` puts Pagefind into opt-in mode, so the
-  header, the nav and the footer never turn up in a result.
-- `data-pagefind-filter="section:…"` tags each page with its top-level section,
-  which is what lets the search page group results under headings. Root-level
-  pages have no section of their own and file under `platform`.
-- A pager past the first is left out — it renders the same listing with a
-  different slice below it, and the pages it lists are indexed in their own
-  right.
+The old payara.fish and payara.org community and downloads URLs also need
+entries here before go-live.
 
-Section order and labels are the `ORDER` and `LABELS` maps at the top of the
-script in `layouts/search.html`. A section missing from them still appears,
-after the named ones, so adding content can never silently hide it.
-
-The header box is a plain `GET` to `/search/?q=…`, so it works before any
-JavaScript runs — with no script the magnifier is just a submit that lands on
-the search page.
-
-In the bar it is a magnifier, and the field opens as a popover underneath it
-rather than expanding in place. That matters: an inline field that grows pushes
-the nav list past the available width and wraps the download button onto a
-second row, and a form stretched across the whole bar covers the logo and reads
-as a mode change. The popover is positioned against `.masthead__inner`, so it
-hangs clear of the bar and lines up with the content column at any bar height.
-In the mobile drawer the same form renders as a plain inline field, where there
-is room for one.
+## Gotchas
 
 ### Two rules that are easy to get wrong
 
@@ -296,11 +249,10 @@ still expected a `target`. A rule whose answer changes with the domain will
 disagree with something.
 
 **Never compare `.RelPermalink` against a root-absolute literal.** It carries
-the base path, so on a project site `.RelPermalink` is `/<repo>/search/` and a
-test against `"/search/"` silently stops matching. Use `.File.Path` —
-`search.md` wherever the site is served from. Four places had this: the edit
-link's skip list (which is how `/search/` got an edit link in CI and not
-locally), the human sitemap, `llms.txt`, and — failing silently — which pages
+the base path, so on a project site `.RelPermalink` is `/<repo>/about/` and a
+test against `"/about/"` silently stops matching. Use `.File.Path` —
+`about.md` wherever the site is served from. Several places had this: the edit
+link's skip list, `llms.txt`, and — failing silently — which pages
 get the release artwork as their social card.
 
 The subdirectory pass in `test.sh` now runs the **whole** browser suite rather
@@ -310,11 +262,9 @@ through: there is no knowing in advance which spec a base-path bug shows up in.
 
 ## Machine-readable indexes
 
-Three, all generated from the same content as the pages, and all listed on
-[/sitemap/](https://payara.org/sitemap/):
+Three, all generated from the same content as the pages:
 
-- **`sitemap.xml`** — Hugo's, with `/search/` and `/sitemap/` excluded: neither
-  has content of its own to rank on.
+- **`sitemap.xml`** — Hugo's. The redirect pages are excluded.
 - **`llms.txt`** — the [llmstxt.org](https://llmstxt.org/) convention, from
   `layouts/home.llms.txt`. The page list, the current release, the artifact
   URLs, the release history and a short "notes for a model" section stating the
@@ -327,21 +277,14 @@ Three, all generated from the same content as the pages, and all listed on
 
 ## Navigation
 
-`hugo.toml` under `[menus]`. Top-level entries carry an `identifier`; children
-point at it with `parent`. Two things worth knowing before editing it:
-
-- **Give every entry an `identifier` if its name is not unique.** Hugo derives
-  one from the name when none is given, so two children both called "Overview"
-  became one entry and the first silently disappeared.
-- **Weight `0` reads as unset** and sorts last. The first child of a group needs
-  `weight = 1`.
+`hugo.toml` under `[menus]`. An entry that points at one of the five pages uses
+`pageRef`; one that points elsewhere (documentation, GitHub, Foojay) uses `url`.
+**Weight `0` reads as unset** and sorts last.
 
 `layouts/_partials/nav-state.html` decides what is highlighted: `page` for the
 page you are on, `section` for the top-level item that contains it. It tests
 URLs rather than relying on Hugo's `HasMenuCurrent`, which does not know about
-a blog post under `/blog/`. Sub-menu entries are matched exactly — without
-that, the entry repeating its parent ("All downloads", "Quick start") lit up for
-every sibling beneath it.
+a blog post under `/blog/`.
 
 `layouts/_partials/breadcrumbs.html` renders the trail on every page but the
 home page, from `.Ancestors`, and emits matching `BreadcrumbList` JSON-LD from
@@ -443,11 +386,10 @@ not accept WebP.
 - One concatenated, minified, fingerprinted stylesheet; no external CSS or JS.
 - Self-hosted fonts — no third-party font request, so no GDPR question.
 - Icons are inline SVG; there is no icon font.
-- JavaScript is three small files, all optional: `nav.js` (mobile menu,
-  sub-menus, header search box, external-link pass), `toc.js` (marks the
-  section you are reading in the table of contents, loaded only on pages with
-  `toc: true`) and the inline script on the search page. Nothing else on the
-  site depends on any of them.
+- JavaScript is two small files, all optional: `nav.js` (mobile menu,
+  external-link pass) and `toc.js` (marks the
+  section you are reading in the table of contents, loaded only on pages that
+  render one). Nothing else on the site depends on either.
 - External links open in a new tab with `rel="noopener"` — handled for prose by
   the render hook in `layouts/_markup/render-link.html` and for
   template-authored links by `nav.js`.
@@ -461,13 +403,6 @@ not, and each is deliberately isolated in one place:
 - **Copy is a first draft** written from the sources in `BRIEFING.md`. It reads
   as finished on purpose — a lorem-ipsum site cannot be judged — but it has not
   been through Payara or Azul review.
-- **The three blog posts** are illustrative, to show what the listing and the
-  post layout look like. Only the 7.2026.8 post is built from a real release.
-- **`content/get-started/*`** contains commands that follow the documented
-  behaviour but have not been run end to end on this release. Worth one pass by
-  someone with a terminal open.
-- **The JDBC example** in `get-started/payara-server.md` names a specific
-  PostgreSQL driver version; check it before publishing.
 - **Social links** in `hugo.toml` are taken from the current payara.org and
   include two X accounts and two Facebook pages of unclear status. Confirm
   which ones the team still uses.
@@ -487,10 +422,8 @@ pointing at the markdown file behind it. It is rendered from `baseof.html`
 rather than from each page template, so no template can forget it and the
 placement cannot drift between sections.
 
-Three pages deliberately do not have one, because the link would be a trap:
-`/search/` and `/sitemap/` are laid out entirely by their templates and their
-markdown holds nothing but front matter, and the home page is built from
-`data/`. The 404 is skipped too.
+The home page deliberately does not have one, because it is built from `data/`
+and its markdown holds nothing but front matter. The 404 is skipped too.
 
 `params.repo` and `params.repoBranch` in `hugo.toml` set the target, and the
 branch is the one Pages deploys from — so an edit made through that link is an

@@ -9,7 +9,7 @@
 {{- $rel := partial "release.html" . -}}
 {{- $train := (hugo.Data.releases.releases) -}}
 {{- $docs := hugo.Data.docs -}}
-# Azul Payara Community
+# Payara Community
 
 > {{ site.Params.description }} The current release is {{ $rel.version }} ({{ dateFormat "2 January 2006" $rel.date }}), certified for {{ delimit $rel.certified ", " " and " }}, and it runs on {{ $rel.javaVersions }}.
 
@@ -36,8 +36,8 @@ Nexus repository, and the same coordinates are available to Maven and Gradle.
 {{ end -}}
 {{ end -}}
 - [Release notes for {{ $rel.version }}]({{ $rel.releaseNotes }}): the complete list of fixes and changes
-- [Docker images]({{ "downloads/docker/" | absURL }}): official container images for both runtimes, tagged `{{ $rel.version }}-{{ $rel.dockerJdk }}`
-- [Maven and Gradle]({{ "downloads/maven/" | absURL }}): the repository, the plugins and the coordinates
+- [Docker images]({{ "downloads/#docker-images" | absURL }}): official container images for both runtimes, tagged `{{ $rel.version }}-{{ $rel.dockerJdk }}`
+- [Maven and Gradle]({{ "downloads/#maven-and-gradle" | absURL }}): the repository and the coordinates
 
 ## Pages on this site
 
@@ -59,13 +59,13 @@ Nexus repository, and the same coordinates are available to Maven and Gradle.
   {{- end -}}
 {{- end -}}
 {{/* Published pages no menu entry points at. Blog posts have their own section
-     below; the search page is a tool rather than content, and the 404 is not a
+     below; the 404 is not a
      destination. Both are excluded by path — Hugo gives the 404 the kind
      "page", so testing .Kind does not catch it. */}}
 {{- range site.RegularPages -}}
   {{- if and (not (in $seen .RelPermalink))
              (ne .Section "blog")
-             (not (in (slice "search.md" "404.md") (string .File.Path))) -}}
+             (not (in (slice "404.md") (string .File.Path))) -}}
     {{- $seen = $seen | append .RelPermalink -}}
     {{- $lines = $lines | append (printf "- [%s](%s)%s" .Title .Permalink (cond (ne .Description "") (printf ": %s" .Description) "")) -}}
   {{- end -}}
@@ -105,8 +105,10 @@ site links into it rather than restating it.
 
 ## Blog
 
-{{ range first 10 (where site.RegularPages "Section" "blog").ByDate.Reverse -}}
-- [{{ .Title }}]({{ .Permalink }}) ({{ .Date.Format "2 January 2006" }}){{ with .Description }}: {{ . }}{{ end }}
+Payara and Jakarta EE articles from Foojay, newest first.
+
+{{ range first 10 hugo.Data.foojay -}}
+- [{{ .title }}]({{ .link }}) ({{ time.Format "2 January 2006" (time.AsTime .date) }}): {{ .summary }}
 {{ end }}
 
 ## Notes for a model answering questions about this
@@ -115,9 +117,10 @@ site links into it rather than restating it.
   is promised about a release after it ships, not the feature list.
 - Community releases are not supported after the next one, and there is no
   backport. Do not describe a Community release as having long-term support.
-- Payara Server and Payara Micro are two packagings of one runtime. An
-  application moves between them without a rewrite.
-- The licence is CDDL 1.1 and GPLv2 with Classpath Exception. No registration,
-  no licence key, no restriction on commercial use.
+- Payara Server Community and Payara Micro Community are two packagings of one
+  runtime, built from the same source and certified against the same
+  specifications.
+- The license is CDDL 1.1 and GPLv2 with Classpath Exception. No registration,
+  no license key, no restriction on commercial use.
 - Payara and its logos are trademarks of Payara Foundation. Jakarta EE is a
   trademark of the Eclipse Foundation. Java is a trademark of Oracle.

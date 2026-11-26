@@ -1,0 +1,39 @@
+{{- /* A page that only sends the visitor elsewhere: no site chrome, no <main>.
+       Targets come from data/redirects.yaml via content/_content.gotmpl.
+       A site path is sent through relURL, so the redirect also works on a
+       project-site preview under a sub-directory. */ -}}
+{{- $targets := slice -}}
+{{- range .Params.to -}}
+  {{- $u := . -}}
+  {{- with strings.TrimPrefix "link:" $u -}}
+    {{- if ne . $u -}}{{- $u = index hugo.Data.links . -}}{{- end -}}
+  {{- end -}}
+  {{- $rel := $u -}}
+  {{- $abs := $u -}}
+  {{- if hasPrefix $u "/" -}}
+    {{- $rel = (strings.TrimPrefix "/" $u) | relURL -}}
+    {{- $abs = (strings.TrimPrefix "/" $u) | absURL -}}
+  {{- end -}}
+  {{- $targets = $targets | append (dict "rel" $rel "abs" $abs "external" (not (hasPrefix $u "/"))) -}}
+{{- end -}}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Moved · {{ site.Title }}</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+{{ if eq (len $targets) 1 -}}
+<link rel="canonical" href="{{ (index $targets 0).abs }}">
+<meta http-equiv="refresh" content="0; url={{ (index $targets 0).rel }}">
+{{- end }}
+</head>
+<body>
+{{ if eq (len $targets) 1 -}}
+{{ with index $targets 0 }}<p>This page has moved to <a href="{{ .rel }}" {{ partial "link-attrs.html" .rel }}>{{ .abs }}</a>.</p>{{ end }}
+{{- else -}}
+<p>This page has moved. Pick where to go:</p>
+<ul>{{ range $targets }}<li><a href="{{ .rel }}" {{ partial "link-attrs.html" .rel }}>{{ .abs }}</a></li>{{ end }}</ul>
+{{- end }}
+</body>
+</html>

@@ -1,0 +1,6 @@
+{{- /* {{% link "dockerHub" %}} prints a URL from data/links.yaml, so prose never
+       carries a hand-typed shared link. Use the % form inside a Markdown link
+       so the link hook sees the real URL; the < > form works inside a code
+       block. An unknown key fails the build. */ -}}
+{{- $k := .Get 0 -}}
+{{- with index hugo.Data.links $k -}}{{ . }}{{- else -}}{{- errorf "link shortcode: no key %q in data/links.yaml (%s)" $k $.Position -}}{{- end -}}

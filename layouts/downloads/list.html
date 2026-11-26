@@ -20,7 +20,7 @@
             {{ with .Fill "1120x630 Center webp q85" }}
         <img class="release-art" src="{{ .RelPermalink }}"
              width="{{ .Width }}" height="{{ .Height }}"
-             alt="Azul Payara Community — new release, {{ $rel.name }}">
+             alt="Payara Community, new release, {{ $rel.name }}">
             {{ end }}
           {{ end }}
         {{ end }}
@@ -28,7 +28,7 @@
         <p class="card__kicker">Before you download</p>
         <p><strong>Java:</strong> {{ $rel.javaVersions }}. Set <code>JAVA_HOME</code> before starting a domain.</p>
         <p><strong>Certified for:</strong> {{ delimit $rel.certified ", " " and " }}.</p>
-        <p><strong>Licence:</strong> CDDL 1.1 and GPLv2 with Classpath Exception — no registration, no licence key.</p>
+        <p><strong>License:</strong> CDDL 1.1 and GPLv2 with Classpath Exception. No registration, no license key.</p>
         <p><a class="link-arrow" href="{{ hugo.Data.links.supportedPlatforms }}" target="_blank" rel="noopener">Supported platforms</a></p>
       </div>
       </div>
@@ -47,27 +47,7 @@
   </div>
 </section>
 
-{{ with .Pages }}
 <section class="band">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="eyebrow">Other ways to get it</p>
-      <h2>Containers, build tools and older lines</h2>
-    </div>
-    <ul class="tiles">
-      {{ range .ByWeight }}
-      <li><a class="tile" href="{{ .RelPermalink }}">
-        <strong>{{ .Title }}</strong>
-        <span>{{ .Description }}</span>
-      </a></li>
-      {{ end }}
-      <li><a class="tile" href="{{ hugo.Data.links.oldReleases }}" target="_blank" rel="noopener">
-        <strong>Payara Community 6, 5 &amp; 4</strong>
-        <span>Still downloadable from the Maven repository, but no longer supported or updated.</span>
-        <span class="tile__out">mvnrepository.com</span>
-      </a></li>
-    </ul>
-  </div>
+  <div class="wrap"><div class="prose" style="max-width:52rem">{{ .Content }}</div></div>
 </section>
-{{ end }}
 {{ end }}

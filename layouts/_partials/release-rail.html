@@ -21,7 +21,7 @@
     <div class="rail__track">
       {{ range first 6 (sort $train "sortKey" "desc") }}
         <a class="rail__stop{{ if eq .version $rel.version }} rail__stop--now{{ end }}"
-           href="{{ "releases/" | relURL }}#{{ anchorize .version }}">
+           {{ $rn := printf hugo.Data.links.releaseNotes .version }}href="{{ $rn }}" {{ partial "link-attrs.html" $rn }}>
           <span class="rail__month">{{ .month }}</span>
           <span class="rail__version">{{ .version }}</span>
           <span class="rail__note">
@@ -30,7 +30,7 @@
           </span>
         </a>
       {{ end }}
-      <a class="rail__tail" href="{{ "releases/" | relURL }}">all {{ len $train }} releases →</a>
+      <a class="rail__tail" href="{{ hugo.Data.links.releaseNotesIndex }}" {{ partial "link-attrs.html" hugo.Data.links.releaseNotesIndex }}>all {{ len $train }} releases →</a>
     </div>
   </div>
 </div>

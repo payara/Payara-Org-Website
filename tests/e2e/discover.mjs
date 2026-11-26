@@ -29,12 +29,14 @@ function walk(dir, out = []) {
   return out;
 }
 
-/** A one-line meta-refresh page is an alias, not a page. */
+/** A redirect page is an alias, not a page: a meta refresh, or a short list of
+ * where it went, with no <main> and a noindex. */
 function isAlias(urlPath) {
   const file = join(PUBLIC_DIR, urlPath, 'index.html');
   if (!existsSync(file)) return false;
   const html = readFileSync(file, 'utf8');
-  return /http-equiv=["']?refresh/i.test(html) && !/<main/i.test(html);
+  return (/http-equiv=["']?refresh/i.test(html) || /name=["']?robots["']? content=["']?noindex/i.test(html))
+    && !/<main/i.test(html);
 }
 
 export function discover() {

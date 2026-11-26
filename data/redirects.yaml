@@ -1,0 +1,35 @@
+# Every page that used to exist on the 26-page test site and now goes somewhere
+# else (decided 25 Nov). One static redirect page is built per entry, so the
+# old URL keeps working on GitHub Pages, which has no server-side redirects.
+#
+# `to` is a site path (starts with "/"), a full URL, or "link:<key>" for a URL
+# in data/links.yaml. A list of targets produces a page that shows each as a
+# link and does not redirect on its own.
+#
+# For go-live, the old payara.fish and payara.org community and downloads URLs
+# are added here as well.
+redirects:
+  # Merged into Downloads
+  - { from: "/downloads/docker/", to: "/downloads/#docker-images" }
+  - { from: "/downloads/maven/",  to: "/downloads/#maven-and-gradle" }
+  # Merged into Runtimes
+  - { from: "/runtimes/payara-server/", to: "/runtimes/" }
+  - { from: "/runtimes/payara-micro/",  to: "/runtimes/" }
+  # Replaced with a link
+  - { from: "/runtimes/production/", to: ["link:azulPayara", "link:azulPayaraMicro"] }
+  - { from: "/get-started/",                 to: "link:gettingStarted" }
+  - { from: "/get-started/documentation/",   to: "link:gettingStarted" }
+  - { from: "/get-started/payara-server/",   to: "link:gettingStarted" }
+  - { from: "/get-started/payara-micro/",    to: "link:gettingStarted" }
+  - { from: "/get-started/docker/",          to: "link:dockerHub" }
+  - { from: "/documentation/",               to: "link:docs" }
+  - { from: "/releases/",                    to: "link:releaseNotesIndex" }
+  - { from: "/community/contribute/",        to: "link:contributing" }
+  - { from: "/community/get-help/",          to: "link:discussions" }
+  # Removed
+  - { from: "/community/",                   to: "/" }
+  - { from: "/community/meetups/",           to: "/" }
+  - { from: "/community/java-user-groups/",  to: "/" }
+  - { from: "/blog/payara-community-7-2026-8/", to: "/blog/" }
+  - { from: "/blog/hello-world-in-one-jar/",    to: "/blog/" }
+  - { from: "/blog/community-or-supported/",    to: "/blog/" }

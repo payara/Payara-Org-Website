@@ -4,11 +4,8 @@ Playwright over the built `public/` directory. Static analysis can tell you a
 file exists; only a browser can tell you the page works — and on this site
 every way it can fail looks like a 200 with a full-looking page:
 
-- **Search** is filled in client-side from the Pagefind index. A build that
-  skipped the index step returns the search page with an empty results area and
-  no error anywhere.
 - **The menus** are CSS state plus a little JavaScript. A script that throws
-  before wiring them leaves the sub-menus permanently closed.
+  before wiring them leaves the mobile drawer permanently closed.
 - **The table of contents** marks the section you are reading from scroll
   position, which is not in the HTML at all.
 - **Responsive overflow** — a single element wider than the viewport makes the
@@ -17,7 +14,7 @@ every way it can fail looks like a 200 with a full-looking page:
 ## Running it
 
 ```bash
-./test.sh            # build, index, links, browser — the whole gate
+./test.sh            # build, links, browser — the whole gate
 ./test.sh --fast     # same, minus the network half of the links check
 ```
 
@@ -43,8 +40,7 @@ problem.
 | `global-setup.mjs` | Writes that list once, before any worker exists. |
 | `fixtures.mjs` | The page fixture with console and network errors collected. |
 | `pages.spec.mjs` | Every page: status, one `h1`, a title, header and footer, the stylesheet applied, no sideways scroll, no console errors. Plus aliases and the 404. |
-| `nav.spec.mjs` | Sub-menus on click and on hover, Escape, ancestor highlighting, the mobile drawer, and the search popover not moving the download button. |
-| `search.spec.mjs` | The index exists, queries return grouped results, `?q=` works, a miss says so, and site chrome is not in the index. |
+| `nav.spec.mjs` | The current page marked in the menu, external Documentation link, the mobile drawer, breadcrumbs, and every menu link resolving. |
 | `toc.spec.mjs` | The marked entry follows the scroll, exactly one at a time. |
 
 Two projects: `desktop` at 1440×900 and `mobile` on an iPhone 13. Several tests

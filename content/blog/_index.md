@@ -1,6 +1,6 @@
 ---
 title: "Blog"
 eyebrow: "News and write-ups"
-lede: "Release notes in prose, migration notes, and what the community has been building."
-description: "News, release write-ups and technical articles about Azul Payara Community."
+lede: "Payara and Jakarta EE articles, tutorials and news from the Foojay community."
+description: "Articles, tutorials and news about Payara and Jakarta EE from the Foojay community."
 ---

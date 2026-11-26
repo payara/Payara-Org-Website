@@ -12,10 +12,6 @@
       {{ end }}
     </a>
 
-    {{/* Two copies on purpose: the collapsed one in the bar, and an always-open
-         one inside the drawer where there is room. CSS shows one at a time. */}}
-    <div class="masthead__search">{{ partial "search-form.html" (dict "label" "Search") }}</div>
-
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
 
     <nav class="masthead__nav" id="site-nav" aria-label="Main">
@@ -57,9 +53,6 @@
             </li>
           {{ end }}
         {{ end }}
-        <li class="nav-item nav-item--drawer-search">
-          {{ partial "search-form.html" (dict "label" "Search (menu)") }}
-        </li>
         <li class="nav-item nav-item--cta">
           <a class="btn btn--primary btn--sm" href="{{ "downloads/" | relURL }}">
             {{ partial "icon.html" "download" }} Get {{ $rel.version }}

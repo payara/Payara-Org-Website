@@ -8,7 +8,7 @@ test.describe('table of contents', () => {
   test.skip(({ isMobile }) => !!isMobile, 'the sidebar is stacked below 62rem');
 
   test('the marked entry follows the scroll', async ({ page }) => {
-    await page.goto('get-started/payara-server/');
+    await page.goto('about/');
 
     const toc = page.locator('.toc');
     await expect(toc).toBeVisible();
@@ -18,7 +18,7 @@ test.describe('table of contents', () => {
     await expect(toc.locator('a').nth(3)).toBeAttached();
 
     // At the top, the first section is the one being read.
-    await expect(toc.locator('a[aria-current]')).toHaveText(/Before you start/);
+    await expect(toc.locator('a[aria-current]')).toHaveText(/The Community Project/);
 
     // Put a heading well down the page just above the reading line — a third
     // of the way down the viewport — and the mark should move to it.
@@ -28,10 +28,10 @@ test.describe('table of contents', () => {
     // reading line. The mark then sat on the previous section, which is
     // correct behaviour and looked like a bug.
     await page.evaluate(() => {
-      const h = document.getElementById('5-add-a-database-connection');
+      const h = document.getElementById('licensing');
       window.scrollTo({ top: h.getBoundingClientRect().top + window.scrollY - 100, behavior: 'instant' });
     });
-    await expect(toc.locator('a[aria-current]')).toHaveText(/database connection/i);
+    await expect(toc.locator('a[aria-current]')).toHaveText(/Licensing/i);
 
     // Exactly one entry is ever marked.
     await expect(toc.locator('a[aria-current]')).toHaveCount(1);
@@ -39,32 +39,22 @@ test.describe('table of contents', () => {
     // At the very bottom the last section wins, even though its heading is
     // only just above the reading line.
     await page.keyboard.press('End');
-    await expect(toc.locator('a[aria-current]')).toHaveText(/Where to go next/i);
+    await expect(toc.locator('a[aria-current]')).toHaveText(/This website/i);
   });
 
   test('a page gets one when its content has three sections, and not before',
     async ({ page }) => {
-      // The rule, checked against the pages that made it necessary. Both of
-      // these have four content sections and used to have no way to navigate
-      // them, because the table of contents was a front-matter flag somebody
-      // had to remember.
-      for (const path of ['downloads/maven/', 'downloads/docker/']) {
-        await page.goto(path);
-        await expect(page.locator('.toc'), `${path} should have a TOC`).toBeVisible();
-      }
+      // The rule, checked against the pages it applies to. /about/ has six
+      // content sections and gets one.
+      await page.goto('about/');
+      await expect(page.locator('.toc'), '/about/ should have a TOC').toBeVisible();
 
-      // Two content sections is below the threshold — a two-item sidebar costs
-      // more attention than it saves. /community/ has plenty of headings in
-      // its TEMPLATE, which is exactly why the rule counts only .Content.
-      for (const path of ['community/java-user-groups/']) {
+      // Front matter still wins: /runtimes/ and /downloads/ each have three
+      // sections and opt out, because they are mostly cards and download lists.
+      for (const path of ['runtimes/', 'downloads/']) {
         await page.goto(path);
         await expect(page.locator('.toc'), `${path} should not have a TOC`).toHaveCount(0);
       }
-
-      // And front matter still wins: /runtimes/ has three sections and opts
-      // out, because the page is mostly cards.
-      await page.goto('runtimes/');
-      await expect(page.locator('.toc')).toHaveCount(0);
     });
 
   test('the TOC script is loaded on exactly the pages that render one',

@@ -1,0 +1,14 @@
+{{- /* One redirect page per entry in data/redirects.yaml. The pages are kept out
+       of every list (menus, the blog, llms.txt, the sitemap) and rendered by
+       layouts/redirect.html. */ -}}
+{{- range hugo.Data.redirects.redirects -}}
+  {{- $to := cond (reflect.IsSlice .to) .to (slice .to) -}}
+  {{- $.AddPage (dict
+        "path" (strings.Trim .from "/")
+        "title" "Moved"
+        "kind" "page"
+        "layout" "redirect"
+        "build" (dict "list" "never" "render" "always")
+        "sitemap" (dict "disable" true)
+        "params" (dict "to" $to)) -}}
+{{- end -}}

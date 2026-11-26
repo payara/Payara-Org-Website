@@ -19,3 +19,10 @@ supportedPlatforms: "https://docs.azul.com/payara-community/general-info/support
 releaseNotes: "https://docs.azul.com/payara-community/release-notes/release-notes-%s.html"
 # Payara Community 6, 5 and 4 are still published here.
 oldReleases: "https://mvnrepository.com/artifact/fish.payara"
+azulPayaraMicro: "https://www.azul.com/products/payara-micro/"
+foojay: "https://foojay.io"
+dockerHub: "https://hub.docker.com/u/payara/"
+contributing: "https://github.com/payara/Payara?tab=contributing-ov-file"
+gettingStarted: "https://docs.azul.com/payara-community/general-info/getting-started.html"
+releaseNotesIndex: "https://docs.azul.com/payara-community/release-notes/index.html"
+nexus: "https://nexus.payara.fish/repository/payara-community/"

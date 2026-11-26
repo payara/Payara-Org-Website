@@ -15,12 +15,12 @@ than onto servers.
 
 The Payara Platform Community Project is the open source part: the source, the
 issue tracker and the documentation, all public on
-[GitHub](https://github.com/payara/Payara), all developed by Payara's engineers
+[GitHub]({{% link "github" %}}), all developed by Payara's engineers
 together with the people who use it.
 
-Its brief is the open source mantra — release early, release often. New Jakarta
-EE and MicroProfile implementations reach developers here first, and the
-production builds follow once the specifications have settled.
+Its brief is the open source mantra: release early, release often. New Jakarta
+EE and MicroProfile implementations are available to try in the monthly
+releases, and the production builds follow once the specifications have settled.
 
 ## The Payara Foundation
 
@@ -40,17 +40,17 @@ top are now maintained by the same people.
 
 For Payara Community, the practical consequences are small and deliberate:
 
-- The source stays on GitHub, under the same open source licences.
+- The source stays on GitHub, under the same open source licenses.
 - Releases stay monthly, and stay free.
-- The reference documentation moved to [docs.azul.com/payara-community](https://docs.azul.com/payara-community/).
-- The supported builds are now [Azul Payara Server](https://www.azul.com/products/payara-server/) and [Azul Payara Micro](https://www.azul.com/products/payara-micro/).
+- The documentation moved to [docs.azul.com/payara-community]({{% link "docs" %}}).
+- The supported builds are now [Azul Payara Server]({{% link "azulPayara" %}}) and [Azul Payara Micro]({{% link "azulPayaraMicro" %}}).
 
 ## Licensing
 
 Payara Community is distributed under the Common Development and Distribution
 License 1.1 and the GNU General Public License version 2 with the Classpath
-Exception — the same dual licence GlassFish carries. There is no registration,
-no licence key and no restriction on commercial use.
+Exception, the same dual license GlassFish carries. There is no registration,
+no license key and no restriction on commercial use.
 
 ## Trademarks
 
@@ -63,4 +63,4 @@ Foundation.
 
 This site is built with [Hugo](https://gohugo.io/) and published from a public
 repository. Corrections to it are as welcome as corrections to the code — see
-[Contribute](/community/contribute/).
+[Contribute]({{% link "contributing" %}}).

@@ -11,18 +11,19 @@
     {{ end }}
   {{ end }}
   <div class="wrap hero__inner">
-    <p class="eyebrow">Open source Jakarta EE &amp; MicroProfile</p>
-    <h1>Where Jakarta EE<br><em>ships first.</em></h1>
+    <p class="eyebrow">Payara Community</p>
+    <h1>Your Jakarta EE &amp; MicroProfile apps.<br><em>Your way.</em></h1>
     <p class="hero__lede">
-      The open source, cloud-native Java application server where new Jakarta EE and
-      MicroProfile implementations land before they land anywhere else. Monthly
-      releases, in the open, free to use.
+      Payara Community is a free, open source runtime for your Jakarta EE and
+      MicroProfile applications. With regular monthly releases, you can use new
+      versions quickly, try upcoming features, or keep your existing Java EE apps
+      running as they are. Upgrade, experiment, or stay put. You decide.
     </p>
     <div class="btn-row">
       <a class="btn btn--primary" href="{{ "downloads/" | relURL }}">
         {{ partial "icon.html" "download" }} Download
       </a>
-      <a class="btn btn--on-dark" href="{{ "get-started/" | relURL }}">Get started</a>
+      <a class="btn btn--on-dark" href="{{ hugo.Data.links.gettingStarted }}" {{ partial "link-attrs.html" hugo.Data.links.gettingStarted }}>Get started</a>
     </div>
     <p class="hero__meta">
       <span>Runs on <strong>{{ $rel.javaVersions }}</strong></span>
@@ -74,15 +75,15 @@
 <section class="band band--warm">
   <div class="wrap">
     <div class="section-head">
-      <p class="eyebrow">Two runtimes, one platform</p>
-      <h2>Pick the shape that fits the deployment</h2>
-      <p>The same Jakarta EE and MicroProfile implementations, packaged two ways. Applications move between them without a rewrite.</p>
+      <p class="eyebrow">Runtimes</p>
+      <h2>Server or Micro? Your pick.</h2>
+      <p>The same Jakarta EE and MicroProfile implementations, packaged two ways. Run a full application server with an admin console, or a single JAR you hand a WAR to.</p>
     </div>
     <div class="grid grid--2">
-      <article class="card product-card card--link">
+      <article class="card product-card">
         {{ with resources.Get "img/logo/Azul_Payara_Server_Community.png" }}
           {{ with .Resize "600x webp q90" }}
-            <img class="product-card__logo" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="Azul Payara Server Community">
+            <img class="product-card__logo" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="Payara Server Community">
           {{ end }}
         {{ end }}
         <p>A full application server with an admin console, domains, clustering and a command-line tool. A drop-in home for applications arriving from GlassFish.</p>
@@ -91,13 +92,13 @@
           <li>Domains, node clusters and session replication</li>
           <li>Full platform or Web Profile</li>
         </ul>
-        <a class="link-arrow" href="{{ "runtimes/payara-server/" | relURL }}">About Payara Server Community</a>
+        <a class="link-arrow" href="{{ "runtimes/#server" | relURL }}">About Payara Server Community</a>
       </article>
 
-      <article class="card product-card card--link">
+      <article class="card product-card">
         {{ with resources.Get "img/logo/Azul_Payara_Micro_Community.png" }}
           {{ with .Resize "600x webp q90" }}
-            <img class="product-card__logo" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="Azul Payara Micro Community">
+            <img class="product-card__logo" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="Payara Micro Community">
           {{ end }}
         {{ end }}
         <p>One runnable JAR, no installation. Hand it a WAR and it serves it — which is exactly the shape a container image wants.</p>
@@ -106,7 +107,7 @@
           <li>Auto-clustering over Hazelcast</li>
           <li>Uber-JAR packaging for immutable images</li>
         </ul>
-        <a class="link-arrow" href="{{ "runtimes/payara-micro/" | relURL }}">About Payara Micro Community</a>
+        <a class="link-arrow" href="{{ "runtimes/#micro" | relURL }}">About Payara Micro Community</a>
       </article>
     </div>
   </div>
@@ -118,35 +119,34 @@
     <div class="grid grid--2" style="gap:var(--s-8);align-items:start">
       <div>
         <p class="eyebrow">First run</p>
-        <h2>Three commands to a running server</h2>
+        <h2>Getting started</h2>
         <p class="section-head" style="margin-bottom:0;color:var(--ink-invert-muted);font-size:var(--t-md)">
-          No installer, no registration, no licence key. Download, unzip, start —
-          then open the admin console on port 4848.
+          No registration, no license key. You just need Java installed. Download
+          Payara Server Community, unzip it, and start it.
         </p>
         <div class="btn-row" style="margin-top:var(--s-6)">
-          <a class="btn btn--on-dark" href="{{ "get-started/payara-server/" | relURL }}">Full walkthrough</a>
-          <a class="link-arrow" href="{{ "get-started/payara-micro/" | relURL }}">Or start with Payara Micro</a>
+          <a class="btn btn--on-dark" href="{{ hugo.Data.links.gettingStarted }}" {{ partial "link-attrs.html" hugo.Data.links.gettingStarted }}>Full walkthrough in the docs</a>
         </div>
       </div>
       <div class="steps">
         <div class="step">
           <div>
             <h3>Fetch the distribution</h3>
+            <p>Download Payara Server Community from the <a href="{{ "downloads/" | relURL }}">downloads page</a>.</p>
             <pre><code>curl -LO {{ $rel.base }}/distributions/\
   payara/{{ $rel.version }}/payara-{{ $rel.version }}.zip</code></pre>
           </div>
         </div>
         <div class="step">
           <div>
-            <h3>Unpack it</h3>
+            <h3>Unzip it</h3>
             <pre><code>unzip payara-{{ $rel.version }}.zip</code></pre>
           </div>
         </div>
         <div class="step">
           <div>
-            <h3>Start the default domain</h3>
+            <h3>Start it</h3>
             <pre><code>payara7/bin/asadmin start-domain</code></pre>
-            <p>The console is now on <code>localhost:4848</code>, applications on <code>localhost:8080</code>.</p>
           </div>
         </div>
       </div>
@@ -158,9 +158,9 @@
 <section class="band">
   <div class="wrap">
     <div class="section-head">
-      <p class="eyebrow">Reference documentation</p>
-      <h2>Every configuration option, written down</h2>
-      <p>The full reference lives at docs.azul.com and covers both runtimes, the Jakarta EE and MicroProfile APIs, and the surrounding tooling.</p>
+      <p class="eyebrow">Documentation</p>
+      <h2>Find your way around the docs</h2>
+      <p>The documentation lives at docs.azul.com and covers Payara Server and Payara Micro, the Jakarta EE and MicroProfile APIs, and the surrounding tooling.</p>
     </div>
     <ul class="tiles">
       {{ $docs := hugo.Data.docs }}
@@ -173,7 +173,7 @@
       {{ end }}
     </ul>
     <div class="btn-row" style="margin-top:var(--s-5)">
-      <a class="btn btn--ghost" href="{{ "get-started/documentation/" | relURL }}">All documentation sections</a>
+      <a class="btn btn--ghost" href="{{ hugo.Data.links.docs }}" {{ partial "link-attrs.html" hugo.Data.links.docs }}>All documentation sections</a>
     </div>
   </div>
 </section>
@@ -186,18 +186,23 @@
       <h2>Built in the open, with the people who run it</h2>
       <p>Bugs, patches and questions. If you fork it and fix it, we will pull it.</p>
     </div>
+    {{ $s := hugo.Data.links }}
     <ul class="tiles">
-      <li><a class="tile" href="{{ "community/contribute/" | relURL }}">
+      <li><a class="tile" href="{{ $s.contributing }}" {{ partial "link-attrs.html" $s.contributing }}>
         <strong>Contribute code</strong>
         <span>Pull requests, the contributor agreement, and how a change gets merged.</span>
       </a></li>
-      <li><a class="tile" href="{{ "community/get-help/" | relURL }}">
-        <strong>Get help</strong>
-        <span>GitHub Discussions, Stack Overflow and GitHub Issues — which one to use, and when.</span>
+      <li><a class="tile" href="{{ $s.issues }}" {{ partial "link-attrs.html" $s.issues }}>
+        <strong>GitHub Issues</strong>
+        <span>Found a bug or want a specific enhancement? Report it here, with a test case if you can.</span>
       </a></li>
-      <li><a class="tile" href="{{ "community/java-user-groups/" | relURL }}">
-        <strong>Java User Groups</strong>
-        <span>Speakers, workshops, sponsorship and swag for your local JUG.</span>
+      <li><a class="tile" href="{{ $s.discussions }}" {{ partial "link-attrs.html" $s.discussions }}>
+        <strong>GitHub Discussions</strong>
+        <span>Ask a question, share an idea or show what you've built with Payara.</span>
+      </a></li>
+      <li><a class="tile" href="{{ $s.foojay }}" {{ partial "link-attrs.html" $s.foojay }}>
+        <strong>Foojay</strong>
+        <span>Join the community on Foojay for articles, tutorials and news for Java developers, including Payara.</span>
       </a></li>
     </ul>
   </div>
@@ -232,14 +237,20 @@
           <li>Patches and CVE fixes without a version jump</li>
           <li>24/7 support from Azul's Java engineers</li>
         </ul>
-        <a class="btn btn--ghost btn--sm" href="{{ "runtimes/production/" | relURL }}">Compare in full</a>
+        <div class="btn-row">
+          <a class="btn btn--ghost btn--sm" href="{{ hugo.Data.links.azulPayara }}" {{ partial "link-attrs.html" hugo.Data.links.azulPayara }}>Azul Payara Server</a>
+          <a class="btn btn--ghost btn--sm" href="{{ hugo.Data.links.azulPayaraMicro }}" {{ partial "link-attrs.html" hugo.Data.links.azulPayaraMicro }}>Azul Payara Micro</a>
+        </div>
+        <p><a class="link-arrow" href="{{ hugo.Data.links.azulPayara }}" {{ partial "link-attrs.html" hugo.Data.links.azulPayara }}>Compare in full on azul.com</a></p>
       </div>
     </div>
   </div>
 </section>
 
 {{/* --- Latest posts ---------------------------------------------------- */}}
-{{ with (where site.RegularPages "Section" "blog") }}
+{{/* The newest Payara articles from Foojay (data/foojay.json), each card
+     linking out to foojay.io. */}}
+{{ with hugo.Data.foojay }}
 <section class="band band--warm">
   <div class="wrap">
     <div class="section-head">
@@ -247,7 +258,7 @@
       <h2>From the community</h2>
     </div>
     <ul class="post-list">
-      {{ range first 3 . }}{{ partial "post-item.html" . }}{{ end }}
+      {{ range first 3 . }}{{ partial "feed-item.html" (merge . (dict "source" "Foojay")) }}{{ end }}
     </ul>
     <div class="btn-row" style="margin-top:var(--s-5)">
       <a class="btn btn--ghost" href="{{ "blog/" | relURL }}">All posts</a>

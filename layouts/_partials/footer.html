@@ -1,5 +1,4 @@
 {{ $s := hugo.Data.links }}
-{{ $chat := cond $s.discussionsEnabled (dict "u" $s.discussions "t" "GitHub Discussions") (dict "u" $s.forum "t" "Payara Forum") }}
 <footer class="footer">
   <div class="wrap">
     <div class="footer__top">
@@ -10,7 +9,7 @@
                  alt="{{ site.Title }}">
           {{ end }}
         {{ end }}
-        <p>The open source Jakarta EE and MicroProfile application server. Release early, release often — and everything the community builds stays open.</p>
+        <p>Payara Community is the open source Jakarta EE and MicroProfile runtime. Release early, release often, and everything the community builds stays open.</p>
         <div class="footer__social">
           <a href="{{ $s.github }}" aria-label="Payara on GitHub" rel="me noopener" target="_blank">{{ partial "icon.html" "github" }}</a>
           <a href="{{ $s.linkedin }}" aria-label="Payara on LinkedIn" rel="me noopener" target="_blank">{{ partial "icon.html" "linkedin" }}</a>
@@ -18,7 +17,7 @@
         </div>
       </div>
 
-      {{ range slice (dict "t" "Platform" "m" site.Menus.footer_product) (dict "t" "Learn" "m" site.Menus.footer_learn) (dict "t" "Community" "m" site.Menus.footer_community) }}
+      {{ range slice (dict "t" "Product" "m" site.Menus.footer_product) (dict "t" "Learn" "m" site.Menus.footer_learn) (dict "t" "Community" "m" site.Menus.footer_community) }}
       <div class="footer__col">
         <h2>{{ .t }}</h2>
         <ul>{{ range .m }}<li><a href="{{ .URL }}" {{ partial "link-attrs.html" .URL }}>{{ .Name }}</a></li>{{ end }}</ul>
@@ -28,7 +27,7 @@
       <div class="footer__col">
         <h2>Elsewhere</h2>
         <ul>
-          {{ range slice $chat (dict "u" $s.stackoverflow "t" "Stack Overflow") (dict "u" $s.issues "t" "GitHub Issues") (dict "u" $s.docs "t" "Reference docs") (dict "u" $s.azulPayara "t" "Azul Payara Server") }}
+          {{ range slice (dict "u" $s.stackoverflow "t" "Stack Overflow") (dict "u" $s.github "t" "GitHub") (dict "u" $s.azulPayara "t" "Azul Payara Server") (dict "u" $s.azulPayaraMicro "t" "Azul Payara Micro") }}
           <li><a href="{{ .u }}" {{ partial "link-attrs.html" .u }}>{{ .t }}</a></li>
           {{ end }}
         </ul>
@@ -40,7 +39,6 @@
            rather than in a topical column, where they would compete with the
            pages people actually want. */}}
       <ul class="footer__utility">
-        <li><a href="{{ "sitemap/" | relURL }}">Sitemap</a></li>
         <li><a href="{{ "llms.txt" | relURL }}">llms.txt</a></li>
         <li><a href="{{ "blog/index.xml" | relURL }}">RSS</a></li>
       </ul>

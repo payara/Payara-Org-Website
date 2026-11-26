@@ -52,7 +52,13 @@ test.describe('aliases', () => {
       const html = await res.text();
       const meta = html.match(/http-equiv=["']?refresh["']?[^>]*content=["']([^"']+)["']/i)
                 ?? html.match(/content=["']([^"']*url=[^"']+)["'][^>]*http-equiv=["']?refresh/i);
-      expect(meta, `/${path} carries no refresh target`).toBeTruthy();
+      if (!meta) {
+        // Several possible targets (data/redirects.yaml): the page lists them
+        // as links instead of redirecting, so it has to offer at least two.
+        expect((html.match(/<a href=/g) ?? []).length, `/${path} carries no refresh target and no links`)
+          .toBeGreaterThan(1);
+        return;
+      }
 
       const target = new URL(meta[1].replace(/^\s*\d+\s*;\s*url=/i, '').trim());
       expect(target.pathname, `/${path} redirects to itself`)

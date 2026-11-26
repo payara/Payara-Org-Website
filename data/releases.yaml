@@ -25,7 +25,7 @@ jakartaApi: "11.0.0"
 base: "https://nexus.payara.fish/repository/payara-community/fish/payara"
 groups:
   - id: server
-    title: "Payara Server"
+    title: "Payara Server Community"
     blurb: "The full application server. Unzip, start a domain, deploy."
     artifacts:
       - label: "Payara Server (Full)"
@@ -37,7 +37,7 @@ groups:
         path: "distributions/payara-web/VERSION/payara-web-VERSION.zip"
         format: zip
   - id: micro
-    title: "Payara Micro"
+    title: "Payara Micro Community"
     blurb: "One executable JAR. Hand it a WAR and it serves it."
     artifacts:
       - label: "Payara Micro"
@@ -45,7 +45,7 @@ groups:
         path: "extras/payara-micro/VERSION/payara-micro-VERSION.jar"
         format: jar
   - id: embedded
-    title: "Payara Server Embedded"
+    title: "Payara Server Community Embedded"
     blurb: "The runtime inside your own Java application — handy for integration tests."
     artifacts:
       - label: "Payara Server (Embedded — Full)"
@@ -57,18 +57,18 @@ groups:
         path: "extras/payara-embedded-web/VERSION/payara-embedded-web-VERSION.jar"
         format: jar
   - id: multilanguage
-    title: "Payara Server Multi-Language"
-    blurb: "Localised admin console and log messages."
+    title: "Payara Server Community Multi-Language"
+    blurb: "Localized admin console and log messages."
     # Note the artifact names: the full build is payara-ml, but the Web Profile
     # one is payara-web-ml, not payara-ml-web. The pattern does not hold, so
     # check a new path against nexus rather than extrapolating it.
     artifacts:
       - label: "Payara Server (Multi-Language — Full)"
-        note: "Full platform, localised"
+        note: "Full platform, localized"
         path: "distributions/payara-ml/VERSION/payara-ml-VERSION.zip"
         format: zip
       - label: "Payara Server (Multi-Language — Web Profile)"
-        note: "Web Profile, localised"
+        note: "Web Profile, localized"
         path: "distributions/payara-web-ml/VERSION/payara-web-ml-VERSION.zip"
         format: zip
 
