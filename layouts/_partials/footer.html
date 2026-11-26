@@ -39,6 +39,8 @@
            rather than in a topical column, where they would compete with the
            pages people actually want. */}}
       <ul class="footer__utility">
+        <li><a href="{{ $s.termsOfUse }}" {{ partial "link-attrs.html" $s.termsOfUse }}>Terms of Use</a></li>
+        <li><a href="{{ $s.privacyPolicy }}" {{ partial "link-attrs.html" $s.privacyPolicy }}>Privacy Policy</a></li>
         <li><a href="{{ "llms.txt" | relURL }}">llms.txt</a></li>
       </ul>
       <p>

@@ -21,3 +21,7 @@ contributing: "https://github.com/payara/Payara?tab=contributing-ov-file"
 gettingStarted: "https://docs.azul.com/payara-community/general-info/getting-started.html"
 releaseNotesIndex: "https://docs.azul.com/payara-community/release-notes/index.html"
 nexus: "https://nexus.payara.fish/repository/payara-community/"
+# Legal pages are Azul's, shared with its other sites. Neither names Payara yet:
+# Azul Legal still has to confirm they can apply here.
+termsOfUse: "https://www.azul.com/terms-of-use/"
+privacyPolicy: "https://www.azul.com/privacy-policy/"
