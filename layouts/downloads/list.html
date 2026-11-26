@@ -2,46 +2,12 @@
 {{ $rel := partial "release.html" . }}
 {{ partial "page-head.html" . }}
 
-<section class="band band--tight">
-  <div class="wrap">
-    <div class="grid grid--2" style="align-items:start;gap:var(--s-7)">
-      <div>
-        <p class="eyebrow">{{ $rel.name }} · {{ dateFormat "2 January 2006" $rel.date }}</p>
-        <h2 style="font-size:var(--t-2xl)">{{ $rel.headline }}</h2>
-        <p class="lede" style="margin-top:var(--s-4)">{{ $rel.summary }}</p>
-        <div class="btn-row" style="margin-top:var(--s-5)">
-          <a class="btn btn--ghost btn--sm" href="{{ $rel.releaseNotes }}" {{ partial "link-attrs.html" $rel.releaseNotes }}>Release notes {{ partial "icon.html" "external" }}</a>
-          <a class="btn btn--ghost btn--sm" href="{{ $rel.blogPost }}" {{ partial "link-attrs.html" $rel.blogPost }}>Release write-up {{ partial "icon.html" "external" }}</a>
-        </div>
-      </div>
-      <div class="grid" style="gap:var(--s-5)">
-        {{ with $rel.artwork }}
-          {{ with resources.Get . }}
-            {{ with .Fill "1120x630 Center webp q85" }}
-        <img class="release-art" src="{{ .RelPermalink }}"
-             width="{{ .Width }}" height="{{ .Height }}"
-             alt="Payara Community, new release, {{ $rel.name }}">
-            {{ end }}
-          {{ end }}
-        {{ end }}
-      <div class="card">
-        <p class="card__kicker">Before you download</p>
-        <p><strong>Java:</strong> {{ $rel.javaVersions }}. Set <code>JAVA_HOME</code> before starting a domain.</p>
-        <p><strong>Certified for:</strong> {{ delimit $rel.certified ", " " and " }}.</p>
-        <p><strong>License:</strong> CDDL 1.1 and GPLv2 with Classpath Exception. No registration, no license key.</p>
-        <p><a class="link-arrow" href="{{ hugo.Data.links.supportedPlatforms }}" target="_blank" rel="noopener">Supported platforms</a></p>
-      </div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section class="band band--warm">
   <div class="wrap">
     <div class="section-head">
       <p class="eyebrow">Version {{ $rel.version }}</p>
       <h2>Choose a distribution</h2>
-      <p>All artifacts are served from the Payara Nexus repository. Maven and Gradle can pull the same coordinates from <code>nexus.payara.fish</code>.</p>
+      <p>All artifacts are served from the Payara Nexus repository. Maven and Gradle can pull the same coordinates from <code>nexus.payara.fish</code>. Runs on {{ $rel.javaVersions }}; see the <a href="{{ hugo.Data.links.supportedPlatforms }}" target="_blank" rel="noopener">supported platforms</a>.</p>
     </div>
     {{ partial "download-groups.html" . }}
   </div>

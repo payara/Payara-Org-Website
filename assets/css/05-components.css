@@ -415,13 +415,6 @@
   .page-art { margin-top: -2rem; }
 }
 
-/* The release announcement, beside the download prerequisites. */
-.release-art {
-  width: 100%;
-  border-radius: var(--radius);
-  border: 1px solid var(--line);
-}
-
 /* --------------------------------------------------------------------------- */
 /* Edit this page                                                              */
 /* Quiet, and the last thing before the footer: an invitation, not a call to    */
