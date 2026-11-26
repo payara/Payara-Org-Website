@@ -13,3 +13,9 @@ linkedin: "https://www.linkedin.com/company/payara"
 youtube: "https://www.youtube.com/user/payarafish"
 docs: "https://docs.azul.com/payara-community/"
 azulPayara: "https://www.azul.com/products/payara-server/"
+azul: "https://www.azul.com/"
+supportedPlatforms: "https://docs.azul.com/payara-community/general-info/supported-platforms.html"
+# Release notes of one version: %s is replaced with the version number.
+releaseNotes: "https://docs.azul.com/payara-community/release-notes/release-notes-%s.html"
+# Payara Community 6, 5 and 4 are still published here.
+oldReleases: "https://mvnrepository.com/artifact/fish.payara"

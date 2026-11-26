@@ -29,7 +29,7 @@
         <p><strong>Java:</strong> {{ $rel.javaVersions }}. Set <code>JAVA_HOME</code> before starting a domain.</p>
         <p><strong>Certified for:</strong> {{ delimit $rel.certified ", " " and " }}.</p>
         <p><strong>Licence:</strong> CDDL 1.1 and GPLv2 with Classpath Exception — no registration, no licence key.</p>
-        <p><a class="link-arrow" href="https://docs.azul.com/payara-community/general-info/index.html" target="_blank" rel="noopener">Supported platforms</a></p>
+        <p><a class="link-arrow" href="{{ hugo.Data.links.supportedPlatforms }}" target="_blank" rel="noopener">Supported platforms</a></p>
       </div>
       </div>
     </div>
@@ -61,7 +61,7 @@
         <span>{{ .Description }}</span>
       </a></li>
       {{ end }}
-      <li><a class="tile" href="https://mvnrepository.com/artifact/fish.payara" target="_blank" rel="noopener">
+      <li><a class="tile" href="{{ hugo.Data.links.oldReleases }}" target="_blank" rel="noopener">
         <strong>Payara Community 6, 5 &amp; 4</strong>
         <span>Still downloadable from the Maven repository, but no longer supported or updated.</span>
         <span class="tile__out">mvnrepository.com</span>

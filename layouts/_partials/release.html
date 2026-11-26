@@ -11,6 +11,6 @@
       "groups" $d.groups
       "mavenPlugin" $d.mavenPlugin
       "jakartaApi" $d.jakartaApi
-      "releaseNotes" (printf "https://docs.azul.com/payara-community/release-notes/release-notes-%s.html" $newest.version)
+      "releaseNotes" (printf hugo.Data.links.releaseNotes $newest.version)
 -}}
 {{- return (merge $rel $newest) -}}

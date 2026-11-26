@@ -78,7 +78,7 @@ Every release on the Payara 7 line, newest first. Counts are taken from each
 release's own notes.
 
 {{ range (sort $train "sortKey" "desc") -}}
-- {{ .version }} ({{ .month }}){{ with .highlight }} — {{ . }}{{ end }}: {{ partial "release-counts.html" .counts }}. {{ .specs }}. [Release notes](https://docs.azul.com/payara-community/release-notes/release-notes-{{ .version }}.html)
+- {{ .version }} ({{ .month }}){{ with .highlight }} — {{ . }}{{ end }}: {{ partial "release-counts.html" .counts }}. {{ .specs }}. [Release notes]({{ printf hugo.Data.links.releaseNotes .version }})
 {{ end }}
 
 ## Reference documentation

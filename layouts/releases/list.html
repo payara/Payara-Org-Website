@@ -21,7 +21,7 @@
           </p>
           <p class="post-meta" style="margin-top:var(--s-3)">{{ .specs }}</p>
           <div class="post-item__tags">
-            <a class="link-arrow" href="https://docs.azul.com/payara-community/release-notes/release-notes-{{ .version }}.html" target="_blank" rel="noopener">Release notes</a>
+            <a class="link-arrow" href="{{ printf hugo.Data.links.releaseNotes .version }}" target="_blank" rel="noopener">Release notes</a>
           </div>
         </div>
       </li>
