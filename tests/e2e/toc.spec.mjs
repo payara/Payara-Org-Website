@@ -28,10 +28,10 @@ test.describe('table of contents', () => {
     // reading line. The mark then sat on the previous section, which is
     // correct behaviour and looked like a bug.
     await page.evaluate(() => {
-      const h = document.getElementById('licensing');
+      const h = document.getElementById('azul');
       window.scrollTo({ top: h.getBoundingClientRect().top + window.scrollY - 100, behavior: 'instant' });
     });
-    await expect(toc.locator('a[aria-current]')).toHaveText(/Licensing/i);
+    await expect(toc.locator('a[aria-current]')).toHaveText(/^Azul$/i);
 
     // Exactly one entry is ever marked.
     await expect(toc.locator('a[aria-current]')).toHaveCount(1);

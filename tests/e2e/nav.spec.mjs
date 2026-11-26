@@ -21,9 +21,11 @@ test.describe('desktop header', () => {
     await expect(docs).toHaveAttribute('href', /^https:\/\/docs\.azul\.com\//);
     await expect(docs).toHaveAttribute('target', '_blank');
     await expect(docs).toHaveAttribute('rel', /noopener/);
-    // The icon says it leaves the site, and it is the last item in the menu.
+    // The icon says it leaves the site, and it is the last page item in the
+    // menu. The latest-version pill sits after it and is not a destination.
     await expect(docs.locator('svg')).toHaveCount(1);
-    await expect(page.locator('.masthead__list .nav-item a').last()).toHaveText(/Documentation/);
+    await expect(page.locator('.masthead__list .nav-item:not(.nav-item--version) a').last())
+      .toHaveText(/Documentation/);
   });
 });
 

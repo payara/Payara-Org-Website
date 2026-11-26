@@ -60,13 +60,23 @@ test.describe('aliases', () => {
         return;
       }
 
-      const target = new URL(meta[1].replace(/^\s*\d+\s*;\s*url=/i, '').trim());
-      expect(target.pathname, `/${path} redirects to itself`)
-        .not.toBe(new URL(path, baseURL).pathname);
+      // The refresh target is a path on this site (relative, so a project-site
+      // preview under a sub-directory works) or a full URL to somewhere else.
+      const here = new URL(path, baseURL);
+      const target = new URL(meta[1].replace(/^\s*\d+\s*;\s*url=/i, '').trim(), here);
+      expect(target.pathname, `/${path} redirects to itself`).not.toBe(here.pathname);
       expect(target.pathname).not.toContain('404');
 
-      // The same path on the local server, which is where it resolves for us.
-      const landing = await page.request.get(new URL(target.pathname, baseURL).href);
+      // A target on another site (docs.azul.com, GitHub, Docker Hub) cannot be
+      // reached from here, because the browser has DNS switched off. All that
+      // can be checked is that it is a real https URL.
+      if (target.origin !== here.origin) {
+        expect(target.protocol, `/${path} leaves the site over http`).toBe('https:');
+        return;
+      }
+
+      // A target on this site must exist.
+      const landing = await page.request.get(target.href);
       expect(landing.status(), `/${path} lands on ${target.pathname}`).toBe(200);
     });
   }
