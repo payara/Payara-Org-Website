@@ -298,7 +298,7 @@ Two rules from the guidelines are baked in and should not be worked around:
   large numerals, not body text.
 - **Logo on dark.** The coloured fish loses contrast against a dark ground, so
   navy sections use the `_White` logo variants. The hero watermark uses
-  `Azul_Payara_Community_Icon_White.png` for this reason.
+  `Payara_Community_Icon_White.png` for this reason.
 
 Azul purple (`#925CFF`) is marked "necessary use only" in the guidelines, so it
 appears exactly once: the "Stewarded by Azul" pill in the footer.
@@ -342,7 +342,7 @@ the site does not own. That is not an oversight, it is what they are for:
 
 | File | Where |
 | --- | --- |
-| `azul_payara_community_release_202608.jpg` | The release panel on `/downloads/`, the 7.2026.8 post and its listing thumbnail, and the social card for the release pages |
+| `payara_community_release_202608.jpg` | The release panel on `/downloads/`, the 7.2026.8 post and its listing thumbnail, and the social card for the release pages |
 | `page_header_1.jpg` | `params.socialImage` — the site-wide social card |
 | `page_header_2.jpg` | The band under the head on both container pages |
 | `page_header_3/4.jpg` | Unused: 548px versions of 1 and 2, and Hugo resizes from the large ones |
@@ -358,7 +358,7 @@ Three placements, three conventions:
 
 - **A release's art** is named in `data/releases.yaml` under `artwork`, so it is
   replaced on release day with the version and the download URLs. Name the next
-  one `artwork/azul_payara_community_release_<year><month>.jpg`.
+  one `artwork/payara_community_release_<year><month>.jpg`.
 - **A page's art** is `image:` in its front matter, rendered by
   `layouts/_partials/page-art.html` as a bounded band under the head. Cropped
   to 4.2:1 on purpose: at the source ratio the pale Docker card was taller than

@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
 {{ end }}
 <link rel="preload" href="{{ "fonts/mulish-normal-latin.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
-{{ with resources.Get "img/logo/Azul_Payara_Community_Icon.png" }}
+{{ with resources.Get "img/logo/Payara_Community_Icon.png" }}
   {{ with .Resize "180x png" }}<link rel="icon" href="{{ .RelPermalink }}" type="image/png">{{ end }}
   {{ with .Resize "180x png" }}<link rel="apple-touch-icon" href="{{ .RelPermalink }}">{{ end }}
 {{ end }}

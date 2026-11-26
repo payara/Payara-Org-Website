@@ -93,7 +93,7 @@ releases:
       deploy after a domain restart to concurrent deployments failing. Three of
       the changes were contributed by the community.
     blogPost: "https://foojay.io/today/whats-new-in-the-october-2026-azul-payara-release/"
-    artwork: "artwork/azul_payara_community_release_202608.jpg"
+    artwork: "artwork/payara_community_release_202608.jpg"
     javaVersions: "Java 21 and Java 25"
     dockerJdk: "jdk25"
     certified:
@@ -130,9 +130,9 @@ releases:
       updates that keep Jakarta EE 11 workloads current.
     blogPost: "https://foojay.io/today/whats-new-in-the-august-2026-azul-payara-release/"
     # The release announcement artwork, in assets/. Named for the release:
-    # artwork/azul_payara_community_release_<year><month>.jpg. Used on the
+    # artwork/payara_community_release_<year><month>.jpg. Used on the
     # downloads page, the release post, and as the shared-link image.
-    artwork: "artwork/azul_payara_community_release_202608.jpg"
+    artwork: "artwork/payara_community_release_202608.jpg"
     javaVersions: "Java 21 and Java 25"
     # Suffix on the official container tags, e.g. payara/micro:7.2026.8-jdk25.
     dockerJdk: "jdk25"

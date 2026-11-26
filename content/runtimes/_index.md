@@ -12,7 +12,7 @@ description: "Payara Server Community and Payara Micro Community compared: what 
 runtimes:
   - id: "server"
     title: "Payara Server Community"
-    logo: "img/logo/Azul_Payara_Server_Community.png"
+    logo: "img/logo/Payara_Server_Community.png"
     kicker: "Applications that are administered"
     overview: "A full application server. Domains, a web admin console on port 4848, a scriptable command line, node clusters and session replication. Also a drop-in home for applications arriving from GlassFish."
     points:
@@ -23,7 +23,7 @@ runtimes:
     download: "server"
   - id: "micro"
     title: "Payara Micro Community"
-    logo: "img/logo/Azul_Payara_Micro_Community.png"
+    logo: "img/logo/Payara_Micro_Community.png"
     kicker: "Applications that are deployed"
     overview: "One executable JAR with nothing to install and no domain to administer. Hand it a WAR and it serves it, which is exactly the shape a container image wants."
     points:

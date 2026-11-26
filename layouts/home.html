@@ -4,7 +4,7 @@
 <section class="hero">
   {{/* The white icon, per the brand guidelines: the coloured fish loses contrast
        against a dark ground, so on navy the white variant is the one to use. */}}
-  {{ with resources.Get "img/logo/Azul_Payara_Community_Icon_White.png" }}
+  {{ with resources.Get "img/logo/Payara_Community_Icon_White.png" }}
     {{ with .Resize "1200x webp q88" }}
       <img class="hero__art" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}"
            alt="" role="presentation" fetchpriority="high">
@@ -81,7 +81,7 @@
     </div>
     <div class="grid grid--2">
       <article class="card product-card">
-        {{ with resources.Get "img/logo/Azul_Payara_Server_Community.png" }}
+        {{ with resources.Get "img/logo/Payara_Server_Community.png" }}
           {{ with .Resize "600x webp q90" }}
             <img class="product-card__logo" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="Payara Server Community">
           {{ end }}
@@ -96,7 +96,7 @@
       </article>
 
       <article class="card product-card">
-        {{ with resources.Get "img/logo/Azul_Payara_Micro_Community.png" }}
+        {{ with resources.Get "img/logo/Payara_Micro_Community.png" }}
           {{ with .Resize "600x webp q90" }}
             <img class="product-card__logo" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="Payara Micro Community">
           {{ end }}
