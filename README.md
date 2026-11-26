@@ -56,24 +56,23 @@ Pull `payara/micro:{{< release >}}-{{< release docker >}}`.
 
 ## Links and documentation
 
-**`data/links.yaml`** holds the shared outbound links (GitHub, Issues,
-Discussions, forum, Stack Overflow, social, docs, Azul Payara, supported platforms, release notes pattern, old releases). GitHub
-Discussions is enabled on `payara/Payara` and replaces the forum, so
-`discussionsEnabled` is `true` and the templates link to Discussions. Set it to
-`false` to bring the forum link back. Content pages no longer mention the forum.
-
-Link to the reference documentation with the `doc` shortcode, never a typed URL:
+**`data/links.yaml`** holds the shared outbound links: GitHub, Issues,
+Discussions, Stack Overflow, social, docs, Azul Payara, supported platforms, the
+release notes URL pattern, Docker Hub, Nexus and the older releases. Layouts and
+content never carry one of these typed by hand:
 
 ```markdown
-[Security]({{% doc "security" %}})
+[Docker Hub]({{% link "dockerHub" %}})
 ```
 
-The key is the `key` of a section in `data/docs.yaml`; an unknown key fails the build.
+An unknown key fails the build. The sections of the reference documentation
+(`data/docs.yaml`) feed the documentation tiles on the home page and the links
+on the Runtimes page; an unknown `docs` key there simply renders no link.
 
 ## The blog feed
 
 `/blog` lists the articles of the [Foojay Payara category](https://foojay.io/today/category/payara/)
-beside the posts in `content/blog/`. The articles live in `data/foojay.json`. The
+The articles live in `data/foojay.json`. The
 category feed (`https://foojay.io/today/category/payara/index.xml`) only holds the
 newest 30, so `scripts/GetFoojayPosts.java` merges new posts into that file
 instead of replacing it.
@@ -85,7 +84,7 @@ changed and starts a site build. To run it by hand: `jbang scripts/GetFoojayPost
 | File | What it drives |
 | --- | --- |
 | `data/releases.yaml` | Every release: current release, download buttons and the rail |
-| `data/docs.yaml` | The documentation index tiles and the `doc` shortcode, paths verified against the docs sitemap |
+| `data/docs.yaml` | The documentation tiles on the home page and the docs links on Runtimes, paths verified against the docs sitemap |
 | `data/links.yaml` | Shared outbound links, and the GitHub Discussions switch |
 | `data/redirects.yaml` | Where every page of the old 26-page site now goes (see Redirects) |
 | `data/foojay.json` | The Foojay articles on `/blog`, maintained by `scripts/GetFoojayPosts.java` |
@@ -142,10 +141,7 @@ release — front matter cannot run shortcodes.
 | Shortcode | Use |
 | --- | --- |
 | `{{< release >}}` | Current version, or a named field (see above) |
-| `{{% note %}}…{{% /note %}}` | Highlighted aside. **Percent delimiters**, not angle brackets: its output is a block, and the angle-bracket form leaves Hugo free to drop that block inside a paragraph |
-| `{{< downloads >}}` | The full artifact list, anywhere |
 | `{{% link "key" %}}` | A URL from `data/links.yaml`, so prose never carries a typed shared link |
-| `{{< tiles "docs" >}}` | The documentation index |
 
 ## Validation
 
@@ -270,10 +266,7 @@ Three, all generated from the same content as the pages:
   URLs, the release history and a short "notes for a model" section stating the
   things that are easy to get wrong about Community versus supported builds.
   Declared as an output format in `hugo.toml`.
-- **`index.xml`** — the feed, from `layouts/rss.xml`. Both the home and blog
-  feeds carry the blog posts, because that is the only thing here worth
-  syndicating. Hugo's built-in template listed `.RegularPages`, which produced
-  an *empty* blog feed once posts moved into `content/blog/<year>/`.
+There is no RSS feed: the blog is the Foojay feed, which has its own.
 
 ## Navigation
 
@@ -288,10 +281,9 @@ a blog post under `/blog/`.
 
 `layouts/_partials/breadcrumbs.html` renders the trail on every page but the
 home page, from `.Ancestors`, and emits matching `BreadcrumbList` JSON-LD from
-the same data. It skips an ancestor with no `RelPermalink`, which is how a blog
-post steps over `content/blog/<year>/`. Crumb labels come from `linkTitle`, so
-a page can have a headline title ("Two runtimes, one platform") and a short
-label ("Runtimes") without the two fighting.
+the same data. It skips an ancestor with no `RelPermalink`. Crumb labels come from
+`linkTitle`, so a page can have a headline title ("Server or Micro? Your pick.")
+and a short label ("Runtimes") without the two fighting.
 
 ## Design
 

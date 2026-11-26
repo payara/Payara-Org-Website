@@ -1,7 +1,7 @@
 # Payara Community — payara.org
 # Overridden by the GitHub Pages workflow so previews build under their own URL.
 baseURL = "https://payara.org/"
-locale = "en-GB"
+locale = "en-US"
 title = "Payara Community"
 enableRobotsTXT = true
 enableGitInfo = false
@@ -9,15 +9,6 @@ timeZone = "Europe/Brussels"
 
 # Trailing-slash URLs, no /page/1/ duplicates.
 disableKinds = ["taxonomy", "term"]
-summaryLength = 30
-
-# Posts are filed in content/blog/<year>/ so a year's worth stays manageable,
-# but the year is not part of the URL — a permalink outlives its filing.
-[permalinks]
-  blog = "/blog/:contentbasename/"
-
-[pagination]
-  pagerSize = 9
 
 # /llms.txt — the llmstxt.org convention: one plain-text index of the site for
 # a language model that has been pointed at it, generated from the content so it
@@ -29,7 +20,8 @@ summaryLength = 30
   notAlternative = true
 
 [outputs]
-  home = ["html", "rss", "llms"]
+  home = ["html", "llms"]
+  section = ["html"]
 
 [minify]
   minifyOutput = true
@@ -71,16 +63,16 @@ summaryLength = 30
     pageRef = "/runtimes"
     weight = 20
   [[menus.main]]
-    name = "Documentation"
-    url = "https://docs.azul.com/payara-community/"
-    weight = 30
-  [[menus.main]]
     name = "Blog"
     pageRef = "/blog"
-    weight = 40
+    weight = 30
   [[menus.main]]
     name = "About"
     pageRef = "/about"
+    weight = 40
+  [[menus.main]]
+    name = "Documentation"
+    url = "https://docs.azul.com/payara-community/"
     weight = 50
 
   [[menus.footer_product]]

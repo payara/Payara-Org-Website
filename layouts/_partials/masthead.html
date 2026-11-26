@@ -17,45 +17,21 @@
     <nav class="masthead__nav" id="site-nav" aria-label="Main">
       <ul class="masthead__list">
         {{ range site.Menus.main }}
-          {{/* "page" is the page you are on; "section" is an ancestor of it,
-               which keeps the top-level item lit while you read a sub-page. */}}
+          {{/* "page" is the page you are on; "section" is an ancestor of it.
+               An entry that leaves the site (Documentation) carries the
+               external-link icon, and link-attrs opens it in a new tab. */}}
           {{ $state := partial "nav-state.html" (dict "page" $ "entry" .) }}
-          {{ if .HasChildren }}
-            {{/* Every parent is a real page, so it keeps its link and gets a
-                 chevron button beside it — both jobs stay reachable by keyboard
-                 and by touch. */}}
-            <li class="nav-item nav-item--sub">
-              <a href="{{ .URL }}" {{ partial "link-attrs.html" .URL }}
-                 {{- if eq $state "page" }} aria-current="page"{{ end }}
-                 {{- if eq $state "section" }} data-in-section{{ end }}>{{ .Name }}</a>
-              <button class="nav-sub-toggle" type="button"
-                      aria-expanded="false" aria-controls="sub-{{ .Identifier }}">
-                <span class="visually-hidden">{{ .Name }} pages</span>
-                <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor"
-                     stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="m6 9 6 6 6-6"/>
-                </svg>
-              </button>
-              <ul class="nav-sub" id="sub-{{ .Identifier }}">
-                {{ range .Children }}
-                  {{ $child := partial "nav-state.html" (dict "page" $ "entry" . "exact" true) }}
-                  <li><a href="{{ .URL }}" {{ partial "link-attrs.html" .URL }}
-                         {{- if eq $child "page" }} aria-current="page"{{ end }}
-                         {{- if eq $child "section" }} data-in-section{{ end }}>{{ .Name }}</a></li>
-                {{ end }}
-              </ul>
-            </li>
-          {{ else }}
-            <li class="nav-item">
-              <a href="{{ .URL }}" {{ partial "link-attrs.html" .URL }}
-                 {{- if eq $state "page" }} aria-current="page"{{ end }}
-                 {{- if eq $state "section" }} data-in-section{{ end }}>{{ .Name }}</a>
-            </li>
-          {{ end }}
+          <li class="nav-item">
+            <a href="{{ .URL }}" {{ partial "link-attrs.html" .URL }}
+               {{- if eq $state "page" }} aria-current="page"{{ end }}
+               {{- if eq $state "section" }} data-in-section{{ end }}>{{ .Name }}
+              {{- if hasPrefix .URL "http" }}{{ partial "icon.html" "external" }}<span class="visually-hidden"> (opens in a new tab)</span>{{ end -}}
+            </a>
+          </li>
         {{ end }}
-        <li class="nav-item nav-item--cta">
-          <a class="btn btn--primary btn--sm" href="{{ "downloads/" | relURL }}">
-            {{ partial "icon.html" "download" }} Get {{ $rel.version }}
+        <li class="nav-item nav-item--version">
+          <a href="{{ "downloads/" | relURL }}" title="Current release, {{ dateFormat "2 January 2006" $rel.date }}">
+            <span class="version-pill__label">Latest</span> {{ $rel.version }}
           </a>
         </li>
       </ul>

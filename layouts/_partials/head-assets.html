@@ -17,6 +17,3 @@
   {{ with .Resize "180x png" }}<link rel="apple-touch-icon" href="{{ .RelPermalink }}">{{ end }}
 {{ end }}
 <meta name="theme-color" content="#162241">
-{{ with .OutputFormats.Get "rss" }}
-<link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ $.Site.Title }}">
-{{ end }}

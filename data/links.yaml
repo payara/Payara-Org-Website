@@ -3,11 +3,6 @@
 github: "https://github.com/payara/Payara"
 issues: "https://github.com/payara/Payara/issues"
 discussions: "https://github.com/payara/Payara/discussions"
-# GitHub Discussions is enabled on payara/Payara and replaces the forum: the
-# templates link to Discussions while this is true. Set it to false to bring the
-# forum link back everywhere the templates use it.
-discussionsEnabled: true
-forum: "https://forum.payara.fish/"
 stackoverflow: "https://stackoverflow.com/questions/tagged/payara"
 linkedin: "https://www.linkedin.com/company/payara"
 youtube: "https://www.youtube.com/user/payarafish"

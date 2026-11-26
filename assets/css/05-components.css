@@ -360,79 +360,6 @@
   color: var(--ink-faint);
 }
 
-/* --------------------------------------------------------------------------- */
-/* Routes — the three ways into Get started                                    */
-/* The whole card is the link, and it carries the command that characterises   */
-/* the route, so the choice is made on evidence rather than on a label.        */
-/* --------------------------------------------------------------------------- */
-.routes {
-  list-style: none;
-  padding: 0;
-  display: grid;
-  gap: var(--s-5);
-  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
-}
-.route {
-  display: flex;
-  flex-direction: column;
-  gap: var(--s-3);
-  height: 100%;
-  padding: var(--s-6);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  background: var(--surface);
-  text-decoration: none;
-  color: var(--ink);
-  transition: border-color 0.15s var(--ease), box-shadow 0.15s var(--ease),
-              transform 0.15s var(--ease);
-}
-.route:hover {
-  border-color: var(--o-400);
-  box-shadow: var(--shadow-lift);
-  transform: translateY(-3px);
-  color: var(--ink);
-}
-.route__for {
-  font-family: var(--font-mono);
-  font-size: var(--t-xs);
-  font-weight: 600;
-  letter-spacing: 0.11em;
-  text-transform: uppercase;
-  color: var(--accent-text);
-}
-.route__title { font-size: var(--t-xl); letter-spacing: -0.025em; }
-.route__cmd {
-  display: block;
-  padding: var(--s-3) var(--s-4);
-  border-radius: var(--radius-sm);
-  background: var(--navy);
-  color: var(--ink-code);
-  font-family: var(--font-mono);
-  font-size: var(--t-xs);
-  line-height: 1.5;
-  overflow-x: auto;
-  border: 0;
-}
-.route__lede { font-size: var(--t-sm); color: var(--ink-muted); }
-.route__steps {
-  font-size: var(--t-xs);
-  line-height: 1.6;
-  color: var(--ink-faint);
-  padding-top: var(--s-3);
-  border-top: 1px solid var(--line);
-}
-.route__go {
-  margin-top: auto;
-  padding-top: var(--s-2);
-  font-weight: 700;
-  color: var(--accent-text);
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45em;
-}
-.route__go::after { content: "→"; transition: transform 0.15s var(--ease); }
-.route:hover .route__go::after { transform: translateX(4px); }
-
 /* The current section in the table of contents. The marker is a rule on the
    left edge, so the highlight reads as a position in the document rather than
    as a selected control. */
@@ -450,123 +377,6 @@
   color: var(--accent-text);
   font-weight: 700;
   border-left-color: var(--o-500);
-}
-
-/* --------------------------------------------------------------------------- */
-/* Channels — the address list beside the Community overview                   */
-/* --------------------------------------------------------------------------- */
-.channels {
-  align-self: start;
-  padding: var(--s-5);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--surface);
-}
-.channels h2 {
-  font-family: var(--font-mono);
-  font-size: var(--t-xs);
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: var(--ink-faint);
-  margin-bottom: var(--s-4);
-}
-.channels ul { list-style: none; padding: 0; display: grid; gap: var(--s-4); }
-.channels a { font-weight: 700; text-decoration: none; }
-.channels a:hover { text-decoration: underline; }
-.channels span { display: block; font-size: var(--t-xs); color: var(--ink-muted); }
-
-/* --------------------------------------------------------------------------- */
-/* Search results                                                              */
-/* --------------------------------------------------------------------------- */
-.search-page__form {
-  display: flex;
-  gap: var(--s-3);
-  margin-top: var(--s-6);
-  max-width: 34rem;
-}
-.search-page__form label { display: contents; }
-.search-page__form input {
-  flex: 1 1 auto;
-  min-width: 0;
-  padding: 0.75rem 1rem;
-  border: 1px solid var(--line-dark);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.07);
-  color: var(--white);
-  font: inherit;
-}
-.search-page__form input::placeholder { color: var(--ink-invert-faint); }
-
-.search-page__status {
-  font-family: var(--font-mono);
-  font-size: var(--t-sm);
-  color: var(--ink-muted);
-}
-.search-page__section { margin-top: var(--s-7); }
-.search-page__section:first-of-type { margin-top: var(--s-5); }
-.search-page__section > h2 {
-  font-size: var(--t-xs);
-  font-family: var(--font-mono);
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: var(--ink-faint);
-  padding-bottom: var(--s-3);
-  border-bottom: 1px solid var(--line);
-  margin-bottom: var(--s-4);
-}
-.search-page__count { color: var(--accent-text); }
-
-.search-result {
-  padding: var(--s-4) 0;
-  border-bottom: 1px solid var(--line);
-  max-width: 50rem;
-}
-.search-result h3 { font-size: var(--t-md); }
-.search-result h3 a { text-decoration: none; color: var(--ink); }
-.search-result h3 a:hover { color: var(--o-900); text-decoration: underline; }
-.search-result p { font-size: var(--t-sm); color: var(--ink-muted); margin-top: var(--s-2); }
-.search-result mark {
-  background: var(--o-100);
-  color: var(--o-900);
-  border-radius: 3px;
-  padding: 0 0.15em;
-}
-.search-result__url {
-  font-family: var(--font-mono);
-  font-size: var(--t-xs);
-  color: var(--ink-faint);
-  word-break: break-all;
-}
-
-/* --------------------------------------------------------------------------- */
-/* Sitemap                                                                     */
-/* --------------------------------------------------------------------------- */
-.sitemap {
-  display: grid;
-  gap: var(--s-7) var(--s-6);
-  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
-  align-items: start;
-}
-.sitemap__group h2 {
-  font-size: var(--t-md);
-  padding-bottom: var(--s-3);
-  border-bottom: 2px solid var(--o-500);
-  margin-bottom: var(--s-4);
-}
-.sitemap__group h2 a { text-decoration: none; color: var(--ink); }
-.sitemap__group h2 a:hover { color: var(--o-900); }
-.sitemap__group ul { list-style: none; padding: 0; display: grid; gap: var(--s-4); }
-.sitemap__group li a { font-weight: 700; text-decoration: none; }
-.sitemap__group li a:hover { text-decoration: underline; }
-.sitemap__group span,
-.sitemap__note {
-  display: block;
-  font-size: var(--t-xs);
-  line-height: 1.55;
-  color: var(--ink-muted);
-  margin-top: var(--s-1);
 }
 
 /* --------------------------------------------------------------------------- */
@@ -588,17 +398,8 @@
 }
 .band--after-art { padding-top: var(--s-7); }
 
-/* In a listing: a third column before the date, and only for posts that have
-   artwork — the grid switches per item rather than reserving an empty slot. */
-.post-item--art {
-  grid-template-columns: 12rem 6.5rem 1fr;
-  align-items: start;
-}
-.post-item__art { display: block; border-radius: var(--radius-sm); overflow: hidden; }
-.post-item__art img { width: 100%; display: block; }
-
 @media (max-width: 52rem) {
-  .post-item--art { grid-template-columns: 1fr; gap: var(--s-4); }
+  
   .post-art { margin-top: -2rem; }
 }
 

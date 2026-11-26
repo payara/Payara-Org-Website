@@ -38,14 +38,3 @@ export async function horizontalOverflow(page) {
     return d.scrollWidth - d.clientWidth;
   });
 }
-
-/** Geometry of the header's download button, for the "nothing moved" checks. */
-export async function ctaBox(page) {
-  return page.evaluate(() => {
-    const el = document.querySelector('.nav-item--cta .btn');
-    if (!el) return null;
-    const r = el.getBoundingClientRect();
-    const bar = document.querySelector('.masthead__inner').getBoundingClientRect();
-    return { x: Math.round(r.x), y: Math.round(r.y), barH: Math.round(bar.height) };
-  });
-}

@@ -21,6 +21,9 @@ test.describe('desktop header', () => {
     await expect(docs).toHaveAttribute('href', /^https:\/\/docs\.azul\.com\//);
     await expect(docs).toHaveAttribute('target', '_blank');
     await expect(docs).toHaveAttribute('rel', /noopener/);
+    // The icon says it leaves the site, and it is the last item in the menu.
+    await expect(docs.locator('svg')).toHaveCount(1);
+    await expect(page.locator('.masthead__list .nav-item a').last()).toHaveText(/Documentation/);
   });
 });
 
@@ -37,8 +40,8 @@ test.describe('mobile header', () => {
     await expect(nav).toBeVisible();
     await expect(toggle).toHaveAttribute('aria-expanded', 'true');
 
-    for (const name of ['Downloads', 'Runtimes', 'Documentation', 'Blog', 'About']) {
-      await expect(nav.getByRole('link', { name, exact: true })).toBeVisible();
+    for (const name of ['Downloads', 'Runtimes', 'Blog', 'About', 'Documentation']) {
+      await expect(nav.getByRole('link', { name })).toBeVisible();
     }
   });
 });

@@ -94,11 +94,7 @@ site links into it rather than restating it.
 
 {{ $s := hugo.Data.links -}}
 - [GitHub]({{ $s.github }}): source, issues and pull requests for the Payara Platform Community Project
-{{ if $s.discussionsEnabled -}}
 - [GitHub Discussions]({{ $s.discussions }}): questions and ideas, answered largely by other users
-{{- else -}}
-- [Payara Forum]({{ $s.forum }}): questions and discussion, answered largely by other users
-{{- end }}
 - [Stack Overflow]({{ $s.stackoverflow }}): questions tagged `payara`
 - [LinkedIn]({{ $s.linkedin }}): announcements
 - [YouTube]({{ $s.youtube }}): recorded sessions

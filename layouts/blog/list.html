@@ -3,21 +3,10 @@
 <section class="band">
   <div class="wrap">
     {{/* Payara-related articles from Foojay (data/foojay.json, kept up to date
-         by scripts/GetFoojayPosts.java) beside the posts filed under
-         content/blog/<year>/, newest first. Each entry is a dict: the posts keep
-         their own partial, the feed items use feed-item.html. */}}
-    {{ $entries := slice }}
-    {{ range .RegularPagesRecursive }}
-      {{ $entries = $entries | append (dict "date" .Date "page" .) }}
-    {{ end }}
-    {{ range hugo.Data.foojay }}
-      {{ $entries = $entries | append (dict "date" (time.AsTime .date) "item" (merge . (dict "source" "Foojay"))) }}
-    {{ end }}
-    {{ $entries = sort $entries "date" "desc" }}
-    {{/* Paginate only takes pages, and these are a mix; the newest 100 is plenty. */}}
+         by scripts/GetFoojayPosts.java), newest first. Every item links out. */}}
     <ul class="post-list">
-      {{ range first 100 $entries }}
-        {{ with .page }}{{ partial "post-item.html" . }}{{ else }}{{ partial "feed-item.html" .item }}{{ end }}
+      {{ range first 100 (sort hugo.Data.foojay "date" "desc") }}
+        {{ partial "feed-item.html" (merge . (dict "source" "Foojay")) }}
       {{ end }}
     </ul>
   </div>
