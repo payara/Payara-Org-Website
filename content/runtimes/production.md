@@ -33,7 +33,7 @@ published software lifecycle, and patches that arrive without a version jump.
 | Release cadence | Monthly | Scheduled, with patch releases |
 | Support for a release | Until the next one | Ten years |
 | Patches and CVE fixes | In the next monthly release | Backported to your version |
-| Support | Community forum, GitHub | 24/7 from Azul's Java engineers |
+| Support | GitHub Discussions and Issues | 24/7 from Azul's Java engineers |
 | Lifecycle | Not published | Published, planned against |
 | Migration path | — | Same codebase, same configuration |
 

@@ -57,5 +57,5 @@ what you changed.
 
 - **Documentation.** The reference documentation takes corrections and additions the same way the code does.
 - **Reproductions.** Turning a vague issue into a runnable test case is one of the most useful things anyone does here.
-- **Answers.** Questions on the [forum](https://forum.payara.fish/) and on [Stack Overflow](https://stackoverflow.com/questions/tagged/payara) are answered largely by other users.
+- **Answers.** Questions on [GitHub Discussions](https://github.com/payara/Payara/discussions) and on [Stack Overflow](https://stackoverflow.com/questions/tagged/payara) are answered largely by other users.
 - **Talks and articles.** If you write or speak about Payara, tell us — we will help you reach further.

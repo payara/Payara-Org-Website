@@ -7,7 +7,7 @@ lede: "Speakers, workshops, sponsorship and swag for your local Java community."
 description: "Payara supports Java User Groups with speakers, workshops, sponsorship, articles and swag."
 actions:
   - label: "Get in touch"
-    url: "https://forum.payara.fish/"
+    url: "https://github.com/payara/Payara/discussions"
 ---
 
 Local Java communities are where most people meet Jakarta EE for the first time,
@@ -27,5 +27,5 @@ users comes from.
 Tell us the group, the city, roughly how many people come, and what you have in
 mind. We would rather hear a vague idea early than a fixed plan too late.
 
-Start a thread on the [forum](https://forum.payara.fish/) or reach us through
+Start a thread on [GitHub Discussions](https://github.com/payara/Payara/discussions) or reach us through
 [LinkedIn](https://www.linkedin.com/company/payara).

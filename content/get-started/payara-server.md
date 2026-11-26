@@ -115,4 +115,4 @@ admin password. `asadmin change-admin-password` sets one, and
 
 - [Payara Server documentation]({{% doc "payara-server" %}}) — domains, JVM options, security realms, monitoring
 - [Getting started with Payara Micro](/get-started/payara-micro/) — the same application, no domain
-- [Ask on the forum](https://forum.payara.fish/) if step three did not go as described
+- [Ask in GitHub Discussions](https://github.com/payara/Payara/discussions) if step three did not go as described

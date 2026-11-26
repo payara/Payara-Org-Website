@@ -37,7 +37,7 @@ subcommand and every MicroProfile API — is in the
 thirteen sections published at docs.azul.com.
 
 Two more places worth knowing before you need them:
-[Get help](/community/get-help/) for which of the forum, Stack Overflow and
+[Get help](/community/get-help/) for which of GitHub Discussions, Stack Overflow and
 GitHub Issues fits a given question, and
 [Moving to production](/runtimes/production/) for what changes once the thing
 you built has users who notice an outage.

@@ -19,7 +19,7 @@ supported builds follow once the specifications have settled.
 
 Two things follow from that, and they are worth saying plainly:
 
-- **Support is what other users give you.** The forum and Stack Overflow are
+- **Support is what other users give you.** GitHub Discussions and Stack Overflow are
   answered largely by the people using the platform, and they are good at it.
   There is no response time attached, because nobody is being paid to attach
   one. [Azul Payara](/runtimes/production/) is where that changes.

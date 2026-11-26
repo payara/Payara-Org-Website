@@ -3,7 +3,7 @@ title: "Get help"
 weight: 20
 eyebrow: "Support"
 lede: "Four places to ask, and which one actually fits your question."
-description: "Where to get help with Payara Community: the forum, Stack Overflow, GitHub Issues and the reference documentation."
+description: "Where to get help with Payara Community: GitHub Discussions, Stack Overflow, GitHub Issues and the reference documentation."
 ---
 
 Payara Community is supported by the people who use it. That works well, and it
@@ -17,12 +17,13 @@ any blog post about the same subject.
 - [Reference documentation](https://docs.azul.com/payara-community/)
 - [Release notes](https://docs.azul.com/payara-community/release-notes/) — for behaviour that changed under you
 
-## The Payara Forum
+## GitHub Discussions
 
 The main place for questions: configuration, deployment, "is this supposed to
-happen", and anything that needs a conversation rather than an answer.
+happen", and anything that needs a conversation rather than an answer. Share an
+idea or show what you have built with Payara here too.
 
-- [forum.payara.fish](https://forum.payara.fish/)
+- [GitHub Discussions](https://github.com/payara/Payara/discussions)
 
 ## Stack Overflow
 
@@ -35,7 +36,7 @@ who watch that tag see it.
 ## GitHub Issues
 
 For bugs and feature requests, not for questions. A question filed as an issue
-usually waits longer than the same question on the forum.
+usually waits longer than the same question in Discussions.
 
 - [GitHub Issues](https://github.com/payara/Payara/issues)
 

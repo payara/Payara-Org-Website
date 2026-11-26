@@ -66,10 +66,9 @@ Pull `payara/micro:{{< release >}}-{{< release docker >}}`.
 
 **`data/links.yaml`** holds the shared outbound links (GitHub, Issues,
 Discussions, forum, Stack Overflow, social, docs, Azul Payara). GitHub
-Discussions replaces the forum but is not enabled on `payara/Payara` yet, so
-`discussionsEnabled` is `false` and the templates keep showing the forum. Set it
-to `true` once Discussions is on and the Discussions link takes the forum's place.
-The forum links written inside content pages need editing by hand at that point.
+Discussions is enabled on `payara/Payara` and replaces the forum, so
+`discussionsEnabled` is `true` and the templates link to Discussions. Set it to
+`false` to bring the forum link back. Content pages no longer mention the forum.
 
 Link to the reference documentation with the `doc` shortcode, never a typed URL:
 
