@@ -73,6 +73,33 @@ groups:
         format: zip
 
 releases:
+  - version: "7.2026.11"
+    sortKey: "2026-11"
+    month: "Nov 2026"
+    specs: "Jakarta EE 11 · MicroProfile 7.1"
+    highlight: "Security fixes for JMX and remote admin authentication"
+    counts:
+      security: 5
+      bugs: 3
+      improvements: 2
+      upgrades: 19
+    date: 2026-11-26
+    name: "November 2026"
+    headline: "Security fixes for JMX and remote admin authentication"
+    summary: >-
+      The November 2026 release closes a remote code execution issue in JMX and
+      a remote admin authentication bypass, updates Jackson to address
+      CVE-2026-110879, and removes vulnerable CAs from the Payara trust store.
+      It also fixes multithreading and deadlock problems in EclipseLink, stops
+      bundling OpenMQ examples and H2 sources, and upgrades Mojarra to 4.1.18.
+    blogPost: "https://foojay.io/today/whats-new-in-the-november-2026-azul-payara-release/"
+    artwork: "artwork/payara_community_release_202608.jpg"
+    javaVersions: "Java 21 and Java 25"
+    dockerJdk: "jdk25"
+    certified:
+      - "Jakarta EE 11 Platform"
+      - "Jakarta EE 11 Web Profile"
+      - "MicroProfile 7.1"
   - version: "7.2026.10"
     sortKey: "2026-10"
     month: "Oct 2026"
