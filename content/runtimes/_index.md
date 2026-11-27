@@ -2,7 +2,7 @@
 title: "Server or Micro? Your pick."
 linkTitle: "Runtimes"
 eyebrow: "Runtimes"
-lede: "Payara Server Community and Payara Micro Community are the same Jakarta EE and MicroProfile implementations, packaged for two different jobs. Pick the one that fits how you deploy."
+lede: "Payara Server Community and Payara Micro Community share the same codebase and MicroProfile 7.1 implementation, packaged for two different jobs. Pick the one that fits how you deploy."
 # Mostly cards rather than prose: its three short sections are not worth a
 # sidebar, and a sticky one inside a single band scrolls oddly.
 toc: false
@@ -14,7 +14,7 @@ runtimes:
     title: "Payara Server Community"
     logo: "img/logo/Payara_Server_Community.png"
     kicker: "Applications that are administered"
-    overview: "A full application server. Domains, a web admin console on port 4848, a scriptable command line, node clusters and session replication. Also a drop-in home for applications arriving from GlassFish."
+    overview: "A full application server. Domains, a web admin console on port 4848, a scriptable command line, node clusters and session replication. Coming from GlassFish? Payara began as a fork of it, and most applications move with little change."
     points:
       - "Full Jakarta EE 11 Platform, or the Web Profile"
       - "Configuration lives in the domain and survives restarts"
@@ -36,21 +36,20 @@ runtimes:
 
 ## What they share
 
-Both are built from the same source tree and certified against the same
-specifications, so the choice is about packaging and operations rather than
+Both are built from the same source tree to the same specifications, so the choice is about packaging and operations rather than
 about capability.
 
-- The **Jakarta EE 11 Platform** and **Web Profile** implementations, and
-  **MicroProfile 7.1** on top of them.
+- The **Jakarta EE 11 Web Profile** APIs, and **MicroProfile 7.1** on top of
+  them. Payara Server also offers the full Platform.
 - Payara's own APIs: remote CDI events, clustered singletons, OpenID Connect
   and OAuth2, and the Hazelcast-backed data grid.
 - The same monthly release cadence, from the same release notes.
 - The same license, CDDL 1.1 and GPLv2 with Classpath Exception, with no
-  registration and no restriction on commercial use.
+  registration and no license key.
 
-An application built against the specification runs on either. Most teams use
-both: Micro for services, Server for the application that has an admin console
-somebody logs into.
+An application built against the Web Profile or Core Profile APIs runs on
+either. Most teams use both: Micro for services, Server for full-platform
+applications or teams that want an admin console.
 
 ## Side by side
 
@@ -62,7 +61,7 @@ somebody logs into.
 | Deployment | `asadmin deploy`, or the autodeploy directory | `--deploy app.war` at start-up |
 | Configuration | Stored in the domain, survives restarts | Passed at start-up, or read from the environment |
 | Clustering | Deployment groups and node clusters | Instances find each other automatically |
-| Profiles | Full platform or Web Profile | One build |
+| Profiles | Full Jakarta EE Platform or Web Profile | One build |
 | Suits | Applications that are administered | Applications that are deployed |
 
 The row that decides it is usually the configuration one. If the server holds

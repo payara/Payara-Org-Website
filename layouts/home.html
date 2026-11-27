@@ -16,7 +16,7 @@
     <p class="hero__lede">
       Payara Community is a free, open source runtime for your Jakarta EE and
       MicroProfile applications. With regular monthly releases, you can use new
-      versions quickly, try upcoming features, or keep your existing Java EE apps
+      versions quickly, try upcoming features, or keep your existing Jakarta EE apps
       running as they are. Upgrade, experiment, or stay put. You decide.
     </p>
     <div class="btn-row">
@@ -27,7 +27,7 @@
     </div>
     <p class="hero__meta">
       <span>Runs on <strong>{{ $rel.javaVersions }}</strong></span>
-      <span>Certified for <strong>{{ index $rel.certified 0 }}</strong></span>
+      <span>Built on <strong>Jakarta EE 11 and MicroProfile 7.1</strong></span>
       <span>Licensed <strong>CDDL / GPLv2+CE</strong></span>
     </p>
   </div>
@@ -77,7 +77,7 @@
     <div class="section-head">
       <p class="eyebrow">Runtimes</p>
       <h2>Server or Micro? Your pick.</h2>
-      <p>The same Jakarta EE and MicroProfile implementations, packaged two ways. Run a full application server with an admin console, or a single JAR you hand a WAR to.</p>
+      <p>Jakarta EE 11 and MicroProfile 7.1, packaged two ways. Run a full application server with an admin console, or a single JAR you hand a WAR to.</p>
     </div>
     <div class="grid grid--2">
       <article class="card product-card">
@@ -86,11 +86,11 @@
             <img class="product-card__logo" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="Payara Server Community">
           {{ end }}
         {{ end }}
-        <p>A full application server with an admin console, domains, clustering and a command-line tool. A drop-in home for applications arriving from GlassFish.</p>
+        <p>A full application server with an admin console, domains, clustering and a command-line tool. Coming from GlassFish? Payara began as a fork of it, and most applications move with little change.</p>
         <ul>
           <li>Web-based admin console and <code>asadmin</code></li>
           <li>Domains, node clusters and session replication</li>
-          <li>Full platform or Web Profile</li>
+          <li>Full Jakarta EE Platform or Web Profile, compatible with Jakarta EE 11</li>
         </ul>
         <a class="link-arrow" href="{{ "runtimes/#server" | relURL }}">About Payara Server Community</a>
       </article>
@@ -101,7 +101,7 @@
             <img class="product-card__logo" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="Payara Micro Community">
           {{ end }}
         {{ end }}
-        <p>One runnable JAR, no installation. Hand it a WAR and it serves it — which is exactly the shape a container image wants.</p>
+        <p>One runnable JAR, no installation. Hand it a WAR and it serves it, which is exactly the shape a container image wants.</p>
         <ul>
           <li><code>java -jar payara-micro.jar app.war</code></li>
           <li>Auto-clustering over Hazelcast</li>
@@ -121,7 +121,7 @@
         <p class="eyebrow">First run</p>
         <h2>Getting started</h2>
         <p class="section-head" style="margin-bottom:0;color:var(--ink-invert-muted);font-size:var(--t-md)">
-          No registration, no license key. You just need Java installed. Download
+          No registration, no license key. You need Java 21 or 25 installed. Download
           Payara Server Community, unzip it, and start it.
         </p>
         <div class="btn-row" style="margin-top:var(--s-6)">
@@ -133,8 +133,6 @@
           <div>
             <h3>Fetch the distribution</h3>
             <p>Download Payara Server Community from the <a href="{{ "downloads/" | relURL }}">downloads page</a>.</p>
-            <pre><code>curl -LO {{ $rel.base }}/distributions/\
-  payara/{{ $rel.version }}/payara-{{ $rel.version }}.zip</code></pre>
           </div>
         </div>
         <div class="step">
@@ -214,7 +212,7 @@
     <div class="section-head">
       <p class="eyebrow">Which build do I want?</p>
       <h2>Community for building. Azul Payara for running.</h2>
-      <p>Same codebase, different promises. Community moves fast and is free; the supported build trades that pace for a ten-year lifecycle.</p>
+      <p>Same codebase, different promises. Community moves fast and is free; Azul Payara adds a published lifecycle, backported security patches and guaranteed-SLA support.</p>
     </div>
     <div class="compare">
       <div class="compare__col compare__col--accent">
@@ -232,10 +230,9 @@
         <p class="compare__for">You are in production</p>
         <h3>Azul Payara Server &amp; Micro</h3>
         <ul>
-          <li>Ten years of support per release</li>
-          <li>A published software lifecycle to plan against</li>
+          <li>A multi-phase lifecycle per major release (Full, Extended and Lifetime Support) that you can plan against</li>
           <li>Patches and CVE fixes without a version jump</li>
-          <li>24/7 support from Azul's Java engineers</li>
+          <li>Standard or Premium support with guaranteed critical-incident response from Azul's Java engineers</li>
         </ul>
         <div class="btn-row">
           <a class="btn btn--ghost btn--sm" href="{{ hugo.Data.links.azulPayara }}" {{ partial "link-attrs.html" hugo.Data.links.azulPayara }}>Azul Payara Server</a>

@@ -10,7 +10,7 @@ description: "Download Payara Server Community and Payara Micro Community, plus 
 ## Docker images
 
 Official images for both runtimes are on [Docker Hub]({{% link "dockerHub" %}}).
-They are rebuilt with each release and with each JDK security update.
+They are rebuilt with each release.
 
 ```bash
 docker run --rm -p 8080:8080 -p 4848:4848 \
@@ -26,6 +26,8 @@ JDK, which is what you want in a build that has to reproduce.
 Everything on this page is also a Maven artifact on the Payara Nexus
 repository, which is the better route once the runtime is part of a build.
 Repository: [{{< link nexus >}}]({{% link "nexus" %}})
+Maven and Gradle plugins are described in the
+[Ecosystem docs](https://docs.azul.com/payara-community/technical-documentation/ecosystem/index.html).
 
 ```xml
 <repositories>

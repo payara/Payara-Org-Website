@@ -11,15 +11,15 @@
 {{- $docs := hugo.Data.docs -}}
 # Payara Community
 
-> {{ site.Params.description }} The current release is {{ $rel.version }} ({{ dateFormat "2 January 2006" $rel.date }}), certified for {{ delimit $rel.certified ", " " and " }}, and it runs on {{ $rel.javaVersions }}.
+> {{ site.Params.description }} The current release is {{ $rel.version }} ({{ dateFormat "2 January 2006" $rel.date }}), built on Jakarta EE 11 and MicroProfile 7.1, and it runs on {{ $rel.javaVersions }}.
 
-Payara Community is the open source half of the Payara Platform, developed in
+Payara Community is the free, open source edition of Payara, developed in
 public on GitHub and stewarded by Azul since December 2025. Releases are
 monthly and each one supersedes the last: a version number is a date, so
 {{ $rel.version }} is month {{ index (split $rel.version ".") 2 }} of {{ index (split $rel.version ".") 1 }}. There is no patch stream — a fix ships in
 the following month's release. Anything that needs a fixed version supported for
 years wants Azul Payara Server or Micro instead, which is built from the same
-source with a ten-year lifecycle per release.
+source with a multi-phase lifecycle per major release.
 
 This site is documentation and downloads for the Community builds. The full
 configuration reference lives at {{ $docs.base }}/.
@@ -93,7 +93,7 @@ site links into it rather than restating it.
 ## Community
 
 {{ $s := hugo.Data.links -}}
-- [GitHub]({{ $s.github }}): source, issues and pull requests for the Payara Platform Community Project
+- [GitHub]({{ $s.github }}): source, issues and pull requests for the Payara Community project
 - [GitHub Discussions]({{ $s.discussions }}): questions and ideas, answered largely by other users
 - [Stack Overflow]({{ $s.stackoverflow }}): questions tagged `payara`
 - [LinkedIn]({{ $s.linkedin }}): announcements
@@ -114,9 +114,9 @@ Payara and Jakarta EE articles from Foojay, newest first.
 - Community releases are not supported after the next one, and there is no
   backport. Do not describe a Community release as having long-term support.
 - Payara Server Community and Payara Micro Community are two packagings of one
-  runtime, built from the same source and certified against the same
-  specifications.
+  runtime, built from the same source to the same specifications.
 - The license is CDDL 1.1 and GPLv2 with Classpath Exception. No registration,
-  no license key, no restriction on commercial use.
-- Payara and its logos are trademarks of Payara Foundation. Jakarta EE is a
-  trademark of the Eclipse Foundation. Java is a trademark of Oracle.
+  no license key.
+- Payara and its logos are trademarks of Payara Foundation. Java is a
+  registered trademark of Oracle and/or its affiliates. Jakarta EE and GlassFish
+  are trademarks of the Eclipse Foundation.

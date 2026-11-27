@@ -49,7 +49,7 @@ groups:
     blurb: "The runtime inside your own Java application — handy for integration tests."
     artifacts:
       - label: "Payara Server (Embedded — Full)"
-        note: "Full platform, embedded"
+        note: "Full Jakarta EE Platform, embedded"
         path: "extras/payara-embedded-all/VERSION/payara-embedded-all-VERSION.jar"
         format: jar
       - label: "Payara Server (Embedded — Web Profile)"
@@ -64,7 +64,7 @@ groups:
     # check a new path against nexus rather than extrapolating it.
     artifacts:
       - label: "Payara Server (Multi-Language — Full)"
-        note: "Full platform, localized"
+        note: "Full Jakarta EE Platform, localized"
         path: "distributions/payara-ml/VERSION/payara-ml-VERSION.zip"
         format: zip
       - label: "Payara Server (Multi-Language — Web Profile)"
