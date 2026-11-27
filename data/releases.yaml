@@ -93,7 +93,9 @@ releases:
       It also fixes multithreading and deadlock problems in EclipseLink, stops
       bundling OpenMQ examples and H2 sources, and upgrades Mojarra to 4.1.18.
     blogPost: "https://foojay.io/today/whats-new-in-the-november-2026-azul-payara-release/"
-    artwork: "artwork/payara_community_release_202608.jpg"
+    # The generic release image in assets/, used only as the social card of
+    # the home and downloads pages (shared-link preview), nothing on the page.
+    artwork: "artwork/payara_community_release.jpg"
     javaVersions: "Java 21 and Java 25"
     dockerJdk: "jdk25"
     certified:
@@ -120,7 +122,7 @@ releases:
       deploy after a domain restart to concurrent deployments failing. Three of
       the changes were contributed by the community.
     blogPost: "https://foojay.io/today/whats-new-in-the-october-2026-azul-payara-release/"
-    artwork: "artwork/payara_community_release_202608.jpg"
+    artwork: "artwork/payara_community_release.jpg"
     javaVersions: "Java 21 and Java 25"
     dockerJdk: "jdk25"
     certified:
@@ -156,10 +158,6 @@ releases:
       MicroProfile 7.1 support, upgraded OpenTelemetry instrumentation and component
       updates that keep Jakarta EE 11 workloads current.
     blogPost: "https://foojay.io/today/whats-new-in-the-august-2026-azul-payara-release/"
-    # The release announcement artwork, in assets/. Named for the release:
-    # artwork/payara_community_release_<year><month>.jpg. Used on the
-    # downloads page, the release post, and as the shared-link image.
-    artwork: "artwork/payara_community_release_202608.jpg"
     javaVersions: "Java 21 and Java 25"
     # Suffix on the official container tags, e.g. payara/micro:7.2026.8-jdk25.
     dockerJdk: "jdk25"

@@ -342,7 +342,7 @@ the site does not own. That is not an oversight, it is what they are for:
 
 | File | Where |
 | --- | --- |
-| `payara_community_release_202608.jpg` | The release panel on `/downloads/`, the 7.2026.8 post and its listing thumbnail, and the social card for the release pages |
+| `payara_community_release.jpg` | The generic new-release image: the social card for the home and downloads pages, and nothing on the page itself |
 | `page_header_1.jpg` | `params.socialImage` — the site-wide social card |
 | `page_header_2.jpg` | The band under the head on both container pages |
 | `page_header_3/4.jpg` | Unused: 548px versions of 1 and 2, and Hugo resizes from the large ones |
@@ -357,8 +357,9 @@ card is.
 Three placements, three conventions:
 
 - **A release's art** is named in `data/releases.yaml` under `artwork`, so it is
-  replaced on release day with the version and the download URLs. Name the next
-  one `artwork/payara_community_release_<year><month>.jpg`.
+  replaced on release day with the version and the download URLs. It is only a
+  social card, so the generic `artwork/payara_community_release.jpg` normally
+  stays; give a release its own file only for a special announcement.
 - **A page's art** is `image:` in its front matter, rendered by
   `layouts/_partials/page-art.html` as a bounded band under the head. Cropped
   to 4.2:1 on purpose: at the source ratio the pale Docker card was taller than
