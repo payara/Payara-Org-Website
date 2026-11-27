@@ -33,13 +33,13 @@
     "title": "What's New in the August 2026 Azul Payara Release?",
     "link": "https://foojay.io/today/whats-new-in-the-august-2026-azul-payara-release/",
     "date": "2026-08-24",
-    "summary": "The August 2026 release brings Azul Payara Server and Micro 7.3.0, Azul Payara Community 7.2026.8, Azul Payara Server and Micro 6.41.0, Azul Payara Server and Micro 5.90.0, and Azul Payara Server and Micro 4.1.2.191.58. The headline is in the Community edition. Azul Payara Community 7.2026.8 ships…"
+    "summary": "The August 2026 release brings Azul Payara Server and Micro 7.3.0, Payara Community 7.2026.8, Azul Payara Server and Micro 6.41.0, Azul Payara Server and Micro 5.90.0, and Azul Payara Server and Micro 4.1.2.191.58. The headline is in the Community edition. Payara Community 7.2026.8 ships support for…"
   },
   {
     "title": "What's New In The July 2026 Azul Payara Release?",
     "link": "https://foojay.io/today/whats-new-in-the-july-2026-azul-payara-release/",
     "date": "2026-07-23",
-    "summary": "The July 2026 release brings Azul Payara 7.2.0, Azul Payara Community 7.2026.7, Azul Payara 6.40.0, Azul Payara 5.89.0, and Azul Payara 4.1.2.191.57. A single security fix runs through every release, backported from the 7 line down to Payara 4: brute force attack prevention for authentication.…"
+    "summary": "The July 2026 release brings Azul Payara 7.2.0, Payara Community 7.2026.7, Azul Payara 6.40.0, Azul Payara 5.89.0, and Azul Payara 4.1.2.191.57. A single security fix runs through every release, backported from the 7 line down to Payara 4: brute force attack prevention for authentication. Enterprise…"
   },
   {
     "title": "What's New In The June 2026 Azul Payara Release?",
