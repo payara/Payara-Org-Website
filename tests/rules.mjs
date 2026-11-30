@@ -318,6 +318,7 @@ for (const f of typeSources) {
 const FONT_DIR = join(ROOT, 'static/fonts');
 if (existsSync(FONT_DIR)) {
   for (const name of readdirSync(FONT_DIR)) {
+    // the font file, and the text of its licence beside it, both named after the face
     if (!/^ibm-plex-sans-variable/.test(name)) fail(`static/fonts/${name}`, 0, 'B6', 'a font file that is not IBM Plex Sans Variable. The site uses one font');
   }
 }
