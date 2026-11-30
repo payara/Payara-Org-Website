@@ -5,7 +5,7 @@
 import { test, expect, pages } from './fixtures.mjs';
 
 test.describe('table of contents', () => {
-  test.skip(({ isMobile }) => !!isMobile, 'the sidebar is stacked below 62rem');
+  test.skip(({ isMobile }) => !!isMobile, 'the row of in-page links is checked once, on the desktop project');
 
   test('the marked entry follows the scroll', async ({ page }) => {
     await page.goto('about/');
@@ -42,18 +42,19 @@ test.describe('table of contents', () => {
     await expect(toc.locator('a[aria-current]')).toHaveText(/This website/i);
   });
 
-  test('a page gets one when its content has three sections, and not before',
+  test('a page gets one when its content has three sections, and the section pages always do',
     async ({ page }) => {
       // The rule, checked against the pages it applies to. /about/ has six
       // content sections and gets one.
       await page.goto('about/');
       await expect(page.locator('.toc'), '/about/ should have a TOC').toBeVisible();
 
-      // Front matter still wins: /runtimes/ and /downloads/ each have three
-      // sections and opt out, because they are mostly cards and download lists.
+      // The azul structure gives /runtimes/ and /downloads/ the same row of
+      // in-page links under the head (layouts/_partials/subnav.html), built
+      // from their own headings, so both have one too.
       for (const path of ['runtimes/', 'downloads/']) {
         await page.goto(path);
-        await expect(page.locator('.toc'), `${path} should not have a TOC`).toHaveCount(0);
+        await expect(page.locator('.toc'), `${path} should have the row of in-page links`).toHaveCount(1);
       }
     });
 

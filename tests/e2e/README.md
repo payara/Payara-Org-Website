@@ -41,6 +41,7 @@ problem.
 | `fixtures.mjs` | The page fixture with console and network errors collected. |
 | `pages.spec.mjs` | Every page: status, one `h1`, a title, header and footer, the stylesheet applied, no sideways scroll, no console errors. Plus aliases and the 404. |
 | `nav.spec.mjs` | The current page marked in the menu, external Documentation link, the mobile drawer, breadcrumbs, and every menu link resolving. |
+| `consistency.spec.mjs` | The same element type computes to the same style on every page (headings, text, links, buttons per variant and size, cards, table cards, code blocks, tags, eyebrows, nav links); only IBM Plex Sans Variable (no fixed-width face, no fallback to one), no icon font or image icon; every new-tab link carries the hidden words; no sideways scroll at 1440 and 390, and none at 390 with the root font size doubled (200% text) on the five main pages. `CONSISTENCY_TABLE=1` prints the values. |
 | `toc.spec.mjs` | The marked entry follows the scroll, exactly one at a time. |
 
 Two projects: `desktop` at 1440×900 and `mobile` on an iPhone 13. Several tests

@@ -88,3 +88,24 @@ test('404 page answers with a 404 and offers a way out', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1 })).toContainText(/not found/i);
   await expect(page.locator('main a[href*="downloads"]').first()).toBeVisible();
 });
+
+test.describe('code blocks', () => {
+  test('every code block has a copy button, and it puts the code on the clipboard', async ({ page, context, browserName }) => {
+    test.skip(browserName !== 'chromium', 'reading the clipboard back needs a permission only Chromium grants');
+    await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+    await page.goto('downloads/', { waitUntil: 'load' });
+    const blocks = page.locator('.code-block');
+    expect(await blocks.count(), 'code blocks on the downloads page').toBeGreaterThan(0);
+    await expect(page.locator('.code-block > .code-block__copy')).toHaveCount(await blocks.count());
+
+    const first = blocks.first();
+    const button = first.locator('.code-block__copy');
+    await expect(button).toHaveAccessibleName('Copy code');
+    await button.click();
+    const code = (await first.locator('pre').last().textContent()).replace(/\n$/, '');
+    expect(await page.evaluate(() => navigator.clipboard.readText()), 'the clipboard').toBe(code);
+    await expect(button).toHaveAccessibleName('Copied');
+    await expect(button.locator('.code-block__copy-done')).toBeVisible();
+    await expect(button.locator('.code-block__copy-idle')).toBeHidden();
+  });
+});

@@ -36,12 +36,12 @@ test('the blog lists the Foojay posts, none of them with an empty artwork slot',
   await page.goto('blog/');
   // The listing is the Foojay Payara category (data/foojay.json): the posts
   // carry no artwork, so no row may reserve a slot for it.
-  expect(await page.locator('.post-item').count()).toBeGreaterThan(10);
-  await expect(page.locator('.post-item--art')).toHaveCount(0);
-  await expect(page.locator('.post-item__art')).toHaveCount(0);
+  // The lead is the dark card, the rest are feed cards.
+  expect(await page.locator('.card--feed, .card--dark').count()).toBeGreaterThan(10);
+  await expect(page.locator('.card--feed img, .card--dark img')).toHaveCount(0);
 
   // Every row leaves the site, so every link has to say so.
-  for (const link of await page.locator('.post-item h3 a').all()) {
+  for (const link of await page.locator(':is(.card--feed, .card--dark) :is(h2, h3) a').all()) {
     await expect(link).toHaveAttribute('href', /^https:\/\/foojay\.io\//);
     await expect(link).toHaveAttribute('target', '_blank');
     await expect(link).toHaveAttribute('rel', /noopener/);

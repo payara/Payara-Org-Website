@@ -36,6 +36,11 @@ build() {
   hugo --gc --minify --destination "$GATE_DIR" ${1:+--baseURL "$1"} >/dev/null
 }
 
+# The source rules (docs/FRONTEND-RULES.md, part B). They read the sources, not the build, so once is enough: the
+# sub-path pass below changes nothing they look at.
+echo "==> Checking the front-end rules"
+node tests/rules.mjs
+
 echo "==> Building into $GATE_DIR"
 build
 
