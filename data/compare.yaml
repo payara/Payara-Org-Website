@@ -1,0 +1,39 @@
+# The two columns of "Community for building. Azul Payara for running." on the Home page, left to right.
+#   tag      the small label over the title
+#   title    the column's name
+#   accent   true marks the column the page recommends (an accent ring on its card)
+#   dark     true draws the column as the dark card, the maroon field (the Azul Payara column, as on Runtimes)
+#   points   a short list
+#   actions  buttons: label, kind (primary or secondary), and the target as `path` (a site path) or `link`
+#            (a key in data/links.yaml). `icon` is download, external or arrow. Small buttons.
+#   more     an arrow link under the buttons: label and `link`
+- tag: "You are developing"
+  title: "Payara Community"
+  accent: true
+  points:
+    - "Free, open source, no registration"
+    - "Monthly releases with the newest specs"
+    - "Community support on GitHub Discussions and Issues"
+    - "Each release is superseded by the next"
+  actions:
+    - label: "Download Payara Community"
+      kind: "primary"
+      path: "downloads/"
+      icon: "download"
+- tag: "You are in production"
+  title: "Azul Payara Server & Micro"
+  dark: true
+  points:
+    - "A multi-phase lifecycle per major release (Full, Extended and Lifetime Support) that you can plan against"
+    - "Patches and CVE fixes without a version jump"
+    - "Standard or Premium support with guaranteed critical-incident response from Azul's Java engineers"
+  actions:
+    - label: "Azul Payara Server"
+      link: "azulPayara"
+      icon: "external"
+    - label: "Azul Payara Micro"
+      link: "azulPayaraMicro"
+      icon: "external"
+  more:
+    label: "Compare in full on azul.com"
+    link: "azulPayara"

@@ -1,0 +1,5 @@
+{{- /* One legal sentence from data/legal.yaml, as text.
+
+       Takes a string: the key (trademarks). An unknown key fails the build. Used by footer.html and, through the
+       shortcode legal.html, by Markdown content, so the wording exists once. */ -}}
+{{- with index hugo.Data.legal . -}}{{ . }}{{- else -}}{{- errorf "legal.html: no key %q in data/legal.yaml" . -}}{{- end -}}

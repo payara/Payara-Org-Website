@@ -1,0 +1,21 @@
+# The four Community tiles on the Home page, in this order.
+#   link   key in data/links.yaml (the only home of shared URLs)
+#   title  the tile's name
+#   text   one sentence under it
+#   icon   the Tabler icon over the title: a file name of assets/icons/ without .svg
+- link: "contributing"
+  icon: "git-pull-request"
+  title: "Contribute code"
+  text: "Pull requests, the contributor agreement, and how a change gets merged."
+- link: "issues"
+  icon: "bug"
+  title: "GitHub Issues"
+  text: "Found a bug or want a specific enhancement? Report it here, with a test case if you can."
+- link: "discussions"
+  icon: "messages"
+  title: "GitHub Discussions"
+  text: "Ask a question, share an idea or show what you've built with Payara."
+- link: "foojay"
+  icon: "news"
+  title: "Foojay"
+  text: "Join the community on Foojay for articles, tutorials and news for Java developers, including Payara."

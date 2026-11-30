@@ -53,10 +53,7 @@ Exception. There is no registration and no license key.
 
 ## Trademarks
 
-Payara and its logos are trademarks of Payara Foundation. Java is a
-registered trademark of Oracle and/or its affiliates. Jakarta EE and GlassFish
-are trademarks of the Eclipse Foundation. All other trademarks belong to their
-respective owners.
+{{% legal "trademarks" %}}
 
 ## This website
 

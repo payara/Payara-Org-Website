@@ -1,0 +1,45 @@
+# The two runtimes, Payara Server Community and Payara Micro Community.
+# Read by: the Runtimes page (full cards), the Home page (shorter cards under "Server or Micro?"),
+# and the logo partial (`id` picks the lockup).
+#
+# Fields of each entry:
+#   id        server or micro. Also the anchor of its card (#server, #micro) and the key of its logo.
+#   title     the product name. The logo's text alternative.
+#   kicker    the card's statement on the Runtimes page, shown as its title.
+#   overview  one short paragraph under it, on the Runtimes page.
+#   points    a short list, on the Runtimes page. Plain text, or HTML for a <code> span.
+#   home      the card on the Home page, which has its own wording: `overview` and `points`.
+#   docs      key of a section in data/docs.yaml (the "documentation" link).
+#   download  id of a group in data/releases.yaml (the "Download" link).
+- id: "server"
+  title: "Payara Server Community"
+  kicker: "Applications that are administered"
+  overview: "A full application server. Domains, a web admin console on port 4848, a scriptable command line, node clusters and session replication. Coming from GlassFish? Payara began as a fork of it, and most applications move with little change."
+  points:
+    - "Full Jakarta EE 11 Platform, or the Web Profile"
+    - "Configuration lives in the domain and survives restarts"
+    - "Everything the console does, <code>asadmin</code> also does"
+  home:
+    overview: "A full application server with an admin console, domains, clustering and a command-line tool. Coming from GlassFish? Payara began as a fork of it, and most applications move with little change."
+    points:
+      - "Web-based admin console and <code>asadmin</code>"
+      - "Domains, node clusters and session replication"
+      - "Full Jakarta EE Platform or Web Profile, compatible with Jakarta EE 11"
+  docs: "payara-server"
+  download: "server"
+- id: "micro"
+  title: "Payara Micro Community"
+  kicker: "Applications that are deployed"
+  overview: "One executable JAR with nothing to install and no domain to administer. Hand it a WAR and it serves it, which is exactly the shape a container image wants."
+  points:
+    - "<code>java -jar payara-micro.jar app.war</code>"
+    - "Configuration arrives from the environment, not from disk"
+    - "Instances form a cluster without a manager process"
+  home:
+    overview: "One runnable JAR, no installation. Hand it a WAR and it serves it, which is exactly the shape a container image wants."
+    points:
+      - "<code>java -jar payara-micro.jar app.war</code>"
+      - "Auto-clustering over Hazelcast"
+      - "Uber-JAR packaging for immutable images"
+  docs: "payara-micro"
+  download: "micro"

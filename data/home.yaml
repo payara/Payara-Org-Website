@@ -1,0 +1,25 @@
+# The headings of the Home page sections below the hero: the small label over the heading (eyebrow), the heading
+# (title) and the line under it (intro). The release block takes its own from data/releases.yaml.
+runtimes:
+  eyebrow: "Runtimes"
+  title: "Server or Micro? Your pick."
+  intro: "Jakarta EE 11 and MicroProfile 7.1, packaged two ways. Run a full application server with an admin console, or a single JAR you hand a WAR to."
+start:
+  eyebrow: "First run"
+  title: "Getting started"
+  intro: "No registration, no license key. You need Java 21 or 25 installed. Download Payara Server Community, unzip it, and start it."
+docs:
+  eyebrow: "Documentation"
+  title: "Find your way around the docs"
+  intro: "The documentation lives at docs.azul.com and covers Payara Server and Payara Micro, the Jakarta EE and MicroProfile APIs, and the surrounding tooling."
+community:
+  eyebrow: "Community"
+  title: "Built in the open, with the people who run it"
+  intro: "Bugs, patches and questions. If you fork it and fix it, we will pull it."
+compare:
+  eyebrow: "Which build do I want?"
+  title: "Community for building. Azul Payara for running."
+  intro: "Same codebase, different promises. Community moves fast and is free; Azul Payara adds a published lifecycle, backported security patches and guaranteed-SLA support."
+news:
+  eyebrow: "News"
+  title: "From the community"

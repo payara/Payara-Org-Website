@@ -7,31 +7,7 @@ lede: "Payara Server Community and Payara Micro Community share the same codebas
 # sidebar, and a sticky one inside a single band scrolls oddly.
 toc: false
 description: "Payara Server Community and Payara Micro Community compared: what each is for, what they share, and which one fits your deployment."
-# The two cards at the top. `docs` is a key in data/docs.yaml; `download` is the
-# id of a group in data/releases.yaml. The detail lives in the documentation.
-runtimes:
-  - id: "server"
-    title: "Payara Server Community"
-    logo: "img/logo/Payara_Server_Community.png"
-    kicker: "Applications that are administered"
-    overview: "A full application server. Domains, a web admin console on port 4848, a scriptable command line, node clusters and session replication. Coming from GlassFish? Payara began as a fork of it, and most applications move with little change."
-    points:
-      - "Full Jakarta EE 11 Platform, or the Web Profile"
-      - "Configuration lives in the domain and survives restarts"
-      - "Everything the console does, <code>asadmin</code> also does"
-    docs: "payara-server"
-    download: "server"
-  - id: "micro"
-    title: "Payara Micro Community"
-    logo: "img/logo/Payara_Micro_Community.png"
-    kicker: "Applications that are deployed"
-    overview: "One executable JAR with nothing to install and no domain to administer. Hand it a WAR and it serves it, which is exactly the shape a container image wants."
-    points:
-      - "<code>java -jar payara-micro.jar app.war</code>"
-      - "Configuration arrives from the environment, not from disk"
-      - "Instances form a cluster without a manager process"
-    docs: "payara-micro"
-    download: "micro"
+# The two cards at the top come from data/runtimes.yaml.
 ---
 
 ## What they share

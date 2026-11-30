@@ -1,0 +1,3 @@
+{{- /* {{% legal "trademarks" %}} prints a legal sentence from data/legal.yaml, so prose never carries a hand-typed
+       copy. A thin wrapper over the partial legal.html. */ -}}
+{{- partial "legal.html" (.Get 0) -}}
