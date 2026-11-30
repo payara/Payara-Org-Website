@@ -1,0 +1,13 @@
+{{- /* The copy button of a code block, once per page, as a <template>. assets/js/nav.js puts a copy of it into every
+       .code-block (a fenced block of Markdown has no template of ours to carry it) and copies the code with the
+       browser's own Clipboard API. With no script there is no button. It shows on hover or focus of the block, and
+       always where there is no hover (a phone). The second icon shows for a moment after a copy.
+
+       Takes nothing. Output: <template id="copy-code"><button class="btn … code-block__copy">…</button></template>. */ -}}
+<template id="copy-code">
+  <button class="btn btn--secondary btn--small btn--icon code-block__copy" type="button">
+    <span class="code-block__copy-idle">{{ partial "icon.html" "copy" }}</span>
+    <span class="code-block__copy-done">{{ partial "icon.html" "check" }}</span>
+    <span class="visually-hidden" aria-live="polite" data-label data-done="Copied">Copy code</span>
+  </button>
+</template>

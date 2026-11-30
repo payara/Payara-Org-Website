@@ -1,28 +1,42 @@
-// Everything on this site that needs a little JavaScript. Four independent
+// Everything on this site that needs a little JavaScript. Independent
 // blocks; nothing on any page depends on any of them having run.
 
 // ---------------------------------------------------------------------------
-// Mobile navigation. The nav is a plain list that CSS hides below 62rem; this
-// only flips the disclosure state so assistive tech and CSS agree.
+// Mobile navigation. The nav is a plain list that CSS turns into a panel below
+// 64rem when scripting is on; this flips the disclosure state so assistive tech
+// and CSS agree, and closes it on Escape.
 // ---------------------------------------------------------------------------
 (function () {
   var toggle = document.querySelector('.nav-toggle');
   var nav = document.getElementById('site-nav');
   if (!toggle || !nav) return;
 
+  function setOpen(open) {
+    nav.setAttribute('data-open', String(open));
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.textContent = open ? 'Close' : 'Menu';
+  }
+
   toggle.addEventListener('click', function () {
-    var open = nav.getAttribute('data-open') === 'true';
-    nav.setAttribute('data-open', String(!open));
-    toggle.setAttribute('aria-expanded', String(!open));
-    toggle.textContent = open ? 'Menu' : 'Close';
+    setOpen(nav.getAttribute('data-open') !== 'true');
+  });
+
+  // A tap or a click outside the open panel closes it: a phone has no Escape key.
+  document.addEventListener('click', function (e) {
+    if (nav.getAttribute('data-open') !== 'true' || nav.contains(e.target) || toggle.contains(e.target)) return;
+    setOpen(false);
+  });
+
+  // Escape closes the panel and hands focus back to the button that opened it.
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape' || nav.getAttribute('data-open') !== 'true') return;
+    setOpen(false);
+    toggle.focus();
   });
 
   // Collapse again when the viewport grows past the breakpoint.
-  window.matchMedia('(min-width: 62rem)').addEventListener('change', function (e) {
-    if (!e.matches) return;
-    nav.setAttribute('data-open', 'false');
-    toggle.setAttribute('aria-expanded', 'false');
-    toggle.textContent = 'Menu';
+  window.matchMedia('(min-width: 64rem)').addEventListener('change', function (e) {
+    if (e.matches) setOpen(false);
   });
 })();
 
@@ -42,71 +56,37 @@
 })();
 
 // ---------------------------------------------------------------------------
-// Header sub-menus. CSS opens them on hover, which is the mouse path and needs
-// no script. Everything else is here: the click a touch device makes, and the
-// keyboard.
-//
-// Focus opens the panel only when focus lands INSIDE it, never on the toggle.
-// :focus-within in CSS was the obvious way and it broke Escape: closing the
-// panel returns focus to the toggle, the toggle sits inside the item, so the
-// rule re-opened it the moment it closed.
+// Copy a code block. Every .code-block gets a copy of the button in
+// <template id="copy-code"> (copy-button.html). The text is the block's code,
+// copied with the browser's Clipboard API (secure pages only, so no button
+// where it is missing).
 // ---------------------------------------------------------------------------
 (function () {
-  var items = document.querySelectorAll('.nav-item--sub');
-  if (!items.length) return;
+  var template = document.getElementById('copy-code');
+  if (!template || !navigator.clipboard) return;
 
-  function panelOf(item) { return item.querySelector('.nav-sub'); }
-  function toggleOf(item) { return item.querySelector('.nav-sub-toggle'); }
+  document.querySelectorAll('.code-block').forEach(function (block) {
+    // With line numbers in a table Hugo writes two <pre>: the numbers, then the code.
+    var pres = block.querySelectorAll('pre');
+    var pre = pres[pres.length - 1];
+    if (!pre) return;
 
-  function open(item) {
-    var panel = panelOf(item);
-    var toggle = toggleOf(item);
-    if (panel) panel.setAttribute('data-open', 'true');
-    if (toggle) toggle.setAttribute('aria-expanded', 'true');
-  }
-  function close(item) {
-    var panel = panelOf(item);
-    var toggle = toggleOf(item);
-    if (panel) panel.removeAttribute('data-open');
-    if (toggle) toggle.setAttribute('aria-expanded', 'false');
-  }
-  function closeAll(except) {
-    Array.prototype.forEach.call(items, function (i) { if (i !== except) close(i); });
-  }
+    var button = template.content.firstElementChild.cloneNode(true);
+    var label = button.querySelector('[data-label]');
+    var idle = label.textContent;
+    var timer = 0;
 
-  Array.prototype.forEach.call(items, function (item) {
-    var toggle = toggleOf(item);
-    var panel = panelOf(item);
-    if (!toggle || !panel) return;
-
-    toggle.addEventListener('click', function () {
-      var isOpen = panel.getAttribute('data-open') === 'true';
-      closeAll(item);
-      if (isOpen) close(item); else open(item);
+    button.addEventListener('click', function () {
+      navigator.clipboard.writeText(pre.textContent.replace(/\n$/, '')).then(function () {
+        button.setAttribute('data-copied', '');
+        label.textContent = label.getAttribute('data-done');
+        clearTimeout(timer);
+        timer = setTimeout(function () {
+          button.removeAttribute('data-copied');
+          label.textContent = idle;
+        }, 2000);
+      });
     });
-
-    // Tabbing into the panel keeps it open. A link inside is only reachable
-    // once the panel is displayed, so this holds it rather than opening it.
-    panel.addEventListener('focusin', function () { open(item); });
-
-    // Focus leaving the item closes it. relatedTarget is where focus went;
-    // null means it left the document, which counts too.
-    item.addEventListener('focusout', function (e) {
-      if (e.relatedTarget && item.contains(e.relatedTarget)) return;
-      close(item);
-    });
-  });
-
-  document.addEventListener('keydown', function (e) {
-    if (e.key !== 'Escape') return;
-    var item = document.activeElement && document.activeElement.closest('.nav-item--sub');
-    closeAll();
-    // Focus returns to the control that opened it — safe, because focus on the
-    // toggle does not re-open the panel.
-    if (item) { var t = toggleOf(item); if (t) t.focus(); }
-  });
-
-  document.addEventListener('click', function (e) {
-    if (!e.target.closest('.nav-item--sub')) closeAll();
+    block.appendChild(button);
   });
 })();
