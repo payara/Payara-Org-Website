@@ -367,7 +367,7 @@ helps, and content-hashed filenames.
 - `assets/ds/` — the theme files of the design system and the font registration (see Updating the theme).
 - `assets/hero/` — the fish of the home hero, drawn as text.
 - `assets/artwork/` — the campaign and page artwork. **Drop new artwork here.**
-- `static/fonts/` — the woff2 files, which are served as-is and correctly so.
+- `static/fonts/` — the one woff2 file of IBM Plex Sans Variable, served as-is, and the text of its licence (SIL Open Font License 1.1) beside it.
 
 ### Artwork
 
