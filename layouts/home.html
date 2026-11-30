@@ -1,266 +1,199 @@
+{{ define "_partials/inline/home-release.html" }}
+{{/* All three figures are counted from the data files, so they cannot drift away from what the download page
+     actually offers. The label comes first in the source (a definition list reads term, then description); CSS
+     draws the value above it. */}}
+{{ $artifacts := 0 }}
+{{ range .rel.groups }}{{ $artifacts = add $artifacts (len .artifacts) }}{{ end }}
+<dl class="stats stats--figures">
+  <div class="stats__version">
+    <dt>Current release, {{ dateFormat "2 January 2006" .rel.date }}</dt>
+    <dd>{{ .rel.version }}</dd>
+  </div>
+  <div>
+    <dt>Releases on the Payara 7 line so far</dt>
+    <dd>{{ len (hugo.Data.releases.releases) }}</dd>
+  </div>
+  <div>
+    <dt>Distributions to pick from — server, micro, embedded, multi-language</dt>
+    <dd>{{ $artifacts }}</dd>
+  </div>
+</dl>
+{{ end }}
+{{ define "_partials/inline/home-runtimes.html" }}
+<div class="grid grid--2">
+  {{ range hugo.Data.runtimes }}
+  {{ partial "card.html" (dict "kind" "product" "logo" .id "logoalt" .title "text" .home.overview "points" .home.points
+       "inner" (partial "link.html" (dict "href" (printf "runtimes/#%s" .id | relURL) "label" (printf "About %s" .title) "kind" "arrow"))) }}
+  {{ end }}
+</div>
+{{ end }}
+{{ define "_partials/inline/home-start.html" }}
+<ol class="steps">
+  <li>
+    <h3>Fetch the distribution</h3>
+    <p>Download Payara Server Community from the <a href="{{ "downloads/" | relURL }}">downloads page</a>.</p>
+  </li>
+  <li>
+    <h3>Unzip it</h3>
+    {{ partial "code-block.html" (dict "navy" true "code" (printf "unzip payara-%s.zip" .rel.version)) }}
+  </li>
+  <li>
+    <h3>Start it</h3>
+    {{ partial "code-block.html" (dict "navy" true "code" "payara7/bin/asadmin start-domain") }}
+  </li>
+</ol>
+{{ end }}
+{{ define "_partials/inline/home-docs.html" }}
+<ul class="grid grid--4">
+  {{ $docs := hugo.Data.docs }}
+  {{ range first 8 $docs.sections }}
+  <li>{{ partial "card.html" (dict "kind" "link" "href" (printf "%s%s" $docs.base .path) "title" .title "text" .blurb) }}</li>
+  {{ end }}
+</ul>
+<div class="btn-row">
+  {{ partial "button.html" (dict "href" hugo.Data.links.docs "label" "All documentation sections" "icon" "external") }}
+</div>
+{{ end }}
+{{ define "_partials/inline/home-community.html" }}
+<ul class="grid grid--4">
+  {{ range hugo.Data.community }}
+  <li>{{ partial "card.html" (dict "kind" "link" "href" (index hugo.Data.links .link) "icon" .icon "title" .title "text" .text "arrow" true) }}</li>
+  {{ end }}
+</ul>
+{{ end }}
+{{ define "_partials/inline/home-compare.html" }}
+<div class="grid grid--2">
+  {{ range hugo.Data.compare }}
+  {{ $inner := "" }}
+  {{ $buttons := slice }}
+  {{ range .actions }}
+    {{ $href := "" }}{{ if .link }}{{ $href = index hugo.Data.links .link }}{{ else }}{{ $href = partial "site-url.html" .path }}{{ end }}
+    {{ $buttons = $buttons | append (partial "button.html" (dict "href" $href "label" .label "kind" (.kind | default "secondary") "small" true "icon" .icon)) }}
+  {{ end }}
+  {{ $inner = printf `<div class="btn-row">%s</div>` (delimit $buttons "") }}
+  {{ with .more }}{{ $inner = printf "%s%s" $inner (partial "link.html" (dict "href" (index hugo.Data.links .link) "label" .label "kind" "arrow")) }}{{ end }}
+  {{ partial "card.html" (dict "kind" (cond .dark "dark" (cond .accent "accent" "plain")) "tag" .tag "title" .title "points" .points "inner" ($inner | safeHTML)) }}
+  {{ end }}
+</div>
+{{ end }}
+{{ define "_partials/inline/home-news.html" }}
+<ul class="grid grid--3">
+  {{ range first 3 .posts }}{{ partial "feed-item.html" (merge . (dict "source" "Foojay")) }}{{ end }}
+</ul>
+<div class="btn-row">
+  {{ partial "button.html" (dict "href" ("blog/" | relURL) "label" "All posts" "icon" "arrow") }}
+</div>
+{{ end }}
 {{ define "main" }}
 {{ $rel := partial "release.html" . }}
 
-<section class="hero">
-  {{/* The white icon, per the brand guidelines: the coloured fish loses contrast
-       against a dark ground, so on navy the white variant is the one to use. */}}
-  {{ with resources.Get "img/logo/Payara_Community_Icon_White.png" }}
-    {{ with .Resize "1200x webp q88" }}
-      <img class="hero__art" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}"
-           alt="" role="presentation" fetchpriority="high">
-    {{ end }}
-  {{ end }}
-  <div class="wrap hero__inner">
-    <p class="eyebrow">Payara Community</p>
-    <h1>Your Jakarta EE &amp; MicroProfile apps.<br><em>Your way.</em></h1>
-    <p class="hero__lede">
-      Payara Community is a free, open source runtime for your Jakarta EE and
-      MicroProfile applications. With regular monthly releases, you can use new
-      versions quickly, try upcoming features, or keep your existing Jakarta EE apps
-      running as they are. Upgrade, experiment, or stay put. You decide.
-    </p>
-    <div class="btn-row">
-      <a class="btn btn--primary" href="{{ "downloads/" | relURL }}">
-        {{ partial "icon.html" "download" }} Download
-      </a>
-      <a class="btn btn--on-dark" href="{{ hugo.Data.links.gettingStarted }}" {{ partial "link-attrs.html" hugo.Data.links.gettingStarted }}>Get started</a>
-    </div>
-    <p class="hero__meta">
-      <span>Runs on <strong>{{ $rel.javaVersions }}</strong></span>
-      <span>Built on <strong>Jakarta EE 11 and MicroProfile 7.1</strong></span>
-      <span>Licensed <strong>CDDL / GPLv2+CE</strong></span>
-    </p>
+<section class="hero theme-payaraCommunityDark" data-hero aria-labelledby="hero-title">
+  {{/* The glyph field is decorative and hidden from assistive technology; nothing in it is focusable. The poster is
+       the fish drawn as text (assets/hero/fish-wide.txt), the picture without JavaScript and under reduced motion. hero.js
+       reads it back, so its first canvas frame is the same picture. data-ramp is the density ramp the poster uses,
+       lightest first. The poster is a <pre> so the minifier keeps its leading spaces. */}}
+  <div class="hero__stage" aria-hidden="true" data-ramp="·.,:;~!+|?lcfoVXbO0%N$W@">
+    <canvas class="hero__glyphs" data-field></canvas>
+    <canvas class="hero__glyphs" data-type></canvas>
+    <pre class="hero__poster">
+      {{- with resources.Get "hero/fish-wide.txt" -}}
+        {{- range split (strings.TrimRight "\n" .Content) "\n" }}<span>{{ range split . "" }}<span class="hero__cell">{{ . }}</span>{{ end }}</span>{{ end -}}
+      {{- end -}}
+    </pre>
   </div>
+
+  <div class="hero__lead">
+    <div class="hero__copy">
+      <p class="hero__eyebrow">Payara Community</p>
+      <h1 class="hero__title" id="hero-title">Your Jakarta EE &amp; MicroProfile apps. <em>Your way.</em></h1>
+      <p class="hero__lede">
+        Payara Community is a free, open source runtime for your Jakarta EE and
+        MicroProfile applications. With regular monthly releases, you can use new
+        versions quickly, try upcoming features, or keep your existing Jakarta EE apps
+        running as they are. Upgrade, experiment, or stay put. You decide.
+      </p>
+    </div>
+    <div class="hero__dock">
+      <div class="btn-row">
+        {{ partial "button.html" (dict "href" ("downloads/" | relURL) "label" "Download" "kind" "primary") }}
+        {{ partial "button.html" (dict "href" hugo.Data.links.gettingStarted "label" "Get started") }}
+      </div>
+      {{/* The Jakarta EE and MicroProfile line is the release's own `specs` field. The wording "Built on" waits for
+           confirmation. The licence has no field and is written here. */}}
+      <ul class="hero__facts">
+        <li>Runs on <strong>{{ $rel.javaVersions }}</strong></li>
+        <li>Built on <strong>{{ replace $rel.specs " · " " and " }}</strong></li>
+        <li>Licensed <strong>CDDL / GPLv2+CE</strong></li>
+      </ul>
+    </div>
+  </div>
+
+  {{/* The two commands of the session. The output under the second is the real first start of Payara Server
+       (7.2026.10), verbatim; data-ms is each line's real time from the capture. The real run has no capture of the
+       unpacking, so the one dim gap line under unzip says output is left out. The version in the unzip command is
+       the current release's. The markup is the finished session; the story types it. */}}
+  <div class="hero__scene">
+    <figure class="term" aria-label="Two commands to a running server">
+      <pre class="term__screen"><code><span class="term__line" data-cmd><span class="term__ps1">$ </span>unzip payara-{{ $rel.version }}.zip</span>
+<span class="term__line term__gap">{{ partial "icon.html" "dots-vertical" }}</span>
+<span class="term__line" data-cmd><span class="term__ps1">$ </span>payara7/bin/asadmin start-domain</span>
+<span class="term__line term__out" data-ms="1328">Waiting for domain1 to start <span data-dots data-ms="12682">...........</span></span>
+<span class="term__line term__out" data-ms="12684">Successfully started the domain : domain1</span>
+<span class="term__line term__out" data-ms="12684">domain  Location: ~/payara7/glassfish/domains/domain1</span>
+<span class="term__line term__out" data-ms="12684">Log File: ~/payara7/glassfish/domains/domain1/logs/server.log</span>
+<span class="term__line term__out" data-ms="12684">Admin Port: 4848</span>
+<span class="term__line term__out" data-ms="12684">Command start-domain executed successfully.</span>
+<span class="term__line" data-cmd><span class="term__ps1">$ </span><span class="term__caret" data-caret></span></span></code></pre>
+    </figure>
+  </div>
+
+  {{/* The height the story plays in. Its value is set in 04-hero.css only when the story plays. */}}
+  <div class="hero__track" aria-hidden="true" data-track></div>
+
+  {{/* Pause and play, an icon button in the lower right corner of the picture it stops. hero.js shows it only where
+       the story plays. */}}
+  <button class="btn btn--secondary btn--small btn--icon hero__toggle" type="button" data-motion-toggle aria-pressed="false" hidden>
+    <span class="motion-toggle__pause">{{ partial "icon.html" "player-pause" }}</span>
+    <span class="motion-toggle__play">{{ partial "icon.html" "player-play" }}</span>
+    <span class="visually-hidden">Pause animation</span>
+  </button>
 </section>
 
 {{ partial "release-rail.html" . }}
 
-{{/* --- Current release ------------------------------------------------- */}}
-<section class="band band--tight">
-  <div class="wrap">
-    <div class="grid grid--2" style="align-items:start;gap:var(--s-7)">
-      <div>
-        <p class="eyebrow">{{ $rel.name }} release</p>
-        <h2>{{ $rel.headline }}</h2>
-        <p class="lede" style="margin-top:var(--s-4)">{{ $rel.summary }}</p>
-        <p class="post-meta" style="margin-top:var(--s-5)">{{ delimit $rel.certified " · " }}</p>
-        <div class="btn-row" style="margin-top:var(--s-5)">
-          <a class="btn btn--ghost btn--sm" href="{{ $rel.releaseNotes }}" {{ partial "link-attrs.html" $rel.releaseNotes }}>Release notes {{ partial "icon.html" "external" }}</a>
-          <a class="link-arrow" href="{{ $rel.blogPost }}" {{ partial "link-attrs.html" $rel.blogPost }}>Read the release write-up</a>
-        </div>
-      </div>
-      {{/* All three figures are counted from the data files, so they cannot
-             drift away from what the download page actually offers. */}}
-      {{ $artifacts := 0 }}
-      {{ range $rel.groups }}{{ $artifacts = add $artifacts (len .artifacts) }}{{ end }}
-      <dl class="stats">
-        <div>
-          <dd class="stat__value">{{ $rel.version }}</dd>
-          <dt class="stat__label">Current release, {{ dateFormat "2 January 2006" $rel.date }}</dt>
-        </div>
-        <div>
-          <dd class="stat__value">{{ len (hugo.Data.releases.releases) }}</dd>
-          <dt class="stat__label">Releases on the Payara 7 line so far</dt>
-        </div>
-        <div>
-          <dd class="stat__value">{{ $artifacts }}</dd>
-          <dt class="stat__label">Distributions to pick from — server, micro, embedded, multi-language</dt>
-        </div>
-      </dl>
-    </div>
-  </div>
-</section>
+{{/* Below the hero every section is section.html and its parts are the shared components. Section texts are in
+     data/home.yaml, the two runtimes in data/runtimes.yaml, the community tiles in data/community.yaml and the two
+     columns of the comparison in data/compare.yaml. */}}
+{{ $t := hugo.Data.home }}
 
-{{/* --- The two runtimes ------------------------------------------------ */}}
-<section class="band band--warm">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="eyebrow">Runtimes</p>
-      <h2>Server or Micro? Your pick.</h2>
-      <p>Jakarta EE 11 and MicroProfile 7.1, packaged two ways. Run a full application server with an admin console, or a single JAR you hand a WAR to.</p>
-    </div>
-    <div class="grid grid--2">
-      <article class="card product-card">
-        {{ with resources.Get "img/logo/Payara_Server_Community.png" }}
-          {{ with .Resize "600x webp q90" }}
-            <img class="product-card__logo" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="Payara Server Community">
-          {{ end }}
-        {{ end }}
-        <p>A full application server with an admin console, domains, clustering and a command-line tool. Coming from GlassFish? Payara began as a fork of it, and most applications move with little change.</p>
-        <ul>
-          <li>Web-based admin console and <code>asadmin</code></li>
-          <li>Domains, node clusters and session replication</li>
-          <li>Full Jakarta EE Platform or Web Profile, compatible with Jakarta EE 11</li>
-        </ul>
-        <a class="link-arrow" href="{{ "runtimes/#server" | relURL }}">About Payara Server Community</a>
-      </article>
+{{/* The current release: its name, headline and summary come from data/releases.yaml. */}}
+{{/* The headline links to the write-up of the release. The three figures are the right column from the split width up. */}}
+{{ partial "section.html" (dict "split" true
+     "eyebrow" (printf "%s release" $rel.name) "title" $rel.headline "href" $rel.blogPost
+     "intro" (slice $rel.summary (delimit $rel.certified " · "))
+     "actions" (partial "button.html" (dict "href" $rel.releaseNotes "label" "Release notes" "small" true "icon" "external"))
+     "inner" (partial "inline/home-release.html" (dict "rel" $rel))) }}
 
-      <article class="card product-card">
-        {{ with resources.Get "img/logo/Payara_Micro_Community.png" }}
-          {{ with .Resize "600x webp q90" }}
-            <img class="product-card__logo" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="Payara Micro Community">
-          {{ end }}
-        {{ end }}
-        <p>One runnable JAR, no installation. Hand it a WAR and it serves it, which is exactly the shape a container image wants.</p>
-        <ul>
-          <li><code>java -jar payara-micro.jar app.war</code></li>
-          <li>Auto-clustering over Hazelcast</li>
-          <li>Uber-JAR packaging for immutable images</li>
-        </ul>
-        <a class="link-arrow" href="{{ "runtimes/#micro" | relURL }}">About Payara Micro Community</a>
-      </article>
-    </div>
-  </div>
-</section>
+{{ partial "section.html" (dict "ground" "quiet" "eyebrow" $t.runtimes.eyebrow "title" $t.runtimes.title "intro" $t.runtimes.intro
+     "inner" (partial "inline/home-runtimes.html" .)) }}
 
-{{/* --- Start in three commands ----------------------------------------- */}}
-<section class="band band--dark">
-  <div class="wrap">
-    <div class="grid grid--2" style="gap:var(--s-8);align-items:start">
-      <div>
-        <p class="eyebrow">First run</p>
-        <h2>Getting started</h2>
-        <p class="section-head" style="margin-bottom:0;color:var(--ink-invert-muted);font-size:var(--t-md)">
-          No registration, no license key. You need Java 21 or 25 installed. Download
-          Payara Server Community, unzip it, and start it.
-        </p>
-        <div class="btn-row" style="margin-top:var(--s-6)">
-          <a class="btn btn--on-dark" href="{{ hugo.Data.links.gettingStarted }}" {{ partial "link-attrs.html" hugo.Data.links.gettingStarted }}>Full walkthrough in the docs</a>
-        </div>
-      </div>
-      <div class="steps">
-        <div class="step">
-          <div>
-            <h3>Fetch the distribution</h3>
-            <p>Download Payara Server Community from the <a href="{{ "downloads/" | relURL }}">downloads page</a>.</p>
-          </div>
-        </div>
-        <div class="step">
-          <div>
-            <h3>Unzip it</h3>
-            <pre><code>unzip payara-{{ $rel.version }}.zip</code></pre>
-          </div>
-        </div>
-        <div class="step">
-          <div>
-            <h3>Start it</h3>
-            <pre><code>payara7/bin/asadmin start-domain</code></pre>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+{{/* The text and its button are the left column and the three steps the right one, from the split width up. */}}
+{{ partial "section.html" (dict "ground" "navy" "split" true "eyebrow" $t.start.eyebrow "title" $t.start.title "intro" $t.start.intro
+     "actions" (partial "button.html" (dict "href" hugo.Data.links.gettingStarted "label" "Full walkthrough in the docs" "icon" "external"))
+     "inner" (partial "inline/home-start.html" (dict "rel" $rel))) }}
 
-{{/* --- Documentation --------------------------------------------------- */}}
-<section class="band">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="eyebrow">Documentation</p>
-      <h2>Find your way around the docs</h2>
-      <p>The documentation lives at docs.azul.com and covers Payara Server and Payara Micro, the Jakarta EE and MicroProfile APIs, and the surrounding tooling.</p>
-    </div>
-    <ul class="tiles">
-      {{ $docs := hugo.Data.docs }}
-      {{ range first 8 $docs.sections }}
-        {{ $u := printf "%s%s" $docs.base .path }}
-        <li><a class="tile" href="{{ $u }}" {{ partial "link-attrs.html" $u }}>
-          <strong>{{ .title }}</strong>
-          <span>{{ .blurb }}</span>
-        </a></li>
-      {{ end }}
-    </ul>
-    <div class="btn-row" style="margin-top:var(--s-5)">
-      <a class="btn btn--ghost" href="{{ hugo.Data.links.docs }}" {{ partial "link-attrs.html" hugo.Data.links.docs }}>All documentation sections</a>
-    </div>
-  </div>
-</section>
+{{ partial "section.html" (dict "eyebrow" $t.docs.eyebrow "title" $t.docs.title "intro" $t.docs.intro
+     "inner" (partial "inline/home-docs.html" .)) }}
 
-{{/* --- Community ------------------------------------------------------- */}}
-<section class="band band--warm">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="eyebrow">Community</p>
-      <h2>Built in the open, with the people who run it</h2>
-      <p>Bugs, patches and questions. If you fork it and fix it, we will pull it.</p>
-    </div>
-    {{ $s := hugo.Data.links }}
-    <ul class="tiles">
-      <li><a class="tile" href="{{ $s.contributing }}" {{ partial "link-attrs.html" $s.contributing }}>
-        <strong>Contribute code</strong>
-        <span>Pull requests, the contributor agreement, and how a change gets merged.</span>
-      </a></li>
-      <li><a class="tile" href="{{ $s.issues }}" {{ partial "link-attrs.html" $s.issues }}>
-        <strong>GitHub Issues</strong>
-        <span>Found a bug or want a specific enhancement? Report it here, with a test case if you can.</span>
-      </a></li>
-      <li><a class="tile" href="{{ $s.discussions }}" {{ partial "link-attrs.html" $s.discussions }}>
-        <strong>GitHub Discussions</strong>
-        <span>Ask a question, share an idea or show what you've built with Payara.</span>
-      </a></li>
-      <li><a class="tile" href="{{ $s.foojay }}" {{ partial "link-attrs.html" $s.foojay }}>
-        <strong>Foojay</strong>
-        <span>Join the community on Foojay for articles, tutorials and news for Java developers, including Payara.</span>
-      </a></li>
-    </ul>
-  </div>
-</section>
+{{ partial "section.html" (dict "ground" "quiet" "eyebrow" $t.community.eyebrow "title" $t.community.title "intro" $t.community.intro
+     "inner" (partial "inline/home-community.html" .)) }}
 
-{{/* --- Community vs supported ------------------------------------------ */}}
-<section class="band">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="eyebrow">Which build do I want?</p>
-      <h2>Community for building. Azul Payara for running.</h2>
-      <p>Same codebase, different promises. Community moves fast and is free; Azul Payara adds a published lifecycle, backported security patches and guaranteed-SLA support.</p>
-    </div>
-    <div class="compare">
-      <div class="compare__col compare__col--accent">
-        <p class="compare__for">You are developing</p>
-        <h3>Payara Community</h3>
-        <ul>
-          <li>Free, open source, no registration</li>
-          <li>Monthly releases with the newest specs</li>
-          <li>Community support on GitHub Discussions and Issues</li>
-          <li>Each release is superseded by the next</li>
-        </ul>
-        <a class="btn btn--primary btn--sm" href="{{ "downloads/" | relURL }}">Download Payara Community</a>
-      </div>
-      <div class="compare__col">
-        <p class="compare__for">You are in production</p>
-        <h3>Azul Payara Server &amp; Micro</h3>
-        <ul>
-          <li>A multi-phase lifecycle per major release (Full, Extended and Lifetime Support) that you can plan against</li>
-          <li>Patches and CVE fixes without a version jump</li>
-          <li>Standard or Premium support with guaranteed critical-incident response from Azul's Java engineers</li>
-        </ul>
-        <div class="btn-row">
-          <a class="btn btn--ghost btn--sm" href="{{ hugo.Data.links.azulPayara }}" {{ partial "link-attrs.html" hugo.Data.links.azulPayara }}>Azul Payara Server</a>
-          <a class="btn btn--ghost btn--sm" href="{{ hugo.Data.links.azulPayaraMicro }}" {{ partial "link-attrs.html" hugo.Data.links.azulPayaraMicro }}>Azul Payara Micro</a>
-        </div>
-        <p><a class="link-arrow" href="{{ hugo.Data.links.azulPayara }}" {{ partial "link-attrs.html" hugo.Data.links.azulPayara }}>Compare in full on azul.com</a></p>
-      </div>
-    </div>
-  </div>
-</section>
+{{ partial "section.html" (dict "eyebrow" $t.compare.eyebrow "title" $t.compare.title "intro" $t.compare.intro
+     "inner" (partial "inline/home-compare.html" .)) }}
 
-{{/* --- Latest posts ---------------------------------------------------- */}}
-{{/* The newest Payara articles from Foojay (data/foojay.json), each card
-     linking out to foojay.io. */}}
+{{/* The newest Payara articles from Foojay (data/foojay.json), each card linking out to foojay.io. */}}
 {{ with hugo.Data.foojay }}
-<section class="band band--warm">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="eyebrow">News</p>
-      <h2>From the community</h2>
-    </div>
-    <ul class="post-list">
-      {{ range first 3 . }}{{ partial "feed-item.html" (merge . (dict "source" "Foojay")) }}{{ end }}
-    </ul>
-    <div class="btn-row" style="margin-top:var(--s-5)">
-      <a class="btn btn--ghost" href="{{ "blog/" | relURL }}">All posts</a>
-    </div>
-  </div>
-</section>
+{{ partial "section.html" (dict "ground" "quiet" "eyebrow" $t.news.eyebrow "title" $t.news.title
+     "inner" (partial "inline/home-news.html" (dict "posts" .))) }}
 {{ end }}
 {{ end }}

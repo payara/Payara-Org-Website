@@ -12,8 +12,8 @@
        the counts from its own release notes — rather than a made-up headline. */ -}}
 {{ $rel := partial "release.html" . }}
 {{ $train := hugo.Data.releases.releases }}
-<div class="wrap rail">
-  <div class="rail__card">
+<section class="rail" aria-label="Release train">
+  <div class="wrap">
     <p class="rail__label">
       <span>Release train</span>
       A Payara Community version number is a date — {{ $rel.version }} is month {{ index (split $rel.version ".") 2 }} of {{ index (split $rel.version ".") 1 }}
@@ -28,9 +28,12 @@
             {{- with .highlight }}{{ . }}
             {{- else }}{{ partial "release-counts.html" .counts }}{{ end -}}
           </span>
+          {{- if ne (string (partial "link-attrs.html" $rn)) "" }}{{ partial "new-tab-note.html" . }}{{ end }}
         </a>
       {{ end }}
-      <a class="rail__tail" href="{{ hugo.Data.links.releaseNotesIndex }}" {{ partial "link-attrs.html" hugo.Data.links.releaseNotesIndex }}>all {{ len $train }} releases →</a>
+      <div class="rail__tail">
+        {{ partial "link.html" (dict "href" hugo.Data.links.releaseNotesIndex "label" (printf "all %d releases" (len $train)) "kind" "arrow") }}
+      </div>
     </div>
   </div>
-</div>
+</section>
