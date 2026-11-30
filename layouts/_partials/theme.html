@@ -1,0 +1,39 @@
+{{/* The theme switch: the page in the light theme or in the dark one, by a button in the header.
+
+     Output depends on the key "part":
+       "head"     the dark theme, off until it is asked for, and the script assets/js/theme.js, which turns the mode on
+                  before first paint: the one picked with the button, else the one the system asks for. Called from the
+                  end of <head> in baseof.html.
+       "control"  one icon button that switches between light and dark. It shows the moon on a light page and the sun
+                  on a dark one, and its accessible name says what a press does. Called from the header
+                  (masthead.html), where it is an item of the navigation list, after the GitHub mark.
+
+     Keys: part (required: "head" or "control").
+
+     The dark theme is the design system's payaraCommunityDark, a copy in assets/ds/ like the light one. It is wrapped
+     in the `ds` layer here, after the light theme, the way head-assets.html wraps that one, so it wins by order. Its
+     phone sheet keeps the 48rem media query. The link carries media="not all" until the script turns it on, so a
+     page with no script stays in the light theme.
+
+     The script is the one script of the site that is not deferred (docs/FRONTEND-RULES.md, exceptions): a deferred
+     one would paint the light page first and then turn it dark. Nothing depends on it. */}}
+{{ if eq .part "head" }}
+  {{ $parts := slice }}
+  {{ with resources.Get "ds/payaraCommunityDark.css" }}
+    {{ $parts = $parts | append (printf "@layer ds {\n%s\n}" .Content | resources.FromString "ds/payaraCommunityDark.layered.css") }}
+  {{ else }}{{ warnf "dark theme sheet is missing from assets/ds/" }}{{ end }}
+  {{ with resources.Get "ds/payaraCommunityDark_mobile.css" }}
+    {{ $parts = $parts | append (printf "@layer ds {\n@media (width < 48rem) {\n%s\n}\n}" .Content | resources.FromString "ds/payaraCommunityDark_mobile.layered.css") }}
+  {{ else }}{{ warnf "dark phone theme sheet is missing from assets/ds/" }}{{ end }}
+  {{ with $parts | resources.Concat "css/payara-dark.css" | minify | fingerprint }}
+<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" media="not all" data-theme-sheet="dark">
+  {{ end }}
+  {{ with resources.Get "js/theme.js" }}{{ with . | minify | fingerprint }}
+<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>
+  {{ end }}{{ else }}{{ errorf "theme.html: js/theme.js is missing from assets/" }}{{ end }}
+{{ else if eq .part "control" }}
+<button class="theme-toggle btn btn--small btn--icon" type="button" data-theme-toggle aria-label="Switch to dark theme">
+  <span class="theme-toggle__to-dark">{{ partial "icon.html" (dict "name" "moon" "size" "m") }}</span>
+  <span class="theme-toggle__to-light">{{ partial "icon.html" (dict "name" "sun" "size" "m") }}</span>
+</button>
+{{ end }}

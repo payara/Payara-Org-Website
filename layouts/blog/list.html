@@ -1,14 +1,28 @@
+{{ define "_partials/inline/blog-year.html" }}
+<ul class="grid grid--3">
+  {{ $y := .year }}
+  {{ range .posts }}{{ if eq (time.Format "2006" (time.AsTime .date)) $y }}
+    {{ partial "feed-item.html" (merge . (dict "source" "Foojay")) }}
+  {{ end }}{{ end }}
+</ul>
+{{ end }}
 {{ define "main" }}
 {{ partial "page-head.html" . }}
-<section class="band">
-  <div class="wrap">
-    {{/* Payara-related articles from Foojay (data/foojay.json, kept up to date
-         by scripts/GetFoojayPosts.java), newest first. Every item links out. */}}
-    <ul class="post-list">
-      {{ range first 100 (sort hugo.Data.foojay "date" "desc") }}
-        {{ partial "feed-item.html" (merge . (dict "source" "Foojay")) }}
-      {{ end }}
-    </ul>
-  </div>
-</section>
+{{/* Payara-related articles from Foojay (data/foojay.json, kept up to date by scripts/GetFoojayPosts.java), newest
+     first. Every item links out. The newest stands alone on the one dark card; the rest are grouped by year, a card
+     each. The row under the head links to each year (the latest post stands right under it, and its long title pushed the years off a phone's screen). */}}
+{{ $posts := first 100 (sort hugo.Data.foojay "date" "desc") }}
+{{ $lead := index $posts 0 }}
+{{ $rest := after 1 $posts }}
+{{ $years := slice }}
+{{ range $rest }}{{ $y := time.Format "2006" (time.AsTime .date) }}{{ if not (in $years $y) }}{{ $years = $years | append $y }}{{ end }}{{ end }}
+{{ $items := slice }}
+{{ range $years }}{{ $items = $items | append (dict "id" (printf "y%s" .) "label" .) }}{{ end }}
+{{ partial "subnav.html" (dict "page" . "before" $items "only" true) }}
+
+{{ partial "section.html" (dict "labelledby" "lead-title" "inner" (partial "feed-item.html" (merge $lead (dict "source" "Foojay" "style" "lead")))) }}
+
+{{ range $years }}
+{{ partial "section.html" (dict "id" (printf "y%s" .) "title" . "inner" (partial "inline/blog-year.html" (dict "year" . "posts" $rest))) }}
+{{ end }}
 {{ end }}

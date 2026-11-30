@@ -1,19 +1,44 @@
+{{/* The two download buttons of the current release (medium size, the default of button.html). */}}
+{{ define "_partials/inline/downloads-release.html" }}
+{{ partial "button.html" (dict "href" .serverUrl "label" .serverLabel "kind" "primary" "icon" "download") }}
+{{ partial "button.html" (dict "href" .microUrl "label" .microLabel "kind" "primary" "icon" "download") }}
+{{ end }}
+{{/* The facts of the current release, from data/releases.yaml through the release partial. */}}
+{{ define "_partials/inline/downloads-release-facts.html" }}
+<dl class="stats stats--text">
+  <div><dt>Version</dt><dd>{{ .rel.version }}</dd></div>
+  <div><dt>Release date</dt><dd><time datetime="{{ time.Format "2006-01-02" .rel.date }}">{{ dateFormat "2 January 2006" .rel.date }}</time></dd></div>
+  <div><dt>Runs on</dt><dd>{{ .rel.javaVersions }}</dd></div>
+  <div><dt>Release notes</dt><dd>{{ partial "link.html" (dict "href" .rel.releaseNotes "label" "Read the release notes") }}</dd></div>
+</dl>
+{{ end }}
 {{ define "main" }}
 {{ $rel := partial "release.html" . }}
 {{ partial "page-head.html" . }}
+{{ partial "subnav.html" (dict "page" . "before" (slice (dict "id" "release-title" "label" "Current release") (dict "id" "choose" "label" "Choose a distribution"))) }}
 
-<section class="band band--warm">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="eyebrow">Version {{ $rel.version }}</p>
-      <h2>Choose a distribution</h2>
-      <p>All artifacts are served from the Payara Nexus repository. Maven and Gradle can pull the same coordinates from <code>nexus.payara.fish</code>. Runs on {{ $rel.javaVersions }}; see the <a href="{{ hugo.Data.links.supportedPlatforms }}" target="_blank" rel="noopener">supported platforms</a>.</p>
-    </div>
-    {{ partial "download-groups.html" . }}
-  </div>
-</section>
+{{/* The current release, first. Every field is in data/releases.yaml: version, date, headline, summary, and the
+     first file of the server and micro groups. The summary is cut to its first sentence, which is the
+     one or two lines this strip has room for; the full text is in the release notes. */}}
+{{ $server := index (where $rel.groups "id" "server") 0 }}
+{{ $micro := index (where $rel.groups "id" "micro") 0 }}
+{{ $serverFile := index $server.artifacts 0 }}
+{{ $microFile := index $micro.artifacts 0 }}
+{{ $date := printf `Current release, <time datetime="%s">%s</time>` (time.Format "2006-01-02" $rel.date) (dateFormat "2 January 2006" $rel.date) | safeHTML }}
+{{ $buttons := partial "inline/downloads-release.html" (dict "serverUrl" $serverFile.url "serverLabel" (printf "%s %s" $server.title (upper $serverFile.format)) "microUrl" $microFile.url "microLabel" (printf "%s %s" $micro.title (upper $microFile.format))) }}
+{{ $facts := partial "card.html" (dict "inner" (partial "inline/downloads-release-facts.html" (dict "rel" $rel))) }}
+{{ partial "section.html" (dict
+     "ground" "tint" "split" true "id" "release-title" "eyebrow" $date "title" (printf "Payara Community %s" $rel.version)
+     "intro" (slice (printf "<strong>%s</strong>" ($rel.headline | htmlEscape) | safeHTML) (printf "%s." (index (split $rel.summary ". ") 0 | strings.TrimSuffix ".")))
+     "actions" $buttons "inner" $facts) }}
 
-<section class="band">
-  <div class="wrap"><div class="prose" style="max-width:52rem">{{ .Content }}</div></div>
-</section>
+{{/* The server and micro groups stand as product cards side by side; the rest follow as tables in cards. */}}
+{{ partial "section.html" (dict "id" "choose" "eyebrow" (printf "Version %s" $rel.version) "title" "Choose a distribution"
+     "inner" (partial "download-groups.html" (dict "page" . "cards" true))) }}
+{{ partial "download-groups.html" (dict "page" . "cards" false) }}
+
+{{ $platforms := partial "link.html" (dict "href" hugo.Data.links.supportedPlatforms "label" "supported platforms") }}
+{{ partial "section.html" (dict "tight" true "intro" (printf `All artifacts are served from the Payara Nexus repository. Maven and Gradle can pull the same coordinates from <code>nexus.payara.fish</code>. Runs on %s; see the %s.` $rel.javaVersions $platforms | safeHTML)) }}
+
+{{ partial "prose.html" (dict "page" .) }}
 {{ end }}

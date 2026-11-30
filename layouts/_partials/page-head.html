@@ -1,4 +1,6 @@
-<section class="page-head">
+{{- /* The head of every inner page. It stands on the dark field in the dark scope (theme-payaraCommunityDark), so
+       its text, crumbs, label, lede and buttons take the dark values. Takes the page as its context. */ -}}
+<section class="page-head theme-payaraCommunityDark">
   <div class="wrap page-head__inner">
     {{ partial "breadcrumbs.html" . }}
     {{ with .Params.eyebrow }}<p class="eyebrow">{{ . }}</p>{{ end }}
@@ -11,7 +13,7 @@
       {{ range $i, $a := . }}
       {{ $label := replace $a.label "VERSION" (partial "release.html" .).version }}
       {{ $href := partial "site-url.html" $a.url }}
-      <a class="btn {{ if eq $i 0 }}btn--primary{{ else }}btn--on-dark{{ end }}" href="{{ $href }}" {{ partial "link-attrs.html" $a.url }}>{{ $label }}</a>
+      {{ partial "button.html" (dict "href" $href "label" $label "kind" (cond (eq $i 0) "primary" "secondary") "icon" (cond (ne (string (partial "link-attrs.html" $a.url)) "") "external" "arrow")) }}
       {{ end }}
     </div>
     {{ end }}

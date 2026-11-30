@@ -12,5 +12,4 @@
 {{- $dest := printf "%v" .Destination -}}
 {{- $external := or (hasPrefix $dest "//") (strings.Contains (index (split $dest "/") 0) ":") -}}
 {{- $href := partial "site-url.html" .Destination -}}
-<a href="{{ $href | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}
-   {{- if $external }} target="_blank" rel="noopener"{{ end }}>{{ .Text }}</a>
+{{- partial "link.html" (dict "href" ($href | safeURL) "label" .Text "kind" (cond $external "external" "plain") "title" .Title) -}}

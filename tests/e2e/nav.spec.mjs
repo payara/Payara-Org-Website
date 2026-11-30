@@ -22,9 +22,10 @@ test.describe('desktop header', () => {
     await expect(docs).toHaveAttribute('target', '_blank');
     await expect(docs).toHaveAttribute('rel', /noopener/);
     // The icon says it leaves the site, and it is the last page item in the
-    // menu. The latest-version pill sits after it and is not a destination.
+    // menu. The GitHub icon and the latest-version pill sit after it and are
+    // not pages.
     await expect(docs.locator('svg')).toHaveCount(1);
-    await expect(page.locator('.masthead__list .nav-item:not(.nav-item--version) a').last())
+    await expect(page.locator('.masthead__list .nav-item:not(.nav-item--version):not(.nav-item--github) a').last())
       .toHaveText(/Documentation/);
   });
 });
@@ -98,5 +99,69 @@ test.describe('menu coverage', () => {
       const res = await page.request.get(href);
       expect(res.status(), `menu link ${href}`).toBe(200);
     }
+  });
+});
+
+test.describe('theme switch', () => {
+  test('the button turns the page dark and back, says what a press does, and the choice holds', async ({ page, isMobile }) => {
+    await page.goto('');
+    const html = page.locator('html');
+    const button = page.locator('[data-theme-toggle]');
+    const ground = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+    // On a narrow screen the button is an item of the drawer.
+    const reach = async () => { if (isMobile) await page.locator('.nav-toggle').click(); };
+
+    await reach();
+    await expect(html).toHaveAttribute('data-theme', 'light');
+    await expect(button).toHaveAccessibleName('Switch to dark theme');
+    const light = await ground();
+
+    await button.click();
+    await expect(html).toHaveAttribute('data-theme', 'dark');
+    await expect(button).toHaveAccessibleName('Switch to light theme');
+    expect(await ground(), 'the dark theme is on').not.toBe(light);
+
+    // The next page opens in the theme that was picked, before anything is pressed.
+    await page.goto('downloads/');
+    await expect(html).toHaveAttribute('data-theme', 'dark');
+    expect(await ground()).not.toBe(light);
+
+    await reach();
+    await button.click();
+    await expect(html).toHaveAttribute('data-theme', 'light');
+    expect(await ground()).toBe(light);
+  });
+
+  test('a first visit follows the system, and a choice made with the button wins over it', async ({ page, isMobile }) => {
+    const html = page.locator('html');
+    await page.emulateMedia({ colorScheme: 'dark' });
+    await page.goto('');
+    await expect(html, 'the system asks for dark').toHaveAttribute('data-theme', 'dark');
+
+    if (isMobile) await page.locator('.nav-toggle').click();
+    await page.locator('[data-theme-toggle]').click();
+    await expect(html).toHaveAttribute('data-theme', 'light');
+
+    // The choice holds on the next page, though the system still asks for dark.
+    await page.goto('downloads/');
+    await expect(html).toHaveAttribute('data-theme', 'light');
+
+    // With no choice, the page follows the system when it changes.
+    await page.evaluate(() => localStorage.removeItem('payara-theme'));
+    await page.reload();
+    await expect(html).toHaveAttribute('data-theme', 'dark');
+    await page.emulateMedia({ colorScheme: 'light' });
+    await expect(html).toHaveAttribute('data-theme', 'light');
+  });
+
+  test('the button shows the icon of the mode it switches to', async ({ page, isMobile }) => {
+    await page.goto('');
+    if (isMobile) await page.locator('.nav-toggle').click();
+    const button = page.locator('[data-theme-toggle]');
+    await expect(button.locator('.theme-toggle__to-dark')).toBeVisible();
+    await expect(button.locator('.theme-toggle__to-light')).toBeHidden();
+    await button.click();
+    await expect(button.locator('.theme-toggle__to-light')).toBeVisible();
+    await expect(button.locator('.theme-toggle__to-dark')).toBeHidden();
   });
 });

@@ -3,12 +3,24 @@
        notes URL derived from the version. Every template that used to read
        the old data/release.yaml read, calls this instead:
 
-         {{ $rel := partial "release.html" . }} */ -}}
+         {{ $rel := partial "release.html" . }}
+
+       `groups` is data/releases.yaml's groups with one field added to each artifact: `url`, the address of the file for
+       this version (`base` plus `path` with VERSION replaced). It is worked out here once; no template builds it. */ -}}
 {{- $d := hugo.Data.releases -}}
 {{- $newest := index (sort $d.releases "sortKey" "desc") 0 -}}
+{{- $groups := slice -}}
+{{- range $d.groups -}}
+  {{- $g := . -}}
+  {{- $artifacts := slice -}}
+  {{- range .artifacts -}}
+    {{- $artifacts = $artifacts | append (dict "label" .label "note" .note "format" .format "path" .path "url" (printf "%s/%s" $d.base (replace .path "VERSION" $newest.version))) -}}
+  {{- end -}}
+  {{- $groups = $groups | append (dict "id" $g.id "title" $g.title "blurb" $g.blurb "artifacts" $artifacts) -}}
+{{- end -}}
 {{- $rel := dict
       "base" $d.base
-      "groups" $d.groups
+      "groups" $groups
       "mavenPlugin" $d.mavenPlugin
       "jakartaApi" $d.jakartaApi
       "releaseNotes" (printf hugo.Data.links.releaseNotes $newest.version)

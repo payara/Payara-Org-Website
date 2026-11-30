@@ -1,0 +1,78 @@
+# Front-end rules
+
+These rules keep the site one design. Part A comes from the original repository and still holds. Part B is new. A change that breaks a rule is not merged; if a rule is wrong, change the rule in the same change.
+
+## A. Kept from the original repository
+1. Release day is an edit to `data/releases.yaml`. No template change.
+2. Content never types a version. Use `{{< release >}}` (`date`, `java`, `docker`, `plugin`, `api`).
+3. Shared outbound URLs live in `data/links.yaml` and are used as `{{% link "key" %}}` or `hugo.Data.links.*`. An unknown key fails the build.
+4. Never write a leading slash into `relURL` or `absURL`. Content and front matter write plain paths; `site-url.html` converts them.
+5. "External" means the author wrote a scheme. Never decide it by comparing hosts. Templates call `link-attrs.html`; every external link carries `target="_blank" rel="noopener"` in the built HTML.
+6. Never compare `.RelPermalink` to a root-absolute literal. Use `.File.Path`.
+7. A page gets a table of contents at three or more content `##` headings; `toc:` front matter overrides. Layouts ask `wants-toc.html`.
+8. The edit link is rendered once, from `baseof.html`, and must name a real file under `content/`.
+9. Every page has exactly one `h1`, the masthead and the footer, and no sideways scroll at phone width. Every `##` in content appears as an `<h2>` in the built page.
+10. Fonts are self-hosted. `@font-face` URLs are relative to the stylesheet.
+11. Images Hugo resizes live in `assets/`. Only fonts and static files live in `static/`.
+12. Class names are unprefixed BEM (`block__element--modifier`). State is `aria-*` or `data-*`, not `.is-*`.
+13. Navigation lives in `hugo.toml` menus; `nav-state.html` decides highlighting.
+14. Scripts are small, deferred, fingerprinted files that nothing depends on. No third-party requests.
+15. `./test.sh` is the gate. It runs with no `hugo server` needed, at the root and under a sub-path base URL.
+
+## B. New rules
+1. **One element, one component.** Every UI element that appears more than once (section, section heading, card, button, link, icon, logo, tag, table, code block, prose, feed item) is rendered by one partial in `layouts/_partials` and styled by one CSS component. Do not write its markup or its CSS anywhere else.
+2. **Partial API.** A partial takes one `dict`. The file opens with a comment block listing every key, its default and what it outputs. Optional keys use `default` (`isset` when `false` is a valid value). Use `partialCached` only if the output depends only on the variant keys.
+3. **Shortcodes and hooks.** A shortcode is a thin Markdown wrapper that calls a partial. A render hook only changes standard Markdown output (links, tables).
+4. **Content stays free of presentation.** No HTML, `class`, `style` or SVG in Markdown. Variants come from front matter or `data/`.
+5. **Package tokens only. No invented tokens.** Colours, sizes, spaces, radii, shadows, fonts, weights, durations are design system tokens (`var(--token)`), and every `var(--x)` names a property defined in the theme files in `assets/ds`. The site declares no custom property of its own, none named like the old gap properties and no other design token, and has no gaps file. The only local properties are the mechanical ones in `LOCAL_PROPERTIES` in `tests/rules.mjs`: `--hero-ink-dot`, `--hero-ink-scan`, `--hero-ink-mark`, `--hero-ink-frame` (hero.js reads them to paint a canvas), `--resolve` (hero.js writes it), `--mark` (the mask URL of a link mark), `--page-field` (the field of the brand, read once from its token) and `--icon-*` (a data URL of a Tabler file, generated in `head-assets.html`). A value with no package token is a plain literal inside the one component rule that needs it, with a comment containing `no package token`, an entry in `NO_TOKEN_LITERALS` in `tests/rules.mjs` (file and value) and a row in Known exceptions below. No hex, `rgb()`, `hsl()`, named colour, `px`, `rem`, `em` or `ch` may appear. `0`, `%`, `fr`, `vh`, `vw`, `svh`, `dvh` and `calc(var(--token) * n)` are fine. A width inside an `@media` or `@container` condition is allowed (a condition cannot read a token).
+6. **Fonts in one place.** Font properties (`font-family`, `font-size`, `font-weight`, `line-height`, `letter-spacing`, and the `font` shorthand) are set only in `assets/css/02-type.css`, once per role. The font registration (`@font-face`) is the design system's `assets/ds/fonts.css`, outside `assets/css/`. A card title is an `h2` or an `h3` by outline and one role (h5 subtle) by design. The same element type looks the same on every page. **One font:** IBM Plex Sans Variable is the only family, for everything, code blocks, inline code, the terminal, versions and file names included. No fixed-width face, no fixed-width keyword, no token for one, no second font file. Figures that must line up use `font-variant-numeric: tabular-nums`, set in the type roles. Headings (h1 to h6, card titles, the hero headline) use `--lineheight-unitless-heading-tight` (1.1), so a heading that wraps to two or three lines is never set solid.
+7. **No page-specific CSS.** There is no CSS file or selector for one page. If a page needs a difference, add a modifier to the component and use it on every page that needs it.
+8. **No inline `style=`** and no `<style>` in templates.
+9. **Icons are Tabler.** One partial, `icon.html`, reads SVG files from `assets/icons/`. No hand-drawn SVG, no icon font, no text glyph (`→ ↗ ⋮`), no emoji as an icon. Decorative icons are `aria-hidden`; an icon-only control has an accessible name.
+10. **Buttons and links** come from `button.html` and `link.html`. No `<a class="btn">` typed by hand. An external link always shows the hidden "(opens in a new tab)" text. The words are written once, in `new-tab-note.html`, which `button.html`, `link.html`, `card.html` and the chrome partials call. A `<button>` that is not a link (the menu toggle, the pause control, the theme switch, the copy button of a code block) carries the button classes by hand, in the one partial or page that owns it (`BTN_ALLOWED` in `tests/rules.mjs`).
+11. **Dark blocks** use the design system scope `theme-payaraCommunityDark`. No `on-dark` overrides. The page head, the hero and the dark card carry the dark scope on the element and paint the field of the brand, a gradient token of the theme (see Known exceptions). The header and the footer follow the mode of the page. A dark section and a code well in one keep their dark look in both modes with a pair of elements: the outer one carries `navy` and `theme-payaraCommunityLight` (it paints the light theme's inversed surface, which `assets/ds/payaraCommunityLight.scoped.css` and its phone file give in Light and in Dark mode), the `.wrap` or `.code-block` inside carries `theme-payaraCommunityDark`. One element cannot carry both scopes and keep the light inversed value.
+12. **CSS order.** The design system theme (light, phone, the two scoped blocks, fonts), then the site's files `02-type`, `02-base`, `03-chrome`, `04-hero`, `05-components`, `06-code`, joined in `head-assets.html`. Layer order is declared once there with `@layer` (ds, type, base, chrome, hero, components). All CSS is in a layer.
+13. **No dead code.** A class with no template or content use, and a script block with no markup, is deleted in the change that removes its last use.
+14. **A new class needs a reason.** The change says why no existing component or modifier fits.
+15. **Tests move with markup.** A change that renames an asserted selector updates the test in the same change; a test is never weakened to make a change pass.
+16. **Checked by machine.** `node tests/rules.mjs` reads the sources and fails with `file:line` and the rule number for: raw colours and lengths except the listed literals, custom properties that are not in the design system, `var()` names the theme files do not define (B5), font properties outside `02-type.css` (B6), `style=` and `<style>` in `layouts/` and `content/` (B8), `class=` in Markdown (B4), raw `<svg>` and text-glyph icons (B9), a hand-written `btn` or `wrap` and `.png` or `.svg` through `<img>` (B10, B1), more than one definition of `.btn`, `.card`, `.table-card`, `.code-block` or `.section` (B1), a CSS class with no use (B13), a component partial without its comment block (B2). `tests/e2e/consistency.spec.mjs` checks in the browser that the same element type computes to the same style on every page, that only IBM Plex Sans Variable is used (every text element and every registered font), that no icon font or image icon exists, that every new-tab link says so, that no page scrolls sideways at 1440 and 390, and that none of the five main pages scrolls sideways at 390 with the root font size doubled. `node tests/rules.mjs` also fails (B6) on any other family, fixed-width keyword or font file. Both run in `./test.sh` and in `.github/workflows/hugo.yml`. The consistency test also pins the card padding and radius to their tokens.
+
+## Known exceptions
+
+Each is listed in `tests/rules.mjs` or the spec with its reason. A new exception is a change to this list.
+
+| Exception | Where | Reason |
+|---|---|---|
+| Raw `rem` in `@media` and `@container` conditions (36rem, 48rem, 64rem, 75rem) | `02-base.css`, `03-chrome.css`, `04-hero.css`, `05-components.css` | A condition cannot read a token. A gap in the design system |
+| `1px` in `.visually-hidden` | `02-base.css` | The clip pattern for screen-reader text needs exactly one pixel. No token means that |
+| `.btn` also named in a type role | `02-type.css` | Rule 6 puts every font property there. It is not a second definition |
+| `<button class="btn ...">` by hand | `masthead.html` (menu toggle), `home.html` (pause control), `theme.html` (theme switch), `copy-button.html` (copy button of a code block) | `button.html` renders links. These do something else than navigate |
+| `class="wrap"` outside `section.html` | `masthead`, `footer`, `page-head`, `edit-page`, `subnav`, `page-art`, `release-rail` | Page chrome and bands that are not sections |
+| Links written by hand with `link-attrs.html` and `new-tab-note.html` | `footer.html`, `footer-col.html`, `masthead.html`, `edit-page.html`, `release-rail.html`, `card.html` | `link.html` adds an underline and a mark. These links keep the look of their block, and the hidden words still come from one place |
+| `class="hero*"` and `.term*` CSS used by one page (the poster glyph cells too) | `04-hero.css`, `home.html` | The home hero is the one block kept as built. It appears once. Rule 7 does not apply |
+| Hero headline in the strong heading role | `02-type.css` (`.hero__title`) | Same decision. It is the one heading that is not light 400 |
+| Unused-class list: Chroma classes (`hl ln lnt lntd lntable lnlinks line chroma c ch cm c1 cs cp cpf sd ge`) and the variants a partial builds from a key (`btn--*`, `link--*`, `section--*`, `card--*`, `icon--*`, `logo--*`) and the section and prose modifiers (`section--split`, `prose--wide`) a template spells out | `tests/rules.mjs` | Hugo or a partial writes them, no template spells them out. The check reads the partial, so the list cannot go stale unnoticed |
+| No package token: text measure `54ch` | `05-components.css` (one `:where` rule for the section head, steps, footer text, hero lede, page head lede) | The package has no reading width. A gap in the design system |
+| No package token: reading measure `66ch` | `05-components.css` (one `:where` rule for prose and the paragraphs of a wide prose) | The package has no reading width. About 75 characters to a line |
+| The field of the brand read through a property of the site | `02-base.css` (`--page-field`), `05-components.css` (`:is(.page-head, .card--dark)`), `04-hero.css` (`.hero`) | The field is the token `--color-background-gradient-strong-emphasis` of the theme. The blocks that paint it carry the dark scope for their text, and inside that scope the token holds the dark value in both modes. So the root reads the token once as `--page-field`, and the blocks paint that: the gradient of the light theme on a light page, the darker one on a dark page. The property holds a token and no value of its own |
+| White logo and the icon of the theme button in dark mode | `logo.html`, `05-components.css` (`.logo[data-logo]`, `.theme-toggle`), `theme.js` | The theme switch sets `data-theme="dark"` on `<html>`; CSS shows the white twin of a logo and hides the colour one, and shows the sun in the button and hides the moon |
+| A script that is not deferred | `theme.html`, `theme.js` | It turns the theme on before first paint: the one picked with the button, else the one the system asks for. A deferred script would paint the light page first and then turn it dark. Nothing depends on it: with no script the page is light |
+| No package token: `16rem` | `05-components.css` (`.stats`) | Smallest column of the stats grid. No token is a column width |
+| No package token: `0.7em` cell width; unit-less `7 / 6` (cell height as a line height) | `04-hero.css` (`.hero__cell`), `02-type.css` (`.hero__poster`) | Geometry of the hero fish: a glyph cell. No token draws a cell. The numbers have no unit, so `rules.mjs` cannot see them; the comment in `02-type.css` names them |
+| No package token: `1ch` caret | `04-hero.css` (`.term__caret`) | One character wide |
+| Page content width is `--size-web-breakpoint-xl` (75rem) | `02-base.css` (`.wrap`), `04-hero.css` (hero columns) | The package has no content width. The breakpoint description says "not for element sizes", and if the package moves it the column moves. A gap in the design system |
+| Release rail widths are `calc(var(--size-containers-xl) * 2.5)` and `* 2` | `04-hero.css` | A multiple of a package token, allowed by rule 5. No token of their own |
+| The theme files copied into `assets/ds` | the four `payaraCommunity*.css` files and the three `*.scoped.css` files | Copies of the design system package, written by `scripts/refresh-theme.mjs` (the scoped ones are the same themes under a class). Their headers carry the version and the licence. Not edited by hand. To do: take the package in as a dependency instead |
+| Tests do not see all cards move together | `consistency.spec.mjs` | Equal is checked across pages. The reference check pins padding and radius to the tokens, nothing else |
+| Icons inlined as `data:` masks | `head-assets.html` | A mask needs a URL and `assets/icons/` is not published. Same Tabler files |
+
+## How to add a component
+
+1. Write the partial in `layouts/_partials/<name>.html`. Open it with the comment block: what it is, every key with its default, what it outputs. Take one `dict`.
+2. Add the CSS to `assets/css/05-components.css`, inside the `components` layer, under a header comment. Name it `block`, `block__element`, `block--modifier`. Say in the change why no existing component or modifier fits (rule 14).
+3. Use package tokens. A value with no token is a literal in the one rule with a `no package token` comment, an entry in `NO_TOKEN_LITERALS` and a row in Known exceptions. Font properties go in `02-type.css`, once, for the role.
+4. Use it from every place that needs it. Do not copy its markup.
+5. Add the name to `COMPONENT_PARTIALS` in `tests/rules.mjs`. If it has a one-definition selector, add that to `SINGLE_DEFINITION`. If a partial builds modifier classes from a key, add them to `PARTIAL_VARIANTS`.
+6. Add the element to `PROBES` in `tests/e2e/consistency.spec.mjs` so the same-style check covers it. Update any test that asserts a selector you renamed (rule 15).
+7. Add a row to `docs/COMPONENTS.md`.
+8. Run `./test.sh`.

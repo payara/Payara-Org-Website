@@ -1,0 +1,3 @@
+# Legal sentences used in more than one place. Print one with the partial legal.html, or in Markdown with the
+# shortcode {{% legal "trademarks" %}}.
+trademarks: "Payara and its logos are trademarks of Payara Foundation. Java is a registered trademark of Oracle and/or its affiliates. Jakarta EE and GlassFish are trademarks of the Eclipse Foundation. All other trademarks belong to their respective owners."

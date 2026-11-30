@@ -5,9 +5,7 @@
        eight page templates can forget it and the placement cannot drift
        between sections.
 
-       Four pages are skipped, because the link would be a trap: /search/ and
-       /sitemap/ are laid out entirely by their templates and their markdown
-       holds nothing but front matter, the 404 is not a page anyone arrives at
+       Two pages are skipped, because the link would be a trap: the 404 is not a page anyone arrives at
        meaning to improve, and content/_index.md is front matter only — the
        home page is built by layouts/home.html from data/.
 
@@ -25,8 +23,9 @@
 <aside class="edit-page">
   <div class="wrap">
     <p>
-      Something wrong or missing on this page?
-      <a href="{{ printf "%s/edit/%s/%s" $repo $branch $path }}" target="_blank" rel="noopener">Edit it on GitHub</a>.
+      {{- /* The sentence is one flex item: loose text and the link would be separate items, and the gap would open a
+             space before the full stop. */ -}}
+      <span>Something wrong or missing on this page? <a href="{{ printf "%s/edit/%s/%s" $repo $branch $path }}" target="_blank" rel="noopener">Edit it on GitHub{{ partial "new-tab-note.html" . }}</a>.</span>
       <span class="edit-page__path">{{ $path }}</span>
     </p>
   </div>

@@ -2,17 +2,10 @@
 <header class="masthead">
   <div class="wrap masthead__inner">
     <a class="masthead__logo" href="{{ site.Home.RelPermalink }}" aria-label="{{ .Site.Title }} — home">
-      {{ with resources.Get "img/logo/Payara_Community_White.png" }}
-        {{ with .Resize "760x webp q90" }}
-          <img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}"
-               alt="{{ site.Title }}">
-        {{ end }}
-      {{ else }}
-        <span style="color:#fff;font-weight:800">{{ site.Title }}</span>
-      {{ end }}
+      {{ partial "logo.html" (dict "name" "community" "height" "header" "alt" site.Title) }}
     </a>
 
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <button class="nav-toggle btn btn--secondary btn--small" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
 
     <nav class="masthead__nav" id="site-nav" aria-label="Main">
       <ul class="masthead__list">
@@ -25,14 +18,20 @@
             <a href="{{ .URL }}" {{ partial "link-attrs.html" .URL }}
                {{- if eq $state "page" }} aria-current="page"{{ end }}
                {{- if eq $state "section" }} data-in-section{{ end }}>{{ .Name }}
-              {{- if hasPrefix .URL "http" }}{{ partial "icon.html" "external" }}<span class="visually-hidden"> (opens in a new tab)</span>{{ end -}}
+              {{- if hasPrefix .URL "http" }}{{ partial "icon.html" "external-link" }}{{ partial "new-tab-note.html" . }}{{ end -}}
             </a>
           </li>
         {{ end }}
+        <li class="nav-item nav-item--github">
+          <a href="{{ hugo.Data.links.github }}" {{ partial "link-attrs.html" hugo.Data.links.github }}>{{ partial "icon.html" (dict "name" "brand-github" "size" "m") }}<span class="visually-hidden">Payara on GitHub</span>{{ partial "new-tab-note.html" . }}</a>
+        </li>
+        <li class="nav-item nav-item--theme">{{ partial "theme.html" (dict "part" "control") }}</li>
         <li class="nav-item nav-item--version">
-          <a href="{{ "downloads/" | relURL }}" title="Current release, {{ dateFormat "2 January 2006" $rel.date }}">
-            <span class="version-pill__label">Latest</span> {{ $rel.version }}
-          </a>
+          {{ partial "button.html" (dict
+               "href" ("downloads/" | relURL)
+               "label" (printf `Latest <span class="version-number">%s</span>` $rel.version | safeHTML)
+               "small" true
+               "title" (printf "Current release, %s" (dateFormat "2 January 2006" $rel.date))) }}
         </li>
       </ul>
     </nav>

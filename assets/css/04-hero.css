@@ -1,252 +1,272 @@
 /* --------------------------------------------------------------------------- */
-/* Hero — navy field, brand fish bleeding off the right edge                   */
+@layer hero {
+/* Home hero, a story in glyphs.           The fish drawn in glyphs on the     */
+/* dark field is wiped by a scanline into a terminal that runs two commands  */
+/* and starts the server, then the glyphs give way to the real, selectable     */
+/* session. Plays on time, not on scroll; assets/js/hero.js draws it.          */
+/*                                                                             */
+/* Two layouts. The still one (no JavaScript, reduced motion) shows the glyph  */
+/* fish beside the copy and the real terminal under it. The story layout is    */
+/* chosen by CSS before first paint (@media scripting), so nothing shifts when */
+/* the script arrives. The section carries .theme-payaraCommunityDark, so      */
+/* every token below resolves to the dark theme inside it. Every dark block    */
+/* paints its own ground: the scope sets no background of its own.             */
 /* --------------------------------------------------------------------------- */
 .hero {
+  /* Inks hero.js reads for the canvas. The light oranges are accent ink: the field's dots and the scanline. */
+  --hero-ink-dot: color-mix(in oklch, var(--color-icon-brand) 70%, transparent);
+  --hero-ink-scan: var(--color-brand-primary-default);
+  --hero-ink-mark: var(--color-text-primary);
+  --hero-ink-frame: var(--color-border-default);
   position: relative;
-  background: var(--navy);
-  color: var(--ink-invert);
-  overflow: hidden;
-  padding-block: var(--s-9) calc(var(--s-9) + 3rem);
   isolation: isolate;
+  display: grid;
+  grid-template-columns: [full-start] var(--space-page-inset-m) [content-start scene-start] minmax(0, 1fr) [scene-end content-end] var(--space-page-inset-m) [full-end];
+  grid-template-rows: [lead-start] auto [lead-end story-start] auto [story-end term-start] auto [term-end];
+  overflow: clip;
+  /* the field of the brand, as the mode of the page gives it (02-base.css) */
+  background: var(--page-field);
+  color: var(--color-text-primary);
 }
-.hero::before {
-  /* A single warm bloom behind the fish, so the artwork sits in light rather
-     than on a flat field. */
+
+/* The stage holds the glyphs. The field and its two glows are the background of the hero itself. */
+.hero__stage {
+  display: grid;
+  grid-column: full;
+  grid-row: 1 / -1;
+  grid-template-columns: subgrid;
+  grid-template-rows: subgrid;
+  pointer-events: none;
+}
+/* Tree order paints the stage under the copy: it comes first, and every other box is positioned after it. */
+.hero > :where(:not(.hero__stage)) { position: relative; }
+
+/* The glyph grid (its font is set in 02-type.css). */
+.hero__poster {
+  grid-column: scene;
+  grid-row: story;
+  place-self: center;
+  padding: var(--space-page-inset-l) 0;
+  color: var(--hero-ink-mark);
+  user-select: none;
+  /* The poster is a <pre>: the minifier keeps its leading spaces, which are the picture. */
+  background: none;
+  border-radius: 0;
+  overflow: visible;
+}
+/* One block per row: each is a small paint of its own, so the headline stays the largest paint. */
+.hero__poster > span { display: block; white-space: pre; }
+/* One glyph per cell, centred in a cell of fixed width, so a proportional face still draws a fixed grid. A wide glyph
+   (W, @) may spill a little into its neighbours, as a dense ramp does. */
+/* 0.7em is the cell width: 0.7 of the type size, so the widest glyphs (W, @, %) hardly touch. No package token (none draws a glyph cell). */
+.hero__cell { display: inline-block; inline-size: 0.7em; text-align: center; }
+.hero__glyphs { display: none; }
+
+/* Copy: eyebrow, headline, lede, then the actions and the facts. */
+.hero__lead { display: grid; grid-column: content; grid-row: lead; align-content: start; gap: var(--space-container-stack-l); padding-block: var(--space-page-inset-l) var(--space-page-inset-m); }
+.hero__eyebrow { margin-block-end: var(--space-container-inside-m); color: var(--color-text-secondary); }
+.hero__eyebrow, .hero__title { text-wrap: balance; }
+/* A long word of the headline breaks rather than widening the page at 200% text. */
+.hero__lead, .hero__copy { min-inline-size: 0; overflow-wrap: break-word; }
+.hero__title em { font-style: normal; color: var(--color-text-emphasis); }
+.hero__lede { margin-block-start: var(--space-container-stack-m); color: var(--color-text-secondary); }
+.hero__dock { display: grid; gap: var(--space-container-inside-m); }
+.hero__facts { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-container-inside-s) var(--space-container-inside-l); color: var(--color-text-secondary); }
+.hero__facts strong { color: var(--color-text-primary); }
+/* Pause and play for motion that runs longer than five seconds (WCAG 2.2.2). hero.js wires it. An icon button in the
+   lower right corner of the picture, a .btn--secondary.btn--small.btn--icon like any other.
+   It shows the icon for the state the press leads to. */
+.hero__toggle { grid-column: scene; grid-row: story; place-self: end; margin-block-end: var(--space-container-stack-m); }
+[data-motion-toggle][aria-pressed="true"] .motion-toggle__pause,
+[data-motion-toggle][aria-pressed="false"] .motion-toggle__play { display: none; }
+
+/* The session: a plain block, no title bar, no window dots. */
+.hero__scene { display: grid; grid-column: scene; grid-row: term; align-content: center; padding-block-end: var(--space-page-inset-xl); }
+.term { margin: 0; }
+.term__screen {
+  padding: var(--space-container-inset-s);
+  border: var(--borderwidth-decorative-m) solid var(--hero-ink-frame);
+  border-radius: 0;
+  background: var(--color-background-default);
+  color: var(--color-text-primary);
+  /* Lines wrap at the last column, mid-word, as a terminal wraps them; each stays one line of text. */
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+.term__out { color: var(--color-text-secondary); }
+/* Marks output the real run did not capture. Left out of a copy, so a pasted session runs. */
+.term__gap { color: var(--color-text-tertiary); user-select: none; }
+/* The prompt is not part of the command: a triple-click copies the command alone. */
+.term__ps1 { color: var(--color-text-emphasis); user-select: none; }
+/* A steady block cursor. It takes no width, so it never reflows the line. Its 1ch is one character wide: no package token. */
+.term__caret { position: relative; }
+.term__caret::after {
   content: "";
   position: absolute;
-  inset: -20% -10% auto auto;
-  width: 60rem;
-  height: 60rem;
-  background: radial-gradient(circle at 60% 40%,
-    rgba(244, 134, 34, 0.24) 0%,
-    rgba(196, 75, 14, 0.1) 38%,
-    transparent 68%);
-  z-index: -2;
-  pointer-events: none;
-}
-/* The mark as a watermark, not an illustration: it identifies the page without
-   competing with the headline for the first read. */
-.hero__art {
-  position: absolute;
-  right: -3rem;
-  top: 50%;
-  translate: 0 -50%;
-  width: min(46rem, 52%);
-  z-index: -1;
-  opacity: 0.16;
-  pointer-events: none;
-  animation: hero-drift 1.2s var(--ease) both;
-}
-@keyframes hero-drift {
-  from { opacity: 0; transform: translate(3rem, 0) scale(1.04); }
-  to   { opacity: 0.16; transform: none; }
-}
-.hero__inner { position: relative; max-width: 44rem; }
-
-.hero h1 { font-size: var(--t-hero); color: var(--white); }
-.hero h1 em {
-  font-style: normal;
-  color: var(--o-300);
-}
-.hero__lede {
-  font-size: var(--t-md);
-  color: var(--ink-invert-muted);
-  margin-top: var(--s-5);
-  max-width: 34rem;
-}
-.hero .btn-row { margin-top: var(--s-6); }
-
-.hero__meta {
-  margin-top: var(--s-6);
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--s-2) var(--s-5);
-  font-family: var(--font-mono);
-  font-size: var(--t-xs);
-  letter-spacing: 0.04em;
-  color: var(--ink-invert-faint);
-}
-.hero__meta strong { color: var(--o-200); font-weight: 600; }
-
-@media (max-width: 56rem) {
-  .hero { padding-block: var(--s-7) calc(var(--s-8) + 3rem); }
-  .hero__art { width: 26rem; right: -7rem; top: auto; bottom: -2rem; translate: none; opacity: 0.1; }
-  .hero__inner { max-width: none; }
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 1ch;
+  background: var(--color-brand-primary-pressed);
 }
 
-/* Page hero for the inner pages — same family, a quarter of the volume */
-.page-head {
-  background: var(--navy);
-  color: var(--ink-invert);
-  padding-block: var(--s-8) var(--s-8);
-  position: relative;
-  overflow: hidden;
+.hero__track { display: none; pointer-events: none; }
+
+/* A phone: no picture and no session, they take more of the screen than they earn. The copy, the actions and the facts
+   stand centred. hero.js plays nothing below this width (REDUCE_QUERY). */
+@media (width < 48rem) {
+  .hero__stage, .hero__scene { display: none; }
+  .hero__lead { justify-items: center; text-align: center; padding-block-end: var(--space-page-inset-l); }
+  .hero__dock { justify-items: center; }
+  .hero__lead .btn-row, .hero__facts { justify-content: center; }
 }
-.page-head::after {
-  content: "";
-  position: absolute;
-  right: -4rem; top: -8rem;
-  width: 26rem; height: 26rem;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(244, 134, 34, 0.2), transparent 65%);
-  pointer-events: none;
+
+@media (width >= 48rem) {
+  .term__screen { padding: var(--space-container-inset-m); }
 }
-.page-head__inner { position: relative; max-width: 44rem; }
-.page-head h1 { color: var(--white); }
-.page-head p {
-  font-size: var(--t-md);
-  color: var(--ink-invert-muted);
-  margin-top: var(--s-4);
-  max-width: 38rem;
+/* Two columns once the copy and a session of about 65 columns fit side by side. The copy takes five of twelve
+   columns, the scene the other seven, and a gutter keeps the session clear of the lede. */
+@media (width >= 75rem) {
+  .hero {
+    grid-template-columns:
+      [full-start] minmax(var(--space-page-inset-m), 1fr)
+      [content-start] repeat(5, minmax(0, calc((var(--size-web-breakpoint-xl) - var(--space-page-inset-m) * 2) / 12)))
+      [scene-start] repeat(7, minmax(0, calc((var(--size-web-breakpoint-xl) - var(--space-page-inset-m) * 2) / 12)))
+      [scene-end content-end] minmax(var(--space-page-inset-m), 1fr) [full-end];
+    grid-template-rows: [lead-start story-start] auto [lead-end story-end term-start] auto [term-end];
+  }
+  .hero__lead { grid-column: content-start / scene-start; padding-block: var(--space-page-inset-xl); }
+  /* The eyebrow and the headline may run half the gutter further. */
+  .hero__copy { margin-inline-end: calc(var(--space-page-inside-m) * -1); }
+  .hero__poster, .hero__scene { margin-inline-start: var(--space-page-inside-l); }
 }
-.page-head .btn-row { margin-top: var(--s-6); }
+
+/* The story. CSS decides it before first paint, so the layout never shifts when hero.js arrives. The track gives the
+   height; the stage and the scene stick to the top of the viewport while it passes. Below 48rem (a phone) there is
+   no story: the picture stands still, as under reduced motion. hero.js holds the same width in REDUCE_QUERY. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (width >= 48rem) {
+  .hero__track { display: block; grid-column: full; grid-row: story; height: 100svh; /* one viewport height: the story plays on time, so the hero does not pin for extra scroll */ }
+  .hero__stage, .hero__scene { position: sticky; inset-block-start: 0; align-self: start; height: 100svh; grid-row: story; }
+  .hero__stage { grid-template-rows: 100%; }
+  .hero__poster { grid-row: 1; padding: 0; }
+  .hero__glyphs { display: block; position: absolute; inset: 0; grid-column: full; width: 100%; height: 100%; }
+  /* hero.js draws the poster's own glyphs on its first frame, then hides the text. */
+  .hero__stage[data-live] .hero__poster { visibility: hidden; }
+  .hero__scene { padding: 0; }
+  /* --resolve runs from 0 to 1 at the end of the story: the drawn session gives way to the real one. */
+  .term { opacity: var(--resolve, 0); }
+  [data-type] { opacity: calc(1 - var(--resolve, 0)); }
+}
+/* In a tall single column the scene hangs from the top of the stage, so the fish shows under the copy. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (width >= 48rem) and (orientation: portrait) {
+  .hero__poster { align-self: start; padding-block-start: var(--space-page-inset-l); }
+  .hero__scene { align-content: start; padding-block-start: var(--space-page-inset-l); }
+}
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (width >= 75rem) {
+  .hero__lead { position: sticky; inset-block-start: 0; align-self: start; height: 100svh; align-content: center; grid-row: story; }
+  .hero__poster { align-self: center; padding: 0; }
+  .hero__scene { align-content: center; padding: 0; }
+  /* The field fades in from the copy's side, so no hard edge of glyphs runs beside the text. */
+  .hero__glyphs {
+    grid-column: scene-start / full-end;
+    inset-inline-start: var(--space-page-inside-m);
+    width: calc(100% - var(--space-page-inside-m));
+    mask-image: linear-gradient(to right, transparent, var(--hero-ink-mark) var(--space-page-inside-m));
+  }
+}
 
 /* --------------------------------------------------------------------------- */
-/* Signature: the release rail                                                 */
-/* Payara Community version numbers are dates — 7.2026.8 is the eighth month   */
-/* of 2026 — so the release history is drawn as a ruler, newest on the right.  */
+/* The release train. Payara Community version numbers are dates: 7.2026.8 is  */
+/* the eighth month of 2026. The history is a ruler, newest first, as a table   */
+/* of what each release held. Every label, note and version is in the one face. */
+/* No shadow, no overlap with the hero.                                        */
 /* --------------------------------------------------------------------------- */
-.rail {
-  margin-top: -3rem;
-  position: relative;
-  z-index: 2;
-}
-.rail__card {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-lift);
-  padding: var(--s-5) var(--s-5) var(--s-4);
-  overflow: hidden;
-}
+.rail { padding-block: var(--space-page-inset-xl); }
+@media (width < 48rem) { .rail { padding-block: var(--space-page-inset-l); } }
 .rail__label {
-  font-family: var(--font-mono);
-  font-size: var(--t-xs);
-  text-transform: uppercase;
-  letter-spacing: 0.13em;
-  color: var(--ink-faint);
   display: flex;
   flex-wrap: wrap;
-  gap: var(--s-2) var(--s-4);
+  gap: var(--space-container-inside-xs) var(--space-container-inside-m);
   align-items: baseline;
-  justify-content: space-between;
-  margin-bottom: var(--s-4);
+  margin-bottom: var(--space-container-inside-m);
+  color: var(--color-text-secondary);
 }
-.rail__label span { color: var(--accent-text); font-weight: 600; }
+.rail__label span { color: var(--color-text-emphasis); }
 
 .rail__track {
+  /* The track runs out to the window's edges, not to the page column, so a stop that does not fit shows its left part
+     up to the edge of the screen. The padding keeps the first stop on the column. The right edge fades out: a hint
+     that the row scrolls. The scroll position snaps to a stop (proximity, so a drag still lands anywhere). */
+  margin-inline: calc(var(--space-page-inset-m) * -1);
+  padding-inline: var(--space-page-inset-m);
+  scroll-padding-inline: var(--space-page-inset-m);
+  scroll-snap-type: x proximity;
+  mask-image: linear-gradient(to right, var(--color-background-default) calc(100% - var(--space-page-inset-m)), transparent);
+  /* Contains the hidden words of a link inside it: an absolute box would otherwise widen the page. */
+  position: relative;
   display: flex;
   align-items: stretch;
-  /* Both axes stated. `overflow-x: auto` alone makes the other axis compute to
-     auto as well, which drew a vertical scrollbar on a box that never needed
-     one; the extra padding keeps the horizontal bar off the last line of a
-     note. */
   overflow-x: auto;
   overflow-y: hidden;
   scrollbar-width: thin;
-  padding-bottom: 2px;
-  border-bottom: 2px solid var(--line-firm);
 }
 .rail__stop {
-  flex: 1 0 8.5rem;
-  padding: 0 var(--s-3) var(--s-4);
-  border-left: 1px solid var(--line);
-  text-decoration: none;
-  color: var(--ink-muted);
-  position: relative;
-  transition: color 0.15s var(--ease);
+  flex: 1 0 calc(var(--size-containers-xl) * 2.5);
+  display: block;
+  padding: var(--space-container-inset-s);
+  border-top: var(--borderwidth-decorative-s) solid var(--color-border-subtlest);
+  border-left: var(--borderwidth-decorative-s) solid var(--color-border-subtlest);
+  color: var(--color-text-primary);
+  text-decoration: var(--textdecoration-default);
 }
+.rail__stop { scroll-snap-align: start; }
 .rail__stop:first-child { border-left: 0; padding-left: 0; }
-.rail__stop::after {
-  /* the tick on the ruler */
-  content: "";
-  position: absolute;
-  left: 0; bottom: -2px;
-  width: 100%;
-  height: 2px;
-  background: transparent;
-  transition: background-color 0.15s var(--ease);
+/* The current stop carries the heavy brand line. Its padding gives back the difference, so its text stays on the line of the others. */
+.rail__stop--now { border-top: var(--borderwidth-decorative-l) solid var(--color-border-brand); padding-block-start: calc(var(--space-container-inset-s) - var(--borderwidth-decorative-l) + var(--borderwidth-decorative-s)); }
+@media (hover: hover) {
+  .rail__stop:hover { color: var(--color-text-primary); }
+  .rail__stop:hover .rail__version { text-decoration: var(--textdecoration-emphasis); }
 }
-.rail__stop:hover { color: var(--o-900); }
-.rail__stop:hover::after { background: var(--o-300); }
-
-.rail__month {
-  display: block;
-  font-family: var(--font-mono);
-  font-size: var(--t-xs);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--ink-faint);
-}
-.rail__version {
-  display: block;
-  font-family: var(--font-mono);
-  font-size: var(--t-lg);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  color: var(--ink);
-  margin-top: var(--s-1);
-}
-.rail__note {
-  display: block;
-  font-size: var(--t-xs);
-  line-height: 1.45;
-  margin-top: var(--s-2);
-  color: var(--ink-faint);
-}
-.rail__stop--now { flex-basis: 12rem; }
-.rail__stop--now .rail__version { color: var(--o-800); font-size: var(--t-xl); }
-.rail__stop--now .rail__month { color: var(--accent-text); font-weight: 600; }
-.rail__stop--now::after { background: var(--o-600); height: 4px; bottom: -3px; }
-.rail__stop--now .rail__note { color: var(--ink-muted); }
+.rail__month { display: block; color: var(--color-text-secondary); }
+.rail__version { display: block; margin-top: var(--space-container-inside-xs); }
+.rail__note { display: block; margin-top: var(--space-container-inside-s); color: var(--color-text-secondary); }
+.rail__stop--now .rail__month { color: var(--color-text-emphasis); }
 
 .rail__tail {
-  flex: 0 0 10.5rem;
+  flex: 0 0 calc(var(--size-containers-xl) * 2);
   display: grid;
   place-items: end start;
-  padding: 0 0 var(--s-4) var(--s-3);
-  border-left: 1px solid var(--line);
-  font-family: var(--font-mono);
-  font-size: var(--t-xs);
-  color: var(--ink-faint);
-  letter-spacing: 0.05em;
-  text-decoration: none;
+  padding: var(--space-container-inset-s);
+  border-top: var(--borderwidth-decorative-s) solid var(--color-border-subtlest);
+  border-left: var(--borderwidth-decorative-s) solid var(--color-border-subtlest);
 }
-.rail__tail:hover { color: var(--o-900); text-decoration: underline; }
-
-/* The hero and the page heads are dark grounds without carrying .band--dark,
-   so they need the dark-ground eyebrow colour explicitly. The brand guidelines
-   set this pair: Orange 900 on light, Orange 100 on dark. */
-.hero .eyebrow,
-.page-head .eyebrow { color: var(--accent-text-dark); }
+/* "all 13 releases" stays on one line. */
+.rail__tail .link { white-space: nowrap; }
 
 /* --------------------------------------------------------------------------- */
-/* Breadcrumbs                                                                 */
-/* Above the eyebrow, and quieter than it: the eyebrow says what kind of thing  */
-/* the page is, the trail says where it sits. Different jobs, so they read as   */
-/* two lines rather than one repeated label.                                   */
+/* The page head of every inner page: breadcrumbs, one optional label, the h1, */
+/* one lede, the buttons. On the dark field with its two glows (the rule is in */
+/* 05-components.css), in the dark scope (page-head.html adds                  */
+/* theme-payaraCommunityDark), so every token below is a dark value. Roles are */
+/* in 02-type.css.                                                             */
 /* --------------------------------------------------------------------------- */
-.crumbs { margin-bottom: var(--s-4); }
-.crumbs ol {
-  list-style: none;
-  padding: 0;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.15rem 0.5rem;
-  font-size: var(--t-xs);
-  line-height: 1.5;
+.page-head {
+  padding-block: var(--space-page-inset-l);
+  border-block-end: 0;
+  color: var(--color-text-primary);
 }
-.crumbs li { display: flex; align-items: center; gap: 0.5rem; }
-.crumbs li + li::before {
-  content: "/";
-  color: #59648a;
-  font-weight: 400;
+/* minmax(0, 1fr) and the wrap rule: a long word at 200% text must break, not widen the page. */
+.page-head__inner { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-container-inside-m); overflow-wrap: break-word; }
+.page-head h1 + p { color: var(--color-text-primary); }
+.page-head .btn-row { margin-block-start: var(--space-container-stack-m); }
+
+/* The label over a heading, in the page head and in every section head: one colour. */
+.eyebrow { color: var(--color-text-secondary); }
+
+.crumbs { margin-block-end: var(--space-container-inside-s); }
+.crumbs ol { display: flex; flex-wrap: wrap; gap: var(--space-container-inside-xs) var(--space-container-inside-s); color: var(--color-text-secondary); }
+.crumbs li { display: flex; gap: var(--space-container-inside-s); }
+/* The empty alternative text keeps the separator out of the accessibility tree. */
+.crumbs li + li::before { content: "/" / ""; color: var(--color-text-tertiary); }
+.crumbs a { color: var(--color-text-secondary); }
+.crumbs [aria-current] { color: var(--color-text-primary); }
 }
-.crumbs a {
-  color: var(--ink-invert-faint);
-  text-decoration: none;
-  border-radius: 3px;
-}
-.crumbs a:hover { color: var(--o-200); text-decoration: underline; }
-.crumbs [aria-current] { color: var(--ink-invert-muted); }

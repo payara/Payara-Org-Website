@@ -88,6 +88,21 @@ changed and starts a site build. To run it by hand: `jbang scripts/GetFoojayPost
 | `data/links.yaml` | Shared outbound links, and the GitHub Discussions switch |
 | `data/redirects.yaml` | Where every page of the old 26-page site now goes (see Redirects) |
 | `data/foojay.json` | The Foojay articles on `/blog`, maintained by `scripts/GetFoojayPosts.java` |
+| `data/runtimes.yaml` | The two runtime cards: Runtimes page, Home "Server or Micro?", and the `id` that picks each logo |
+| `data/community.yaml` | The four Community tiles on Home (each points at a key of `data/links.yaml`) |
+| `data/compare.yaml` | The two columns "Community for building. Azul Payara for running." on Home |
+| `data/home.yaml` | The label, heading and intro line of each Home section below the hero |
+
+### Page data files added with the components
+
+Each file explains its own fields in the comment at its top. In short:
+
+- `data/runtimes.yaml` is a list of `id` (server or micro, also the card's anchor), `title`, `kicker` (the card's heading), `overview`, `points` (the card on the Runtimes page), `home` (the wording of the shorter card on Home: `overview` and `points`), `docs` (a key of `data/docs.yaml`) and `download` (a group of `data/releases.yaml`).
+- `data/community.yaml` is a list of `link` (a key of `data/links.yaml`), `icon` (a file of `assets/icons/`), `title` and `text`.
+- `data/compare.yaml` is a list of two columns: `tag`, `title`, `accent` or `dark` (which of the two card kinds), `points`, `actions` (buttons, with a site `path` or a `link` key) and `more`.
+- `data/home.yaml` holds `eyebrow`, `title` and `intro` for `runtimes`, `start`, `docs`, `community`, `compare` and `news`.
+
+URLs still live only in `data/links.yaml`. The address of a release file is worked out once, in `layouts/_partials/release.html`, as `url` on each artifact.
 
 Navigation is in `hugo.toml` under `[menus]` — `main` for the header, and
 `footer_product` / `footer_learn` / `footer_community` for the footer columns.
@@ -126,7 +141,7 @@ contents is rendered.
 
 | Key | Effect |
 | --- | --- |
-| `eyebrow` | Small mono label above the page title |
+| `eyebrow` | Small label above the page title |
 | `lede` | Intro paragraph in the dark page head |
 | `toc` | Overrides the automatic table of contents in either direction |
 | `actions` | List of `{label, url}` — buttons in the page head |
@@ -143,31 +158,51 @@ release — front matter cannot run shortcodes.
 | `{{< release >}}` | Current version, or a named field (see above) |
 | `{{% link "key" %}}` | A URL from `data/links.yaml`, so prose never carries a typed shared link |
 
+## Front-end rules and components
+
+The front end is one design built from a small set of components. Read [docs/FRONTEND-RULES.md](docs/FRONTEND-RULES.md)
+before you change a template or a stylesheet: it holds the rules, the known exceptions and the checklist for adding a
+component. [docs/COMPONENTS.md](docs/COMPONENTS.md) lists every partial and CSS component with its keys and an example.
+`node tests/rules.mjs` checks the rules in a second and is part of `./test.sh`.
+
+### Updating the theme
+
+The colours, sizes and type roles are the design system's `payaraCommunityLight` and `payaraCommunityDark` themes. The
+site keeps copies of the built theme files in `assets/ds/`, so a build needs no access to the design system package.
+Nobody edits those files by hand. After a release of the package, unpack it and run
+`node scripts/refresh-theme.mjs <folder of the unpacked package>`: it rewrites the seven theme files, and their headers
+carry the version and the licence. Then run `./test.sh`.
+
+To do: take the design system in as a package (a dependency the build installs) instead of copies. The repository
+holds the theme files only, never the package itself.
+
 ## Validation
 
-`./test.sh` is the gate, and it is what CI runs before the deploy replaces the
-live site.
+`./test.sh` is the gate. Run it before a push. CI runs the build, the link checks and the browser checks before the
+deploy replaces the live site; it does not run `tests/rules.mjs` yet.
 
 ```bash
-./test.sh            # clean build, links, browser checks
+./test.sh            # rules, clean build, links, browser checks
 ./test.sh --fast     # same, minus the network half of the links check
 ```
 
-Three layers, in increasing cost:
+First, `tests/rules.mjs` checks the front-end rules of [docs/FRONTEND-RULES.md](docs/FRONTEND-RULES.md) from the
+sources, with no build: no raw colour or length (except the literals listed in `tests/rules.mjs`), no custom property that is not in the design system (and none named like the old gap ones), every `var(--x)` defined in `assets/ds`, no `style=`, font properties only in
+`02-type.css`, no raw `<svg>`, no hand-written button, one definition per component, no CSS without a use, a comment
+block on every component partial. It prints `file:line` and the rule number.
 
-1. **A clean build**, and it refuses to start while a `hugo server` is running.
-   That is not fussiness: `hugo server` keeps **rewriting `public/`** with its
-   own livereload-injected copies — all 27 pages, within seconds of starting —
-   so a gate run with a dev server open races it and grades the server's output.
-   It cost an hour once: a page came out with a half-rendered shortcode and a
-   whole section missing, and the shortcode was fine. `tests/links.mjs` fails on
-   any page carrying a livereload script, whatever the cause.
+Then three layers, in increasing cost:
+
+1. **A clean build** into `.gate/`, not `public/`, so the gate and a running `hugo server` cannot overwrite each
+   other's output.
 2. **`tests/links.mjs`.** Every internal link resolves to a file that exists,
    and every external link carries `target`/`rel` in the HTML rather than only
    after `nav.js` runs. `--remote` also asks whether the URLs promised by
    `data/` actually answer.
 3. **`tests/e2e/`** — Playwright over the built output, at 1440×900 and on a
    phone viewport. See [tests/e2e/README.md](tests/e2e/README.md).
+   `consistency.spec.mjs` checks that the same element (heading, card, button, link, table, code block) computes to
+   the same style on every page, that only IBM Plex Sans Variable is used, that no page scrolls sideways at 390px with the root font size doubled, and that every new-tab link says so.
 4. **The same checks again, against a build served from a subdirectory.** This
    is not paranoia — a whole class of bug is invisible at the root. `relURL`
    treats a **leading slash** as "already absolute" and returns the path
@@ -287,33 +322,29 @@ and a short label ("Runtimes") without the two fighting.
 
 ## Design
 
-Taken from the Azul brand guidelines (slides 14–18 for typography, 32 and 37
-for the Payara Community colour ramp). Tokens live in
-`assets/css/01-tokens.css` and nothing outside that file states a colour.
+Every colour, size, space, radius, shadow, type role and duration is a token of the design system's
+`payaraCommunityLight` theme, with `payaraCommunityDark` for the dark mode and for the blocks that stand on a dark
+field. The theme files are in `assets/ds/` (see Updating the theme), and no stylesheet of the site states a colour or a
+length of its own. `docs/FRONTEND-RULES.md` lists the few values that have no token.
 
-Two rules from the guidelines are baked in and should not be worked around:
+The header carries a button that switches between the light and the dark theme (`layouts/_partials/theme.html`,
+`assets/js/theme.js`). A first visit follows the system setting, and a choice made with the button is remembered.
 
-- **Contrast pairs.** Orange 900 (`#7C1F09`) for orange text on light grounds,
-  Orange 100 (`#FFE7CC`) on dark. The mid-ramp oranges are for graphics and
-  large numerals, not body text.
-- **Logo on dark.** The coloured fish loses contrast against a dark ground, so
-  navy sections use the `_White` logo variants. The hero watermark uses
-  `Payara_Community_Icon_White.png` for this reason.
-
-Azul purple (`#925CFF`) is marked "necessary use only" in the guidelines, so it
-appears exactly once: the "Stewarded by Azul" pill in the footer.
+The logo is the colour lockup on a light page and the white one on a dark page or a dark block
+(`layouts/_partials/logo.html`).
 
 ### Type
 
-The brand face is **Avenir Next LT Pro**, which is licensed and cannot be
-served publicly. The stack in `--font-sans` names it first and falls back to
-**Mulish**, self-hosted in `static/fonts/`, which is a close match. If Azul
-licenses the webfont, drop the woff2 files into `static/fonts/`, add the
-matching `@font-face` blocks to `assets/css/00-fonts.css`, and every heading
-picks it up with no other change.
+The site uses one font for everything: **IBM Plex Sans Variable**, the design system's face, self-hosted in
+`static/fonts/` (one latin file) and registered in `assets/ds/fonts.css`. There is no fixed-width face: code blocks,
+inline code, the terminal in the hero, version numbers, file names and commands are all Plex. Where figures must line up
+(versions, file names, stats, tables) the body type role sets `font-variant-numeric: tabular-nums` in
+`assets/css/02-type.css`, and everything inherits it. `node tests/rules.mjs` fails on any other family, on a fixed-width
+keyword and on a second font file.
 
-**JetBrains Mono** carries version numbers, file names, commands and the
-structural labels — the material a developer reads as data rather than prose.
+The hero's glyph fish needs a fixed grid, which a proportional face does not give. The poster draws each glyph in a cell
+of one fixed width (`.hero__cell`, a literal 0.7em with a "no package token" comment), and `assets/js/hero.js` draws each glyph at its
+grid position on the canvas.
 
 ### The release rail
 
@@ -330,8 +361,11 @@ copied verbatim, so a 2240px JPEG dropped there is served whole into a 200px
 thumbnail slot. `assets/` gets the image pipeline: exact sizes, WebP where it
 helps, and content-hashed filenames.
 
-- `assets/img/logo/` — the logo set, resized per use. Originals stay in
-  `input/logo/`.
+- `assets/icons/` — the Tabler outline icons the site draws (MIT, Copyright (c) 2020-2026 Paweł Kuna; the licence text is in `assets/icons/LICENSE`). `layouts/_partials/icon.html` inlines them.
+- `assets/img/logo/` — the official logo set. The favicon is made from it.
+- `assets/img/logo-preview/` — the six lockups the pages show, resized per use (see the README in that folder).
+- `assets/ds/` — the theme files of the design system and the font registration (see Updating the theme).
+- `assets/hero/` — the fish of the home hero, drawn as text.
 - `assets/artwork/` — the campaign and page artwork. **Drop new artwork here.**
 - `static/fonts/` — the woff2 files, which are served as-is and correctly so.
 
@@ -379,13 +413,13 @@ not accept WebP.
 - One concatenated, minified, fingerprinted stylesheet; no external CSS or JS.
 - Self-hosted fonts — no third-party font request, so no GDPR question.
 - Icons are inline SVG; there is no icon font.
-- JavaScript is two small files, all optional: `nav.js` (mobile menu,
-  external-link pass) and `toc.js` (marks the
-  section you are reading in the table of contents, loaded only on pages that
-  render one). Nothing else on the site depends on either.
+- JavaScript is four small files, all optional: `nav.js` (mobile menu, a safety net for external links, the copy
+  button of a code block), `toc.js` (marks the section you are reading in the row of in-page links, loaded only on
+  pages that render one), `theme.js` (the light and dark switch) and `hero.js` (the story of the home hero, loaded
+  only there). No page needs any of them to be read.
 - External links open in a new tab with `rel="noopener"` — handled for prose by
   the render hook in `layouts/_markup/render-link.html` and for
-  template-authored links by `nav.js`.
+  template-authored links by `layouts/_partials/link-attrs.html`.
 - Skip link, visible focus rings, and `prefers-reduced-motion` respected.
 
 ## Still to verify before this goes public

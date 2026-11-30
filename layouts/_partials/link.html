@@ -1,0 +1,22 @@
+{{- /* A text link. The one place a link with a mark is written; Markdown links come through it from the link render hook.
+
+       Takes a dict:
+
+         href   (required)  the address
+         label  (required)  the text (HTML from Markdown is passed through as it is)
+         kind   (plain)     plain: an underlined link
+                            arrow: a call to action with an arrow after it (drawn by CSS from the Tabler arrow-right file)
+                            external: a mark after it that says it opens in a new tab (Tabler external-link)
+         title  (none)      a title attribute
+
+       An address with a scheme opens in a new tab whatever the kind: link-attrs.html adds target and rel, and the
+       hidden words "(opens in a new tab)" follow the label. Such a link is `external` unless the caller asked for
+       `arrow`, so the mark and the words always go together. */ -}}
+{{- $kind := .kind | default "plain" -}}
+{{- $attrs := partial "link-attrs.html" .href -}}
+{{- $external := ne (string $attrs) "" -}}
+{{- if and $external (eq $kind "plain") }}{{ $kind = "external" }}{{ end -}}
+<a class="link{{ if ne $kind "plain" }} link--{{ $kind }}{{ end }}" href="{{ .href }}" {{ $attrs }}
+  {{- with .title }} title="{{ . }}"{{ end }}>{{ .label }}
+  {{- if $external }}{{ partial "new-tab-note.html" . }}{{ end -}}
+</a>{{- "" -}}

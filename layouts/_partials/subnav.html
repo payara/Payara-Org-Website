@@ -1,0 +1,31 @@
+{{- /* The row of in-page links under a page head (.subnav). It stays under the header while the page scrolls, and
+       toc.js marks the section being read (it is also a .toc).
+
+       Takes a dict:
+
+         page    (required)  the page. Its own h2 headings fill the middle of the row (.Fragments.Headings, which wraps
+                             them in one untitled entry when the content starts below an h1), so the row never names a
+                             section that is not there
+         before  (none)      a list of dicts with `id` and `label`, for sections the template draws, ahead of the headings
+         after   (none)      the same, after them
+         only    (false)     true leaves the page's headings out (the blog names years instead)
+
+       Renders nothing for fewer than two entries. Tells baseof, through .Store, to load toc.js. A text page asks
+       wants-toc.html first. */ -}}
+{{- $items := .before | default slice -}}
+{{- if not .only -}}
+  {{- range .page.Fragments.Headings -}}
+    {{- if .Title -}}
+      {{- $items = $items | append (dict "id" .ID "label" .Title) -}}
+    {{- else -}}
+      {{- range .Headings }}{{ $items = $items | append (dict "id" .ID "label" .Title) }}{{ end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $items = $items | append (.after | default slice) -}}
+{{- if ge (len $items) 2 -}}
+{{- .page.Store.Set "subnav" true -}}
+<nav class="subnav toc" aria-label="On this page"><div class="wrap"><ul>
+{{- range $items }}<li><a href="#{{ .id }}">{{ .label }}</a></li>{{ end -}}
+</ul></div></nav>
+{{- end -}}

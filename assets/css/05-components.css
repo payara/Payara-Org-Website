@@ -1,441 +1,480 @@
 /* --------------------------------------------------------------------------- */
-/* Cards                                                                       */
+/* Components. Every value is a design system token. The few that have no       */
+/* token are plain literals with a "no package token" comment (rules.mjs lists  */
+/* them). Type roles are in 02-type.css, not here.                             */
+/*                                                                             */
+/* Order: icon, logo, button, link, then the page blocks (section, card, tag,  */
+/* list, steps, stats), then text (prose, table card, code block), then the    */
+/* downloads file row, the row of in-page links, artwork and the edit strip. A */
+/* rule that has to beat another rule of this layer comes after it: equal      */
+/* selectors are decided by order, not by layer.                               */
+/* --------------------------------------------------------------------------- */
+@layer components {
+
+/* --------------------------------------------------------------------------- */
+/* Icon: a Tabler SVG drawn inline by partials/icon.html, sized by a token.    */
+/* --------------------------------------------------------------------------- */
+.icon { display: inline-block; flex: none; vertical-align: baseline; inline-size: var(--size-icon-m); block-size: var(--size-icon-m); }
+.icon--s { inline-size: var(--size-icon-s); block-size: var(--size-icon-s); }
+.icon--xl { inline-size: var(--size-icon-xl); block-size: var(--size-icon-xl); }
+
+/* The one mask rule: an arrow or an external mark drawn from the same Tabler files, as a pseudo-element, in the
+   colour of the text. --icon-arrow-right and --icon-external-link are generated from assets/icons/ by
+   partials/head-assets.html. */
+:is(.link--arrow, .link--external)::after {
+  content: "";
+  display: inline-block;
+  flex: none;
+  inline-size: var(--size-icon-s);
+  block-size: var(--size-icon-s);
+  vertical-align: middle;
+  background: currentColor;
+  mask: var(--mark) center / contain no-repeat;
+}
+.link--arrow::after { --mark: var(--icon-arrow-right); margin-inline-start: var(--space-container-inside-xs); }
+.link--external::after { --mark: var(--icon-external-link); margin-inline-start: var(--space-container-inside-xs); }
+
+/* --------------------------------------------------------------------------- */
+/* Logo: one image of the lockup, at a height from a gap token.                */
+/* --------------------------------------------------------------------------- */
+.logo { inline-size: auto; max-inline-size: 100%; object-fit: contain; object-position: left center; }
+.logo--header { block-size: var(--size-containers-s); }
+.logo--product { block-size: var(--size-containers-s); justify-self: start; }
+.logo--footer { block-size: var(--size-containers-m); }
+/* The white twin of a colour lockup (logo.html) is hidden, and so out of the accessibility tree. In dark mode
+   (data-theme="dark" on <html>, set by the theme switch of the header) it replaces the colour one. */
+.logo[data-logo="white"] { display: none; }
+:root[data-theme="dark"] .logo[data-logo="color"] { display: none; }
+:root[data-theme="dark"] .logo[data-logo="white"] { display: revert; }
+
+/* --------------------------------------------------------------------------- */
+/* Button: primary and secondary,                                              */
+/* medium and small. The label is the interactive-medium role at both sizes.   */
+/* A button shows an icon only through partials/button.html.                   */
+/* --------------------------------------------------------------------------- */
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-selectable-inside-m);
+  /* A height, not a fixed one: a label that wraps at 200% text grows the button instead of spilling out of it. */
+  min-block-size: var(--size-selectable-m);
+  max-inline-size: 100%;
+  min-inline-size: 0;
+  padding-block: var(--space-selectable-inset-xs);
+  padding-inline: var(--space-selectable-inset-l);
+  border: var(--borderwidth-selectable-m) solid transparent;
+  border-radius: var(--borderradius-selectable-m);
+  background: transparent;
+  text-align: center;
+  text-decoration: var(--textdecoration-default);
+  white-space: normal;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  transition: background-color var(--motion-duration-fast) var(--motion-easing-standard),
+              border-color var(--motion-duration-fast) var(--motion-easing-standard),
+              color var(--motion-duration-fast) var(--motion-easing-standard);
+}
+.btn--small { min-block-size: var(--size-selectable-s); }
+/* A rule that shows or hides a button: display above would beat the hidden attribute. */
+.btn[hidden] { display: none; }
+.nav-toggle { display: none; }
+@media (width < 64rem) and (scripting: enabled) {
+  .nav-toggle { display: inline-flex; }
+}
+
+/* A button that holds an icon alone (the theme switch, the pause control of the hero): the inset of the GitHub mark,
+   less the edge a button has and a link has not, so it is square. */
+.btn--icon { padding-inline: calc(var(--space-selectable-inset-s) - var(--borderwidth-selectable-m)); }
+
+/* The theme switch (theme.html): one icon button in the header after the GitHub mark, the small button of the site (.btn) in the
+   colours of a navigation link and the inset of that mark, so it reads as the mark does. It holds two icons and shows
+   the one of the mode it switches to: the moon on a light page, the sun on a dark one. The mode is data-theme on
+   <html>, which assets/js/theme.js sets. With no script the button could do nothing, so it is not shown. */
+.theme-toggle {
+  /* the edges of a navigation link: none above and the transparent bar below, so the icon sits on the line of the mark */
+  border-block-start-width: 0;
+  border-block-end-width: var(--borderwidth-selectable-l);
+  color: var(--color-text-primary);
+}
+@media (hover: hover) {
+  .theme-toggle:hover { background: var(--color-interactive-surface-hover); }
+}
+.theme-toggle:active { background: var(--color-interactive-surface-pressed); }
+.theme-toggle > span { display: flex; }
+.theme-toggle > .theme-toggle__to-light { display: none; }
+:root[data-theme="dark"] .theme-toggle > .theme-toggle__to-dark { display: none; }
+:root[data-theme="dark"] .theme-toggle > .theme-toggle__to-light { display: flex; }
+@media (scripting: none) {
+  .nav-item--theme { display: none; }
+}
+/* The pause control of the hero (04-hero.css places it) sticks to the lower edge of the window, since the hero is
+   taller than the first screen by the height of the header. Here because .btn sets position in this layer. */
+.hero__toggle { position: sticky; inset-block-end: var(--space-page-inset-m); }
+/* In the menu panel of a narrow screen the button is as tall as the rows of the links, its icon on the line their labels
+   start on, and its accessible name stands beside the icon as a visible label (theme.js keeps that name current). */
+@media (width < 64rem) and (scripting: enabled) {
+  .theme-toggle { min-block-size: var(--size-selectable-m); padding-inline: calc(var(--space-selectable-inset-m) - var(--borderwidth-selectable-m)); }
+  .theme-toggle::after { content: attr(aria-label); }
+}
+
+.btn--primary {
+  background: var(--color-interactive-primary-background-default);
+  color: var(--color-interactive-primary-foreground-default);
+}
+.btn--secondary {
+  border-color: var(--color-interactive-secondary-unselected-border-default);
+  background: var(--color-interactive-secondary-unselected-background-default);
+  color: var(--color-interactive-secondary-unselected-foreground-default);
+}
+@media (hover: hover) {
+  .btn--primary:hover { background: var(--color-interactive-primary-background-hover); color: var(--color-interactive-primary-foreground-default); }
+  .btn--secondary:hover {
+    border-color: var(--color-interactive-secondary-unselected-border-hover);
+    background: var(--color-interactive-secondary-unselected-background-hover);
+    color: var(--color-interactive-secondary-unselected-foreground-default);
+  }
+}
+/* After the hover block, so the pressed state shows under a mouse too. */
+.btn--primary:active { background: var(--color-interactive-primary-background-pressed); color: var(--color-interactive-primary-foreground-default); }
+.btn--secondary:active {
+  border-color: var(--color-interactive-secondary-unselected-border-pressed);
+  background: var(--color-interactive-secondary-unselected-background-pressed);
+  color: var(--color-interactive-secondary-unselected-foreground-default);
+}
+.btn:disabled, .btn[aria-disabled="true"] { cursor: not-allowed; }
+.btn--primary:disabled, .btn--primary[aria-disabled="true"] {
+  background: var(--color-interactive-primary-background-disabled);
+  color: var(--color-interactive-primary-foreground-disabled);
+}
+.btn--secondary:disabled, .btn--secondary[aria-disabled="true"] {
+  border-color: var(--color-interactive-secondary-unselected-border-disabled);
+  color: var(--color-text-disabled);
+}
+
+.btn-row { display: flex; flex-wrap: wrap; gap: var(--space-selectable-inside-l); align-items: center; }
+
+/* --------------------------------------------------------------------------- */
+/* Link: one component for a text link. --arrow leads somewhere on this site   */
+/* or another, --external opens a new tab (the partial adds the hidden words). */
+/* --------------------------------------------------------------------------- */
+.link { text-decoration: var(--textdecoration-emphasis); }
+.link--arrow { justify-self: start; }
+
+/* --------------------------------------------------------------------------- */
+/* Section: one rhythm for every page. A ground is the theme's own surface:     */
+/* grey (quiet), peach (tint) or the dark scope (navy). The heading block is    */
+/* the section head. A navy section carries theme-payaraCommunityDark           */
+/* (section.html), so its text, links and buttons take the dark values with no  */
+/* rule here.                                                                   */
+/* --------------------------------------------------------------------------- */
+.section { padding-block: var(--space-page-inset-xl); }
+.section--tight { padding-block: var(--space-page-inset-m); }
+/* --center: a short text that closes a page, a heading over its paragraphs, stands in the middle of the column. */
+.section--center > .wrap { justify-items: center; text-align: center; }
+.section--center .section-head { justify-items: center; }
+/* A phone: the rhythm of a section one step down, or two sections of one ground stand a seventh of the screen apart. */
+@media (width < 48rem) { .section:not(.section--tight) { padding-block: var(--space-page-inset-l); } }
+/* A quiet band groups content on the page: the surface one step off it. On a light page that is the same grey as the
+   sunken surface. On a dark page the sunken surface is the page itself, and the bands would not alternate. A card in a
+   quiet band of a dark page has the colour of the band and stands by its edge. */
+.section--quiet { background: var(--color-background-subtle); }
+.section--tint { background: var(--color-background-brand-subtle); }
+/* A grid, and a container: the grids inside size their columns by the section's width, not the window's. */
+.section > .wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-container-stack-l); container-type: inline-size; }
+/* Split: the heading block left, the content right, from 64rem. Two equal columns, so the two buttons of a head sit side
+   by side. Below 64rem (and at large text, which widens the rem) they stack. */
+@media (width >= 64rem) {
+  .section--split > .wrap { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-page-inside-xl); align-items: start; }
+  /* The right column starts on the line of the title, not of the small label over it: one line of the label's role
+     and the gap of the head lower. */
+  .section--split > .wrap > .section-head:has(> .eyebrow) + * { margin-block-start: calc(var(--typography-p2-uppercase-font-size) * var(--typography-p2-uppercase-line-height) + var(--space-container-inside-m)); }
+  /* Figures in the right column of a split section stand one under another: half the width has no room for a row of them. */
+  .section--split > .wrap > .stats { grid-template-columns: minmax(0, 1fr); }
+}
+.section [id], .section[id] { scroll-margin-block-start: var(--size-containers-xl); }
+
+/* A title that is a link: the colour of the heading, the underline on hover, the external-link icon after it. */
+/* anywhere: at 200% text a long last word with the icon after it must break, not widen the page. */
+.section-head__link { color: inherit; text-decoration: var(--textdecoration-default); overflow-wrap: anywhere; }
+.section-head__link .icon { margin-inline-start: var(--space-container-inside-s); }
+@media (hover: hover) { .section-head__link:hover { text-decoration: var(--textdecoration-emphasis); } }
+.section-head { display: grid; gap: var(--space-container-inside-m); justify-items: start; min-inline-size: 0; }
+.section-head :is(h2, h3) { text-wrap: balance; overflow-wrap: anywhere; }
+.section-head p:not(.eyebrow) { color: var(--color-text-secondary); overflow-wrap: anywhere; }
+
+/* --------------------------------------------------------------------------- */
+/* Card: the page surface, a large radius and one soft shadow. The Runtimes     */
+/* product card is the reference. Never a card in a card.                      */
 /* --------------------------------------------------------------------------- */
 .card {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: var(--s-5);
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: var(--s-3);
-  transition: border-color 0.15s var(--ease), box-shadow 0.15s var(--ease),
-              transform 0.15s var(--ease);
+  gap: var(--space-container-inside-m);
+  min-inline-size: 0;
+  padding: var(--space-container-inset-l);
+  border-radius: var(--borderradius-container-l);
+  /* a panel resting on the page: the raised surface, its edge, and the first shadow beside the edge (the surface table
+     of the design system). On a dark page the raised surface sits above the page and the edge still draws the card. */
+  border: var(--borderwidth-decorative-s) solid var(--color-border-subtle);
+  background: var(--color-background-raised);
+  box-shadow: var(--shadow-l1);
 }
-.card h3 { letter-spacing: -0.02em; }
-.card p { color: var(--ink-muted); font-size: var(--t-sm); }
-.card > :last-child { margin-top: auto; }
-.card--link { text-decoration: none; }
-.card--link:hover {
-  border-color: var(--o-300);
-  box-shadow: var(--shadow-md);
-  transform: translateY(-2px);
-}
-.card--dark {
-  background: var(--navy-800);
-  border-color: var(--line-dark);
-  color: var(--ink-invert-muted);
-}
-.card--dark h3 { color: var(--white); }
-.card--dark p { color: var(--ink-invert-muted); }
+@media (width < 48rem) { .card { padding: var(--space-container-inset-m); } }
+/* Cards in a list of a grid are as tall as the row. */
+.grid > li > .card { block-size: 100%; }
+.card__main { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-container-inside-m); align-content: start; min-inline-size: 0; }
+.card__title { hyphens: none; overflow-wrap: anywhere; }
+.card__meta { color: var(--color-text-secondary); }
+/* The icon over the title and the arrow at the foot of a destination card are marks of the brand, not text. */
+.card__main > .icon, .card__arrow { color: var(--color-icon-brand); }
+/* The foot of the card: buttons, links, files. It sits at the bottom when the cards of a row differ in height. */
+.card__body { display: grid; gap: var(--space-container-inside-m); justify-items: start; margin-block-start: auto; min-inline-size: 0; }
+.card__body > :is(.files, .btn-row) { justify-self: stretch; }
 
-.card__kicker {
-  font-family: var(--font-mono);
-  font-size: var(--t-xs);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--accent-text);
-  font-weight: 600;
-}
-.card--dark .card__kicker { color: var(--o-200); }
+/* Product: the lockup over the statement, the one button, small links under it. Set left. */
+.card--product .card__main { justify-items: start; text-align: start; }
+.card--product .card__title { hyphens: auto; }
 
-/* Product pair on the home page: the product lockup does the identifying, so
-   the card itself stays quiet. */
-.product-card { padding: var(--s-6); gap: var(--s-4); }
-.product-card__logo {
-  width: auto;
-  height: auto;
-  max-width: 100%;
-  max-height: 2.4rem;
-  object-fit: contain;
-  object-position: left center;
+/* Accent: the card the page recommends, drawn with a ring. */
+/* The card of the free build: a dashed brand edge instead of the quiet one. */
+.card--accent { border: var(--borderwidth-decorative-l) dashed var(--color-border-brand); }
+
+/* Dark: the one dark card of a page, in the dark scope (card.html adds the class). Its field and glows are the page
+   head's: one rule in 04-hero.css paints both. */
+.card--dark { color: var(--color-text-primary); }
+/* The field of a page head and of the dark card: the gradient of the theme for a field lit from two corners, as the mode of
+   the page gives it (--page-field, 02-base.css). It is drawn over the card's own surface, so the card (.card paints a
+   floating surface first) and the head take the same background. */
+:is(.page-head, .card--dark) { background: var(--page-field); }
+/* The text under the title, the label and the meta line take the primary text colour, so it reads on the glow. */
+.card--dark :is(.tag, .card__meta, .card__body p) { color: var(--color-text-primary); }
+
+/* A card with a destination: one link stretched over the whole card, one tab stop per card. The ring goes round the
+   card, not the title. */
+.card--link .card__link { color: var(--color-text-primary); text-decoration: var(--textdecoration-default); }
+.card--link .card__link::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.card--link .card__link .icon { margin-inline-start: var(--space-container-inside-xs); }
+.card--link .card__link:focus-visible { outline: none; box-shadow: none; text-decoration: var(--textdecoration-emphasis); color: var(--color-link-hover); }
+.card--link .card__link:active { color: var(--color-link-pressed); }
+.card--link:has(.card__link:focus-visible) {
+  outline: var(--borderwidth-selectable-l) solid var(--color-border-focus);
+  outline-offset: var(--borderwidth-selectable-l);
+  box-shadow: 0 0 0 var(--borderwidth-selectable-l) var(--color-interactive-surface-focus);
 }
-.product-card ul {
-  list-style: none;
-  padding: 0;
-  display: grid;
-  gap: var(--s-2);
-  font-size: var(--t-sm);
-  color: var(--ink-muted);
-}
-.product-card li { display: flex; gap: var(--s-3); align-items: baseline; }
-.product-card li::before {
-  content: "";
-  flex: none;
-  width: 0.4rem; height: 0.4rem;
-  margin-top: 0.5em;
-  border-radius: 50%;
-  background: var(--o-500);
+@media (hover: hover) {
+  /* a card that is a link lifts one level under the pointer */
+  .card--link:hover { box-shadow: var(--shadow-l2); }
+  .card--link .card__link:hover { color: var(--color-link-hover); text-decoration: var(--textdecoration-emphasis); }
 }
 
-/* --------------------------------------------------------------------------- */
-/* Downloads                                                                   */
-/* --------------------------------------------------------------------------- */
-.dl-group { margin-bottom: var(--s-7); }
-.dl-group__head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: var(--s-2) var(--s-4);
-  padding-bottom: var(--s-3);
-  border-bottom: 2px solid var(--o-500);
-  margin-bottom: var(--s-4);
+/* Split: the text left, the foot right, from 64rem. A lead item or a close. */
+@container (width >= 64rem) {
+  .card--split { display: grid; grid-template-columns: minmax(0, 1fr) fit-content(50%); align-items: center; column-gap: var(--space-container-inside-xl); }
+  .card--split > .card__body { margin-block-start: 0; justify-self: end; }
 }
-.dl-group__head h3 { font-size: var(--t-lg); }
-.dl-group__head p { color: var(--ink-muted); font-size: var(--t-sm); }
 
-.dl-list { list-style: none; padding: 0; display: grid; gap: var(--s-3); }
-.dl-item {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--s-3) var(--s-5);
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: var(--s-4) var(--s-5);
-}
-.dl-item__text { flex: 1 1 16rem; }
-.dl-item__label { font-weight: 700; letter-spacing: -0.015em; }
-.dl-item__note { font-size: var(--t-sm); color: var(--ink-muted); }
-.dl-item__file {
-  font-family: var(--font-mono);
-  font-size: var(--t-xs);
-  color: var(--ink-faint);
-  word-break: break-all;
-  margin-top: var(--s-1);
-}
-.dl-item .btn { flex: none; }
+/* A small label on a card: the source of a post, the kind of a build. Text only. */
+.tag { color: var(--color-text-secondary); }
 
-.badge {
-  display: inline-block;
-  font-family: var(--font-mono);
-  font-size: var(--t-xs);
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  padding: 0.2rem 0.5rem;
-  border-radius: 5px;
-  background: var(--surface-warm-2);
-  color: var(--o-900);
-  border: 1px solid var(--line);
-}
-.badge--now { background: var(--o-600); color: #fff; border-color: var(--o-700); }
+/* One list style: a disc in the quiet icon colour. Prose lists (Markdown cannot carry a class) share it. */
+.list, .prose ul { padding-inline-start: var(--space-container-inset-m); list-style: disc; }
+.list { display: grid; gap: var(--space-container-inside-s); }
+.list li::marker, .prose ul li::marker { color: var(--color-icon-secondary); }
 
-/* --------------------------------------------------------------------------- */
-/* Steps — a real sequence, so it is numbered                                  */
-/* --------------------------------------------------------------------------- */
-.steps { counter-reset: step; display: grid; gap: var(--s-5); min-width: 0; }
-.step {
-  display: grid;
-  grid-template-columns: 2.6rem 1fr;
-  gap: var(--s-4);
-  align-items: start;
-  min-width: 0;
-}
-.step > * { min-width: 0; }
-.step::before {
+/* Steps: a real sequence, so it is numbered. */
+.steps { counter-reset: step; display: grid; gap: var(--space-container-inside-l); min-inline-size: 0; }
+.steps > li { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-container-inside-s); min-inline-size: 0; padding-inline-start: calc(var(--size-selectable-s) + var(--space-container-inset-s)); }
+.steps > li::before {
   counter-increment: step;
   content: counter(step);
-  font-family: var(--font-mono);
-  font-size: var(--t-md);
-  font-weight: 700;
-  width: 2.6rem; height: 2.6rem;
-  display: grid; place-items: center;
-  border-radius: 50%;
-  background: var(--o-100);
-  color: var(--o-900);
-  border: 1px solid var(--o-200);
-}
-.step h3 { font-size: var(--t-md); margin-bottom: var(--s-2); }
-.step p { color: var(--ink-muted); font-size: var(--t-sm); }
-.step pre { margin-top: var(--s-3); }
-.band--dark .step::before { background: rgba(255, 231, 204, 0.12); color: var(--o-200); border-color: rgba(255, 231, 204, 0.3); }
-.band--dark .step p { color: var(--ink-invert-muted); }
-.band--dark .step pre { background: var(--navy-sunk); border: 1px solid var(--line-dark); }
-
-/* --------------------------------------------------------------------------- */
-/* Link tiles — community, docs                                                */
-/* --------------------------------------------------------------------------- */
-.tiles { list-style: none; padding: 0; display: grid; gap: var(--s-4);
-         grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
-.tile {
-  display: block;
-  padding: var(--s-5);
-  border-radius: var(--radius);
-  border: 1px solid var(--line);
-  background: var(--surface);
-  text-decoration: none;
-  color: var(--ink);
-  transition: border-color 0.15s var(--ease), box-shadow 0.15s var(--ease),
-              transform 0.15s var(--ease);
-}
-.tile:hover { border-color: var(--o-300); box-shadow: var(--shadow-md);
-              transform: translateY(-2px); color: var(--ink); }
-.tile strong { display: block; font-size: var(--t-md); letter-spacing: -0.02em; }
-.tile span { display: block; font-size: var(--t-sm); color: var(--ink-muted); margin-top: var(--s-2); }
-.tile__out { font-family: var(--font-mono); font-size: var(--t-xs); color: var(--ink-faint);
-             margin-top: var(--s-3); display: block; }
-
-.band--dark .tile {
-  background: var(--navy-800);
-  border-color: var(--line-dark);
-  color: var(--ink-invert);
-}
-.band--dark .tile:hover { border-color: var(--o-400); color: var(--white); }
-.band--dark .tile span, .band--dark .tile .tile__out { color: var(--ink-invert-muted); }
-
-/* --------------------------------------------------------------------------- */
-/* Comparison — Community next to the supported build                          */
-/* --------------------------------------------------------------------------- */
-.compare { display: grid; gap: var(--s-5); grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); }
-.compare__col {
-  border-radius: var(--radius);
-  padding: var(--s-6);
-  border: 1px solid var(--line);
-  background: var(--surface);
-}
-.compare__col--accent { border-color: var(--o-500); border-width: 2px; background: var(--surface-warm); }
-.compare__col h3 { font-size: var(--t-lg); }
-.compare__for {
-  font-family: var(--font-mono);
-  font-size: var(--t-xs);
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--accent-text);
-  margin-bottom: var(--s-3);
-  font-weight: 600;
-}
-.compare__col ul { list-style: none; padding: 0; margin: var(--s-4) 0; display: grid; gap: var(--s-3);
-                   font-size: var(--t-sm); color: var(--ink-muted); }
-.compare__col li { display: flex; gap: var(--s-3); }
-.compare__col li::before { content: "→"; color: var(--o-600); flex: none; font-weight: 700; }
-
-/* --------------------------------------------------------------------------- */
-/* Stats                                                                       */
-/* --------------------------------------------------------------------------- */
-.stats { list-style: none; padding: 0; display: grid; gap: var(--s-5);
-         grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); }
-.stats dt, .stat__label { font-size: var(--t-sm); color: var(--ink-muted); }
-.stat__value {
-  font-family: var(--font-mono);
-  font-size: var(--t-2xl);
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  color: var(--o-800);
-  line-height: 1.1;
-}
-.band--dark .stat__value { color: var(--o-200); }
-.band--dark .stat__label { color: var(--ink-invert-muted); }
-
-/* --------------------------------------------------------------------------- */
-/* Blog                                                                        */
-/* --------------------------------------------------------------------------- */
-.post-list { list-style: none; padding: 0; display: grid; gap: var(--s-4); }
-.post-item {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
   display: grid;
-  grid-template-columns: 8rem 1fr;
-  gap: var(--s-5);
-  padding: var(--s-5);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--surface);
-  transition: border-color 0.15s var(--ease), box-shadow 0.15s var(--ease);
-}
-.post-item:hover { border-color: var(--o-300); box-shadow: var(--shadow-md); }
-.post-item__date {
-  font-family: var(--font-mono);
-  font-size: var(--t-xs);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--ink-faint);
-  padding-top: 0.35rem;
-}
-.post-item h3 { font-size: var(--t-lg); }
-.post-item h3 a { text-decoration: none; color: var(--ink); }
-.post-item h3 a:hover { color: var(--o-900); }
-.post-item p { color: var(--ink-muted); font-size: var(--t-sm); margin-top: var(--s-2); }
-.post-item__tags { margin-top: var(--s-3); display: flex; gap: var(--s-2); flex-wrap: wrap; }
-@media (max-width: 40rem) {
-  .post-item { grid-template-columns: 1fr; gap: var(--s-2); }
+  place-items: center;
+  inline-size: var(--size-selectable-s);
+  block-size: var(--size-selectable-s);
+  border: var(--borderwidth-decorative-l) solid var(--color-border-brand);
+  border-radius: var(--borderradius-selectable-pill);
+  background: var(--color-background-brand-subtle);
+  color: var(--color-text-primary);
 }
 
-.post-meta {
-  font-family: var(--font-mono);
-  font-size: var(--t-xs);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--ink-faint);
+/* Stats: a definition list. The label comes first in the source, so a screen reader reads it before its value.
+   --figures draws the value above its label as a large figure; --text keeps the order and sets the value as text. */
+/* 16rem is the smallest a column may get before the figures stack. No package token (none is a column width). */
+.stats { display: grid; gap: var(--space-container-inside-l); padding: 0; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
+.stats > div { display: flex; flex-direction: column; gap: var(--space-container-inside-xs); min-inline-size: 0; }
+.stats dt { color: var(--color-text-secondary); }
+.stats dd { color: var(--color-text-primary); overflow-wrap: anywhere; }
+.stats--figures > div { flex-direction: column-reverse; justify-content: flex-end; gap: var(--space-container-inside-s); }
+
+/* --------------------------------------------------------------------------- */
+/* Prose: text from Markdown. One measure, one rhythm.                         */
+/* --------------------------------------------------------------------------- */
+/* Two measures. No package token for either (the package has no reading width). :where keeps the specificity at zero,
+   so a modifier (.prose--wide) still wins.
+   54ch (the page review's value) for a short text beside or above other content: the section head, the steps, the
+   footer text, the hero lede and the lede under a page head.
+   66ch for the text one reads through, prose: about 75 characters to a line in this face (a ch is wider than the
+   average letter), the upper end of the measure of a long-form reading page. */
+:where(.section-head, .steps, .footer__brand p, .hero__lede, .page-head h1 + p) { max-inline-size: 54ch; }
+:where(.prose, .prose--wide > p) { max-inline-size: 66ch; }
+/* min-width 0: prose is often a grid or flex item, and a long code line must scroll inside its block, not widen the page. */
+.prose { min-width: 0; }
+/* Wide: a section whose table takes the full width of the page. Paragraphs keep the reading measure. */
+.prose--wide { max-width: none; }
+.prose > * + * { margin-block-start: var(--space-container-inside-m); }
+.prose > h2:not(:first-child) { margin-block-start: calc(var(--space-page-inside-m) * 1.5); }
+.prose > h3:not(:first-child) { margin-block-start: var(--space-container-inside-l); }
+.prose [id] { scroll-margin-block-start: var(--size-containers-xl); }
+.prose ol { padding-inline-start: var(--space-container-inset-m); list-style: decimal; }
+.prose li + li { margin-block-start: var(--space-container-inside-s); }
+
+/* A table in a card: rules, a quiet head row, no boxes. The card scrolls sideways on a narrow screen and, to be a
+   keyboard region, carries tabindex="0", role="region" and a name (render-table.html and download-groups.html). */
+.table-card { overflow-x: auto; border: var(--borderwidth-decorative-s) solid var(--color-border-subtle); border-radius: var(--borderradius-container-m); background: var(--color-background-raised); box-shadow: var(--shadow-l1); }
+.table-card :is(th, td) {
+  padding: var(--space-container-inset-s) var(--space-container-inset-m);
+  border-block-end: var(--borderwidth-decorative-s) solid var(--color-border-subtlest);
+  text-align: start;
+  vertical-align: top;
+}
+.table-card th { color: var(--color-text-primary); }
+/* the head row groups the columns inside the panel: the sunken surface, a well below the raised one in every theme */
+.table-card thead th { background: var(--color-background-sunken); border-block-end: 0; }
+.table-card tbody tr:last-child :is(th, td) { border-block-end: 0; }
+.table-card td code { overflow-wrap: normal; box-decoration-break: clone; }
+/* a chip of code and a block of code inside a panel group content there: the sunken surface, not the one of a block on the page */
+:is(.card, .table-card) :is(code:not(pre code), .code-block) { background: var(--color-background-sunken); }
+/* --stack: a table of builds. The button column keeps its width, and below 64rem each build is a short stack, so the
+   table never scrolls sideways and its five columns are never squeezed. */
+.table-card--stack td:last-child { text-align: end; white-space: nowrap; }
+.table-card--stack .btn { white-space: nowrap; }
+@media (width < 64rem) {
+  .table-card--stack :is(table, tbody, tr, th, td) { display: block; }
+  .table-card--stack tr { padding-block: var(--space-container-inset-s); border-block-end: var(--borderwidth-decorative-s) solid var(--color-border-subtlest); }
+  .table-card--stack tbody tr:last-child { border-block-end: 0; }
+  .table-card--stack :is(th, td), .table-card--stack tbody tr:last-child :is(th, td) { padding-block: var(--space-container-inset-xxxs); border: 0; }
+  .table-card--stack td:last-child { text-align: start; }
+}
+
+/* A code block: the quiet grey well with a drawn scroll bar, for a fenced block of Markdown (Hugo wraps it in this
+   class) and for code-block.html. No syntax colours (06-code.css). */
+.code-block { position: relative; border-radius: var(--borderradius-container-m); background: var(--color-background-subtle); color: var(--color-text-primary); }
+/* The copy button (copy-button.html, nav.js): the icon button of the site in the upper right corner. It shows while the
+   pointer is over the block or the focus is in it, for a moment after a copy, and always where there is no hover. */
+.code-block__copy { position: absolute; inset-block-start: var(--space-container-inset-xxs); inset-inline-end: var(--space-container-inset-xxs); opacity: 0; transition: opacity var(--motion-duration-fast) var(--motion-easing-standard); }
+.code-block:hover .code-block__copy, .code-block:focus-within .code-block__copy, .code-block__copy[data-copied] { opacity: 1; }
+/* Where the button always shows, the code keeps clear of it. */
+@media (hover: none) {
+  .code-block__copy { opacity: 1; }
+  .code-block pre { padding-inline-end: calc(var(--size-selectable-m) + var(--space-container-inset-xxs) * 2); }
+}
+.code-block__copy > .code-block__copy-idle, .code-block__copy[data-copied] > .code-block__copy-done { display: flex; }
+.code-block__copy > .code-block__copy-done, .code-block__copy[data-copied] > .code-block__copy-idle { display: none; }
+.code-block pre { overflow-x: auto; padding: var(--space-container-inset-m); }
+/* Long lines wrap inside the block instead of running under its edge, so no code touches or leaves the card, at any
+   text size. A command or a path breaks at the edge, anywhere. */
+.code-block :is(pre, code) { white-space: pre-wrap; overflow-wrap: anywhere; }
+.code-block pre::-webkit-scrollbar { height: var(--size-selectable-xs); background-color: transparent; }
+.code-block pre::-webkit-scrollbar-track { margin-inline: var(--space-container-stack-m); }
+.code-block pre::-webkit-scrollbar-thumb { border: var(--borderwidth-selectable-ml) solid transparent; border-radius: var(--borderradius-selectable-m); background-color: var(--color-border-default); background-clip: padding-box; }
+/* In a navy ground the well is the lighter navy: code-block.html wraps the block in .navy.navy--well (02-base.css), which
+   paints it, so the block itself is clear. */
+.navy--well > .code-block { background: none; }
+@supports not selector(::-webkit-scrollbar) {
+  .code-block pre { scrollbar-color: var(--color-border-default) var(--color-background-subtle); }
+}
+
+/* --------------------------------------------------------------------------- */
+/* A file of a download: label and note on the left, Download at the right end  */
+/* of the row. On a phone Download drops under its text, so large text never    */
+/* pushes it out of the card. Several files in a card are parted by a rule.     */
+/* --------------------------------------------------------------------------- */
+.files { display: grid; gap: var(--space-container-stack-m); padding: 0; list-style: none; }
+.file { display: grid; grid-template-columns: minmax(0, 1fr) auto; justify-items: start; align-items: center; gap: var(--space-container-inside-s) var(--space-container-inside-m); min-inline-size: 0; }
+.file + .file { padding-block-start: var(--space-container-inset-m); border-block-start: var(--borderwidth-decorative-s) solid var(--color-border-subtlest); }
+.file__text { display: grid; justify-items: start; gap: var(--space-container-inside-s); min-inline-size: 0; text-align: start; }
+.file__note, .file__name, .file__format { color: var(--color-text-secondary); }
+.file__name { overflow-wrap: anywhere; }
+.file__stem { white-space: nowrap; }
+.file__get { display: flex; align-items: center; justify-content: end; }
+@media (width < 64rem) { .file { grid-template-columns: minmax(0, 1fr); } .file__get { justify-content: start; } }
+
+/* --------------------------------------------------------------------------- */
+/* The row of in-page links under the head. It stays at the top of the window   */
+/* while the page scrolls. Its labels are the page's own h2 headings. On a      */
+/* narrow screen the row scrolls sideways inside itself.                        */
+/* --------------------------------------------------------------------------- */
+.subnav { position: sticky; inset-block-start: calc(var(--size-containers-xl) + var(--borderwidth-decorative-s)); z-index: var(--z-dropdown); background: var(--color-background-default); border-block: var(--borderwidth-decorative-s) solid var(--color-border-subtle); }
+.subnav ul {
   display: flex;
-  gap: var(--s-4);
-  flex-wrap: wrap;
-}
-
-/* --------------------------------------------------------------------------- */
-/* Prose — the body of a documentation-ish or blog page                        */
-/* --------------------------------------------------------------------------- */
-.prose { max-width: 42rem; min-width: 0; }
-.prose pre,
-.prose table,
-.prose .highlight { max-width: 100%; }
-/* A long unbroken URL in prose is the other way a page grows sideways. */
-.prose a { overflow-wrap: anywhere; }
-.prose > * + * { margin-top: var(--s-4); }
-.prose > * + h2 { margin-top: var(--s-7); }
-.prose > * + h3 { margin-top: var(--s-6); }
-.prose h2 { font-size: var(--t-2xl); }
-.prose h3 { font-size: var(--t-lg); }
-.prose ul, .prose ol { padding-left: 1.3rem; display: grid; gap: var(--s-2); }
-.prose li > ul, .prose li > ol { margin-top: var(--s-2); }
-.prose blockquote {
-  border-left: 3px solid var(--o-500);
-  padding-left: var(--s-5);
-  color: var(--ink-muted);
-  font-size: var(--t-md);
-}
-.prose img { border-radius: var(--radius); margin-block: var(--s-5); }
-
-/* A table scrolls inside its own box rather than widening the page. The
-   wrapper comes from layouts/_markup/render-table.html; min-width keeps the
-   columns from collapsing into an unreadable concertina inside it. */
-.table-wrap {
+  gap: var(--space-container-inside-l);
+  list-style: none;
   overflow-x: auto;
-  margin-block: var(--s-5);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--surface);
+  /* As the release rail: the row runs out to the window's edges, so an item that does not fit shows up to the edge of the
+     screen, and the right edge fades out, which says the row scrolls. The padding keeps the first item on the column. */
+  margin-inline: calc(var(--space-page-inset-m) * -1);
+  padding: 0 var(--space-page-inset-m);
+  scroll-padding-inline: var(--space-page-inset-m);
+  scroll-snap-type: x proximity;
+  mask-image: linear-gradient(to right, var(--color-background-default) calc(100% - var(--space-page-inset-m)), transparent);
 }
-.table-wrap table { min-width: 26rem; margin: 0; }
-.table-wrap th, .table-wrap td { padding: var(--s-3) var(--s-4); }
-.table-wrap tr:last-child td { border-bottom: 0; }
-/* A path or a command in a cell breaks rather than setting the column's width. */
-.table-wrap code { overflow-wrap: anywhere; }
+/* A phone: the row scrolls away with the page. Two sticky bars took a sixth of the screen. */
+@media (width < 48rem) { .subnav { position: static; } }
+.subnav li { scroll-snap-align: start; }
+.subnav a { display: block; padding-block: var(--space-selectable-inset-l); color: var(--color-text-secondary); white-space: nowrap; }
+/* The row scrolls, so a ring outside the link would be cut off: it is drawn inside. */
+.subnav a:focus-visible { color: var(--color-text-primary); outline-offset: calc(var(--borderwidth-selectable-l) * -1); }
+@media (hover: hover) { .subnav a:hover { color: var(--color-text-primary); } }
 
-.note {
-  border: 1px solid var(--o-200);
-  background: var(--surface-warm-2);
-  border-radius: var(--radius);
-  padding: var(--s-4) var(--s-5);
-  font-size: var(--t-sm);
-}
-.note strong { color: var(--o-900); }
-
-/* Table of contents on longer pages.
-   min-width: 0 on the children is not a detail: a grid item's default minimum
-   is its content's, so one wide code block or one long unbroken URL stretches
-   the column and the whole page scrolls sideways on a phone. */
-.with-toc { display: grid; gap: var(--s-7); grid-template-columns: 1fr; }
-.with-toc > * { min-width: 0; }
-@media (min-width: 62rem) {
-  .with-toc { grid-template-columns: minmax(0, 46rem) 15rem; justify-content: space-between; }
-  .toc { position: sticky; top: 6rem; align-self: start; }
-}
-.toc { font-size: var(--t-sm); }
-.toc > strong {
-  display: block;
-  font-family: var(--font-mono);
-  font-size: var(--t-xs);
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: var(--ink-faint);
-  margin-bottom: var(--s-3);
-}
-.toc ul { list-style: none; padding: 0; display: grid; gap: var(--s-2);
-          border-left: 1px solid var(--line); }
-.toc li { padding-left: var(--s-4); }
-.toc ul ul { margin-top: var(--s-2); border-left: 0; }
-.toc a { text-decoration: none; color: var(--ink-muted); }
-.toc a:hover { color: var(--o-900); text-decoration: underline; }
-
-.pagination { display: flex; gap: var(--s-4); justify-content: center; margin-top: var(--s-7);
-              font-size: var(--t-sm); }
-
-/* External links in prose say so — they open in a new tab. */
-.prose a[target="_blank"]::after {
-  content: "↗";
-  font-size: 0.8em;
-  margin-left: 0.15em;
-  vertical-align: 0.15em;
-  text-decoration: none;
-  color: var(--ink-faint);
-}
-
-/* The current section in the table of contents. The marker is a rule on the
-   left edge, so the highlight reads as a position in the document rather than
-   as a selected control. */
-.toc ul { position: relative; }
-.toc a {
-  display: block;
-  padding: 0.15rem 0;
-  border-left: 2px solid transparent;
-  margin-left: calc(var(--s-4) * -1);
-  padding-left: var(--s-4);
-  transition: color 0.12s var(--ease), border-color 0.12s var(--ease);
-}
-.toc li { padding-left: var(--s-4); }
-.toc a[aria-current] {
-  color: var(--accent-text);
-  font-weight: 700;
-  border-left-color: var(--o-500);
-}
-
-/* --------------------------------------------------------------------------- */
-/* Post artwork                                                                */
-/* --------------------------------------------------------------------------- */
-
-/* On a post: overlapping the dark head, so the art reads as belonging to the
-   article rather than floating above it.
-   Capped at the head's own measure — at the full container width a 16:9 card
-   was nearly 500px tall and became the article's subject rather than its
-   illustration. */
-.post-art { margin-top: -3rem; position: relative; z-index: 2; }
-.post-art img { max-width: 44rem; }
-.post-art img {
-  width: 100%;
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--line);
-  box-shadow: var(--shadow-lift);
-}
-.band--after-art { padding-top: var(--s-7); }
-
-@media (max-width: 52rem) {
-  
-  .post-art { margin-top: -2rem; }
-}
-
-/* Page artwork: same overlap as a post's, so the two read as one device. */
-.page-art { margin-top: -3rem; position: relative; z-index: 2; }
+/* Page artwork (a page whose front matter names an `image`) */
 .page-art img {
   width: 100%;
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--line);
-  box-shadow: var(--shadow-lift);
+  border-radius: var(--borderradius-container-l);
+  border: var(--borderwidth-decorative-s) solid var(--color-border-subtle);
 }
-@media (max-width: 52rem) {
-  .page-art { margin-top: -2rem; }
+
+/* Edit this page: quiet, the last thing before the footer */
+.edit-page {
+  border-top: var(--borderwidth-decorative-s) solid var(--color-border-subtle);
+  background: var(--color-background-subtle);
+  padding-block: var(--space-container-inset-m);
+  color: var(--color-text-secondary);
+}
+.edit-page p { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-container-inside-s) var(--space-container-inside-m); }
+.edit-page__path { color: var(--color-text-tertiary); margin-left: auto; word-break: break-all; }
+@media (width < 48rem) {
+  .edit-page__path { margin-left: 0; }
 }
 
 /* --------------------------------------------------------------------------- */
-/* Edit this page                                                              */
-/* Quiet, and the last thing before the footer: an invitation, not a call to    */
-/* action. The path is shown because the useful part of the offer is knowing    */
-/* WHICH file to change.                                                       */
+/* Touch sizes, below 64rem (where the menu is a panel). A finger needs a target */
+/* of 3rem (--size-selectable-m): the small button is as tall as the standard   */
+/* one, an icon button as wide, and a link that stands alone as tall.           */
 /* --------------------------------------------------------------------------- */
-.edit-page {
-  border-top: 1px solid var(--line);
-  background: var(--surface-warm-2);
-  padding-block: var(--s-5);
-  font-size: var(--t-sm);
-  color: var(--ink-muted);
+@media (width < 64rem) {
+  .btn--small { min-block-size: var(--size-selectable-m); }
+  .btn--icon { min-inline-size: var(--size-selectable-m); }
+  .link--arrow { display: inline-flex; align-items: center; min-block-size: var(--size-selectable-m); }
 }
-.edit-page p {
-  display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-2) var(--s-3);
+
+/* --------------------------------------------------------------------------- */
+/* The home page on a phone (main without .inner is the home page, baseof.html). */
+/* --------------------------------------------------------------------------- */
+@media (width < 48rem) {
+  /* The three figures of the release: one row that scrolls sideways and snaps, each figure a quiet block two thirds of
+     the column wide, so the next one shows at the edge and says the row scrolls. */
+  .section--split > .wrap > .stats { display: flex; gap: var(--space-container-inside-m); overflow-x: auto; scroll-snap-type: x mandatory; }
+  .section--split > .wrap > .stats > div { flex: 0 0 calc(100% * 2 / 3); scroll-snap-align: start; padding: var(--space-container-inset-m); border-radius: var(--borderradius-container-m); background: var(--color-background-subtle); }
+  /* Buttons under a thumb: two thirds of the column wide, at the left edge with the text. The button that closes a
+     section (all posts, all documentation sections) stands in the middle instead. */
+  main:not(.inner) .section .btn-row { inline-size: 100%; }
+  main:not(.inner) .section .btn-row .btn { min-inline-size: calc(100% * 2 / 3); }
+  main:not(.inner) .section > .wrap > .btn-row { justify-content: center; }
 }
-.edit-page a { font-weight: 700; }
-.edit-page__path {
-  font-family: var(--font-mono); font-size: var(--t-xs); color: var(--ink-faint);
-  margin-left: auto; word-break: break-all;
-}
-@media (max-width: 40rem) {
-  .edit-page__path { margin-left: 0; }
 }

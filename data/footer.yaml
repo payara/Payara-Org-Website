@@ -1,0 +1,22 @@
+# The footer's link lists. Each entry names a KEY of data/links.yaml and the label shown; the address comes from
+# links.yaml, so a URL is written once for the whole site. The Product, Learn and Community columns are the menus
+# footer_product, footer_learn and footer_community in hugo.toml.
+elsewhere:
+  - { key: stackoverflow, label: "Stack Overflow" }
+  - { key: github, label: "GitHub" }
+  - { key: azulPayara, label: "Azul Payara Server" }
+  - { key: azulPayaraMicro, label: "Azul Payara Micro" }
+
+# The round icon links under the brand text. `icon` is a file of assets/icons/; `label` is the accessible name.
+social:
+  - { key: github, icon: brand-github, label: "Payara on GitHub" }
+  - { key: linkedin, icon: brand-linkedin, label: "Payara on LinkedIn" }
+  - { key: youtube, icon: brand-youtube, label: "Payara on YouTube" }
+
+# Beside the legal text, not in a column.
+utility:
+  - { key: termsOfUse, label: "Terms of Use" }
+  - { key: privacyPolicy, label: "Privacy Policy" }
+
+# The steward credit at the end of the legal row.
+steward: { key: azul, label: "Stewarded by Azul" }

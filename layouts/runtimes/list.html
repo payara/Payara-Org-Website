@@ -1,56 +1,37 @@
+{{ define "_partials/inline/runtimes-close.html" }}
+<div class="btn-row">
+  {{ partial "button.html" (dict "href" hugo.Data.links.azulPayara "label" "Azul Payara Server" "icon" "external") }}
+  {{ partial "button.html" (dict "href" hugo.Data.links.azulPayaraMicro "label" "Azul Payara Micro" "icon" "external") }}
+</div>
+{{ end }}
+{{ define "_partials/inline/runtimes-cards.html" }}
+<div class="grid grid--2">
+  {{ range hugo.Data.runtimes }}
+  {{ $rt := . }}
+  {{ $links := slice }}
+  {{ range hugo.Data.docs.sections }}{{ if eq .key $rt.docs }}
+  {{ $links = $links | append (partial "link.html" (dict "href" (printf "%s%s" hugo.Data.docs.base .path) "label" (printf "%s documentation" $rt.title) "kind" "arrow")) }}
+  {{ end }}{{ end }}
+  {{ $links = $links | append (partial "link.html" (dict "href" (printf "downloads/#%s" .download | relURL) "label" "Download" "kind" "arrow")) }}
+  {{ partial "card.html" (dict "kind" "product" "id" .id "logo" .id "logoalt" .title "title" .kicker "level" 2 "text" .overview "points" .points "inner" (delimit $links "" | safeHTML)) }}
+  {{ end }}
+</div>
+{{ end }}
 {{ define "main" }}
 {{ partial "page-head.html" . }}
+{{ partial "subnav.html" (dict "page" . "after" (slice (dict "id" "azul-payara-server-and-micro" "label" "Azul Payara Server and Micro"))) }}
 
-{{/* The two runtimes first, with their own lockups doing the identifying.
-     `logo` in each page's front matter names the asset. */}}
-<section class="band">
-  <div class="wrap">
-    <div class="grid grid--2">
-      {{ range .Params.runtimes }}
-      {{ $rt := . }}
-      <article class="card product-card" id="{{ .id }}">
-        {{ with resources.Get .logo }}
-          {{ with .Resize "600x webp q90" }}
-            <img class="product-card__logo" src="{{ .RelPermalink }}"
-                 width="{{ .Width }}" height="{{ .Height }}" alt="{{ $rt.title }}">
-          {{ end }}
-        {{ end }}
-        <p class="card__kicker">{{ .kicker }}</p>
-        <p>{{ .overview }}</p>
-        <ul>{{ range .points }}<li>{{ . | safeHTML }}</li>{{ end }}</ul>
-        <div class="btn-row">
-          {{ range hugo.Data.docs.sections }}{{ if eq .key $rt.docs }}
-          {{ $u := printf "%s%s" hugo.Data.docs.base .path }}
-          <a class="link-arrow" href="{{ $u }}" {{ partial "link-attrs.html" $u }}>{{ $rt.title }} documentation</a>
-          {{ end }}{{ end }}
-          <a class="link-arrow" href="{{ printf "downloads/#%s" .download | relURL }}">Download</a>
-        </div>
-      </article>
-      {{ end }}
-    </div>
-  </div>
-</section>
+{{/* The two runtimes first, as cards with their own lockups (data/runtimes.yaml), then the text of the page (what
+     they share, the table, production), then the close: the one dark card, with both buttons secondary because the
+     commercial build never leads. */}}
+{{ partial "section.html" (dict "inner" (partial "inline/runtimes-cards.html" .)) }}
 
-<section class="band band--warm">
-  <div class="wrap"><div class="prose" style="max-width:52rem">{{ .Content }}</div></div>
-</section>
+{{/* The short text that leads to the closing card stands centred. */}}
+{{ partial "prose.html" (dict "page" . "sections" true "center" (slice "then-there-is-production")) }}
 
-<section class="band band--dark band--tight">
-  <div class="wrap">
-    <div class="grid grid--2" style="align-items:center;gap:var(--s-7)">
-      <div>
-        <p class="eyebrow">Running it in production?</p>
-        <h2 style="font-size:var(--t-2xl)">Azul Payara Server and Micro</h2>
-        <p style="color:var(--ink-invert-muted);margin-top:var(--s-4)">
-          A multi-phase lifecycle per major release that you can plan against,
-          and CVE fixes backported to the version you shipped.
-        </p>
-      </div>
-      <div class="btn-row">
-        <a class="btn btn--primary" href="{{ hugo.Data.links.azulPayara }}" target="_blank" rel="noopener">Azul Payara Server</a>
-        <a class="btn btn--on-dark" href="{{ hugo.Data.links.azulPayaraMicro }}" target="_blank" rel="noopener">Azul Payara Micro</a>
-      </div>
-    </div>
-  </div>
-</section>
+{{ partial "section.html" (dict "inner" (partial "card.html" (dict
+     "kind" "dark" "split" true "level" 2 "titleid" "azul-payara-server-and-micro"
+     "tag" "Running it in production?" "title" "Azul Payara Server and Micro"
+     "text" "A multi-phase lifecycle per major release that you can plan against, and CVE fixes backported to the version you shipped."
+     "inner" (partial "inline/runtimes-close.html" .)))) }}
 {{ end }}

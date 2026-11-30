@@ -32,7 +32,7 @@ Nexus repository, and the same coordinates are available to Maven and Gradle.
 {{ range $rel.groups -}}
 {{ $g := . -}}
 {{ range .artifacts -}}
-- [{{ .label }} {{ $rel.version }}]({{ printf "%s/%s" $rel.base (replace .path "VERSION" $rel.version) }}): {{ $g.title }} — {{ .note }}, {{ .format }}
+- [{{ .label }} {{ $rel.version }}]({{ .url }}): {{ $g.title }} — {{ .note }}, {{ .format }}
 {{ end -}}
 {{ end -}}
 - [Release notes for {{ $rel.version }}]({{ $rel.releaseNotes }}): the complete list of fixes and changes

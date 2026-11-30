@@ -1,9 +1,18 @@
-{{- /* An article published elsewhere, from data/foojay.json. It leaves the site and says where it goes. */ -}}
-<li class="post-item">
-  <div class="post-item__date">{{ time.AsTime .date | time.Format "2 Jan 2006" }}</div>
-  <div>
-    <h3><a href="{{ .link }}" {{ partial "link-attrs.html" .link }}>{{ .title }}</a></h3>
-    <p>{{ .summary }}</p>
-    <div class="post-item__tags"><span class="badge">{{ .source }}</span></div>
-  </div>
-</li>
+{{- /* An article published elsewhere, from data/foojay.json. It leaves the site and says where it goes. Drawn by
+       card.html: one link stretched over the card, one tab stop per card.
+
+       Takes the item's own fields (title, link, summary, date) plus:
+
+         source  (required)  where it was published, shown as the tag over the title
+         level   (3)         the heading level of the title: 3 under a section's h2 (Home, a year on /blog/), 2 for a lead
+         style   (card)      card: a card in a list (it prints its own <li>); lead: the one dark card, on its own, with the
+                             summary in a second column from 64rem. The lead's title has the id lead-title
+
+       The date is always "2 Jan 2006", with the machine date in the time element. */ -}}
+{{- $date := time.AsTime .date -}}
+{{- $time := printf `<time datetime="%s">%s</time>` ($date | time.Format "2006-01-02") ($date | time.Format "2 Jan 2006") | safeHTML -}}
+{{- if eq (.style | default "card") "lead" -}}
+{{- partial "card.html" (dict "kind" "dark" "split" true "href" .link "title" .title "titleid" "lead-title" "level" (.level | default 2) "tag" .source "meta" $time "inner" (printf "<p>%s</p>" (.summary | htmlEscape) | safeHTML)) -}}
+{{- else -}}
+<li>{{ partial "card.html" (dict "kind" "feed" "href" .link "title" .title "level" (.level | default 3) "tag" .source "meta" $time "text" .summary) }}</li>
+{{- end -}}

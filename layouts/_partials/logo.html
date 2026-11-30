@@ -1,0 +1,40 @@
+{{- /* A logo lockup, resized once to webp. The one place the Resize call is written.
+
+       Takes a dict:
+
+         name     (community)  community, server or micro
+         variant  (color)      color, or white for a surface that is always dark (one image, as written).
+                               With color, when a white file of the same lockup exists, a second image follows it, hidden (CSS display none, so
+                               assistive technology skips it and nothing is announced twice) and shown instead of the colour one when <html>
+                               carries data-theme="dark" (the theme switch of the header sets it, theme.html). It is loading="lazy",
+                               so a browser that never shows it never fetches it. A lockup with no white file stays colour (today each of the three has one).
+         height   (header)     header, product or footer: the class logo--<height>, whose height is a design system size token (--size-containers-s or -m).
+                               The lockup is as wide as its height makes it.
+         alt      ("")         the text alternative; empty when the name stands next to the logo
+
+       The files are the preview lockups without the word "Azul" (assets/img/logo-preview/), pending the official files. */ -}}
+{{- $name := .name | default "community" -}}
+{{- $variant := .variant | default "color" -}}
+{{- $height := .height | default "header" -}}
+{{- $files := dict
+      "community" (dict "color" "Payara_Community_PREVIEW-no-azul.png" "white" "Payara_Community_White_PREVIEW-no-azul.png")
+      "server" (dict "color" "Payara_Server_Community_PREVIEW-no-azul.png" "white" "Payara_Server_Community_White_PREVIEW-no-azul.png")
+      "micro" (dict "color" "Payara_Micro_Community_PREVIEW-no-azul.png" "white" "Payara_Micro_Community_White_PREVIEW-no-azul.png") -}}
+{{- $alt := .alt | default "" -}}
+{{- $widths := dict "header" 480 "product" 840 "footer" 640 -}}
+{{- $file := index (index $files $name) $variant -}}
+{{- $width := index $widths $height -}}
+{{- $twin := "" -}}
+{{- if eq $variant "color" -}}{{- with resources.Get (printf "img/logo-preview/%s" (index (index $files $name) "white")) -}}{{- $twin = . -}}{{- end -}}{{- end -}}
+{{- with resources.Get (printf "img/logo-preview/%s" $file) -}}
+  {{- with .Resize (printf "%dx webp q90" $width) -}}
+<img class="logo logo--{{ $height }}"{{ if $twin }} data-logo="color"{{ end }} src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="{{ $alt }}">
+  {{- end -}}
+{{- else -}}
+  {{- errorf "logo.html: no file %q in assets/img/logo-preview/" $file -}}
+{{- end -}}
+{{- with $twin -}}
+  {{- with .Resize (printf "%dx webp q90" $width) -}}
+<img class="logo logo--{{ $height }}" data-logo="white" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="{{ $alt }}" loading="lazy" decoding="async">
+  {{- end -}}
+{{- end -}}

@@ -1,229 +1,174 @@
 /* --------------------------------------------------------------------------- */
-/* Site header                                                                 */
+@layer chrome {
+/* Site header: sticky, one step off the page, the colour lockup, token colours. */
+/* Without JavaScript the navigation is a plain wrapping row; with it, below   */
+/* the 64rem breakpoint, it becomes a panel the Menu button opens.             */
 /* --------------------------------------------------------------------------- */
 .masthead {
   position: sticky;
   top: 0;
-  z-index: 50;
-  background: var(--navy);
-  border-bottom: 1px solid var(--line-dark);
+  z-index: var(--z-sticky);
+  /* One step off the page: the bar stays apart from the content that scrolls under it. */
+  background: var(--color-background-subtle);
+  border-bottom: var(--borderwidth-decorative-s) solid var(--color-border-subtle);
 }
 .masthead__inner {
   position: relative;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: var(--s-5);
-  min-height: 4.5rem;
+  gap: var(--space-container-inside-s) var(--space-page-inside-s);
+  min-height: var(--size-containers-xl);
+  padding-block: var(--space-container-inset-xxs);
 }
-.masthead__logo { flex: none; display: block; }
-.masthead__logo img {
-  width: auto;
-  height: auto;
-  max-width: 100%;
-  max-height: 2rem;
-}
+/* The logo may shrink with the row (flex-shrink 1, min width 0): at 200% text its token height would make it wider
+   than a phone, and the image then scales down inside its box (max-inline-size 100% on .logo). */
+.masthead__logo { flex: 0 1 auto; min-inline-size: 0; display: block; margin-inline-end: auto; }
 
-.masthead__nav { margin-left: auto; }
 .masthead__list {
   list-style: none;
   padding: 0;
   display: flex;
-  align-items: center;
-  gap: var(--s-1);
   flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-selectable-inside-m);
 }
+.nav-item { display: flex; align-items: center; }
 .masthead__list a:not(.btn) {
   display: flex;
   align-items: center;
-  padding: 0.45rem 0.7rem;
-  border-radius: 999px;
-  font-size: var(--t-sm);
-  font-weight: 600;
-  color: var(--ink-on-navy-link);
-  text-decoration: none;
-  white-space: nowrap;
-  transition: background-color 0.15s var(--ease), color 0.15s var(--ease);
+  min-height: var(--size-selectable-s);
+  padding: var(--space-selectable-inset-xs) var(--space-selectable-inset-m);
+  /* A transparent bottom edge on every item, coloured on the current one, so nothing shifts. */
+  border-bottom: var(--borderwidth-selectable-l) solid transparent;
+  border-radius: var(--borderradius-selectable-m) var(--borderradius-selectable-m) 0 0;
+  color: var(--color-text-primary);
+  text-decoration: var(--textdecoration-default);
+  transition: background-color var(--motion-duration-fast) var(--motion-easing-standard);
 }
 /* The external-link icon sits on the text's line, after it. */
-.masthead__list a:not(.btn) svg {
-  flex: none;
-  width: 0.8em;
-  height: 0.8em;
-  margin-left: 0.35em;
+.masthead__list a:not(.btn) .icon { margin-inline-start: var(--space-selectable-inside-m); }
+@media (hover: hover) {
+  .masthead__list a:not(.btn):hover { background: var(--color-interactive-surface-hover); color: var(--color-text-primary); }
 }
-/* The current release, last in the bar: a quiet outlined pill, so it reads as
-   a fact about the site rather than a second call to action. */
-.masthead__list .nav-item--version a {
-  margin-left: var(--s-2);
-  border: 1px solid var(--line-dark);
-  font-family: var(--font-mono);
-  font-size: var(--t-xs);
-  gap: 0.4em;
-}
-.version-pill__label { color: var(--o-200); text-transform: uppercase; letter-spacing: 0.08em; }
-.masthead__list a:not(.btn):hover { background: rgba(255, 231, 204, 0.1); color: var(--white); }
-/* The page you are on, and the top-level item that contains it. The section
-   marker is quieter than the page marker, so the pair reads as "you are here,
-   inside this". */
-.masthead__list a:not(.btn)[aria-current] {
-  color: var(--o-200);
-  background: rgba(255, 231, 204, 0.12);
-}
-.masthead__list a:not(.btn)[data-in-section] {
-  color: var(--o-200);
-  box-shadow: inset 0 -2px 0 var(--o-500);
-  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
-}
+.masthead__list a:not(.btn):active { background: var(--color-interactive-surface-pressed); }
+/* The page you are on, and the top-level item that contains it: the same bar under both, the text colour only on the page. */
+.masthead__list a[aria-current] { color: var(--color-link-default); border-bottom-color: var(--color-interactive-secondary-selected-border-default); }
+.masthead__list a[data-in-section] { border-bottom-color: var(--color-interactive-secondary-selected-border-default); }
 
-.nav-toggle {
-  display: none;
-  margin-left: auto;
-  background: transparent;
-  border: 1px solid var(--line-dark);
-  border-radius: var(--radius-sm);
-  color: var(--o-100);
-  font: inherit;
-  font-size: var(--t-sm);
-  font-weight: 700;
-  padding: 0.45rem 0.8rem;
-  cursor: pointer;
+/* The GitHub mark: an icon link with an accessible name, square, a real target. The selectors carry the list and
+   :not(.btn), as the rules of a link above do, or those rules win and the icon keeps the gap of an external-link icon. */
+.masthead__list .nav-item--github a:not(.btn) { justify-content: center; padding-inline: var(--space-selectable-inset-s); }
+.masthead__list .nav-item--github a:not(.btn) .icon { margin-inline-start: 0; }
+
+/* The current release, last in the bar: a small secondary button, "Latest" and the number in the one face. */
+.nav-item--version { margin-inline-start: var(--space-selectable-inside-m); }
+
+@media (width < 64rem) {
+  .masthead__nav { order: 3; width: 100%; }
+  .masthead__list { gap: var(--space-selectable-inside-s); }
 }
-
-/* Header navigation */
-.nav-item { position: relative; display: flex; align-items: center; }
-
-@media (max-width: 62rem) {
-  .nav-toggle { display: block; }
+/* Below 64rem with scripting on, the list is a panel under the bar, opened by the button. Without scripting the
+   rules above stand and every link is visible. */
+@media (width < 64rem) and (scripting: enabled) {
   .masthead__nav {
     display: none;
-    width: 100%;
-    margin-left: 0;
-    padding-bottom: var(--s-4);
+    position: absolute;
+    inset-block-start: 100%;
+    inset-inline: 0;
+    z-index: var(--z-dropdown);
+    max-height: calc(100dvh - var(--size-containers-xl));
+    overflow-y: auto;
+    /* the end of the panel's scroll does not drag the page under it */
+    overscroll-behavior: contain;
+    padding: var(--space-container-inset-m);
+    /* the open menu floats above the page: the floating surface and its shadow */
+    background: var(--color-background-floating);
+    border-bottom: var(--borderwidth-decorative-s) solid var(--color-border-subtle);
+    box-shadow: var(--shadow-l2);
   }
   .masthead__nav[data-open="true"] { display: block; }
-  .masthead__inner { flex-wrap: wrap; padding-block: var(--s-3); }
-  .masthead__list { flex-direction: column; align-items: stretch; gap: 0; }
-  .masthead__list a:not(.btn) { padding: 0.7rem 0.8rem; border-radius: var(--radius-sm); }
-
+  .masthead__list { flex-direction: column; align-items: stretch; flex-wrap: nowrap; }
   .nav-item { display: block; }
-  
-  
+  .masthead__list a:not(.btn) { min-height: var(--size-selectable-m); border-radius: var(--borderradius-selectable-m); }
+  /* in the panel the mark starts its row, on the line the labels of the links start on */
+  .masthead__list .nav-item--github a:not(.btn) { justify-content: flex-start; padding-inline: var(--space-selectable-inset-m); }
+  /* the accessible name of the mark stands beside it as a visible label (the words after it, for a new tab, stay hidden) */
+  .masthead__list .nav-item--github a > .visually-hidden:first-of-type { all: unset; margin-inline-start: var(--space-selectable-inside-m); }
+  /* the theme button starts its row */
+  .nav-item--theme { display: flex; justify-content: flex-start; }
+  .nav-item--version { margin-inline-start: 0; margin-block-start: var(--space-selectable-inside-m); }
+  .nav-item--version .btn { width: 100%; }
 }
 
 /* --------------------------------------------------------------------------- */
-/* Footer                                                                      */
+/* Footer: the end of the page, on the page's own surface and set apart by a  */
+/* line. It follows the theme of the page, as the header does.                 */
 /* --------------------------------------------------------------------------- */
-.footer { background: var(--navy); color: var(--ink-invert-muted); padding-block: var(--s-8) var(--s-6); }
-.footer a { color: var(--ink-on-navy-link); text-decoration: none; }
-.footer a:hover { color: var(--o-200); text-decoration: underline; }
+.footer {
+  padding-block: var(--space-page-inset-xl) var(--space-page-inset-l);
+  border-block-start: var(--borderwidth-decorative-s) solid var(--color-border-subtle);
+  background: var(--color-background-default);
+}
+.footer > .wrap { color: var(--color-text-secondary); }
+.footer a { color: var(--color-text-primary); text-decoration: var(--textdecoration-default); }
+@media (hover: hover) {
+  .footer a:hover { color: var(--color-text-primary); text-decoration: var(--textdecoration-emphasis); }
+}
 
-/* Stacked on a phone, two columns on a tablet, brand plus four link groups on
-   a desktop. Stated explicitly rather than left to auto-fit, which was forcing
-   a minimum wider than a phone viewport. */
+/* The brand, then the four link groups: two side by side on a phone, four in a row on a tablet, brand plus four on a
+   desktop. A group is at least twice --size-containers-xl wide (no package token is a column width), so at large text
+   the groups stack. */
 .footer__top {
   display: grid;
-  gap: var(--s-6) var(--s-5);
-  grid-template-columns: 1fr;
-  padding-bottom: var(--s-7);
-  border-bottom: 1px solid var(--line-dark);
+  gap: var(--space-container-inside-l) var(--space-page-inside-s);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, calc(var(--size-containers-xl) * 2)), 1fr));
+  padding-bottom: var(--space-page-inset-xl);
+  border-bottom: var(--borderwidth-decorative-s) solid var(--color-border-subtle);
 }
-@media (min-width: 34rem) {
-  .footer__top { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .footer__brand { grid-column: 1 / -1; }
-}
-@media (min-width: 62rem) {
+.footer__brand { grid-column: 1 / -1; }
+@media (width >= 64rem) {
   .footer__top {
-    gap: var(--s-7);
+    gap: var(--space-page-inside-m);
     grid-template-columns: minmax(0, 1.4fr) repeat(4, minmax(0, 1fr));
   }
   .footer__brand { grid-column: auto; }
 }
-.footer__brand img {
-  width: auto;
-  height: auto;
-  max-width: 100%;
-  max-height: 3.4rem;
-  margin-bottom: var(--s-4);
-}
-.footer__brand p { font-size: var(--t-sm); max-width: 22rem; }
+.footer__brand .logo { margin-bottom: var(--space-container-inside-m); }
 
-.footer__col h2 {
-  font-size: var(--t-xs);
-  font-family: var(--font-mono);
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: var(--o-200);
-  margin-bottom: var(--s-4);
-  font-weight: 600;
-}
-.footer__col ul { list-style: none; padding: 0; display: grid; gap: var(--s-2); }
-.footer__col a { font-size: var(--t-sm); }
+.footer__col h2 { color: var(--color-text-primary); margin-bottom: var(--space-container-inside-m); }
+.footer__col ul { list-style: none; padding: 0; display: grid; gap: var(--space-container-inside-s); }
 
-.footer__social { display: flex; gap: var(--s-3); margin-top: var(--s-5); }
+.footer__social { display: flex; gap: var(--space-selectable-inside-l); margin-top: var(--space-container-stack-m); }
 .footer__social a {
-  width: 2.4rem; height: 2.4rem;
+  width: var(--size-selectable-s); height: var(--size-selectable-s);
   display: grid; place-items: center;
-  border: 1px solid var(--line-dark);
-  border-radius: 50%;
-  transition: border-color 0.15s var(--ease), background-color 0.15s var(--ease);
+  border: var(--borderwidth-selectable-m) solid var(--color-border-default);
+  border-radius: var(--borderradius-selectable-pill);
 }
-.footer__social a:hover { border-color: var(--o-300); background: rgba(255, 231, 204, 0.08); }
-.footer__social svg { width: 1.05rem; height: 1.05rem; fill: currentColor; }
+@media (hover: hover) {
+  .footer__social a:hover { background: var(--color-interactive-surface-hover); }
+}
 
 .footer__bottom {
-  padding-top: var(--s-5);
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--s-4) var(--s-6);
-  align-items: center;
-  justify-content: space-between;
-  font-size: var(--t-xs);
-  line-height: 1.6;
+  padding-top: var(--space-container-inset-m);
+  display: grid;
+  gap: var(--space-container-inside-m);
 }
 .footer__utility {
   list-style: none;
   padding: 0;
   display: flex;
   flex-wrap: wrap;
-  gap: var(--s-2) var(--s-4);
-  width: 100%;
-  font-family: var(--font-mono);
-  letter-spacing: 0.04em;
+  gap: var(--space-container-inside-s) var(--space-container-inside-m);
 }
-.footer__utility a { color: var(--ink-invert-faint); }
-.footer__utility a:hover { color: var(--o-200); }
-.footer__bottom p { max-width: 52rem; color: var(--ink-invert-faint); }
-
-/* The one place the Azul purple appears — "necessary use only" in the
-   brand guidelines, and crediting the steward is that use. */
-.footer__azul {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--s-2);
-  font-weight: 700;
-  font-size: var(--t-xs);
-  letter-spacing: 0.02em;
-  padding: 0.35rem 0.7rem;
-  border-radius: 999px;
-  border: 1px solid rgba(146, 92, 255, 0.5);
-  color: var(--azul-purple-text);
-  white-space: nowrap;
+/* The steward link ends the row. On a narrow screen it wraps and starts a row of its own. */
+.footer__steward { margin-inline-start: auto; }
+/* Touch sizes, below 64rem: a link of the footer is a row 3rem tall (--size-selectable-m), so the gap between rows goes,
+   and a social mark is as large. */
+@media (width < 64rem) {
+  .footer__col ul, .footer__utility { row-gap: 0; }
+  .footer :is(.footer__col, .footer__utility) a { display: inline-flex; align-items: center; min-block-size: var(--size-selectable-m); }
+  .footer__social a { width: var(--size-selectable-m); height: var(--size-selectable-m); }
 }
-.footer__azul::before {
-  content: "";
-  width: 0.5rem; height: 0.5rem;
-  border-radius: 50%;
-  background: var(--azul-purple);
-}
-
-/* Header layout order */
-.masthead__logo   { order: 1; }
-.masthead__nav    { order: 2; }
-.nav-toggle       { order: 4; }
-
-@media (max-width: 62rem) {
-  .nav-toggle       { order: 3; }
-  .masthead__nav    { order: 4; }
-
-  
 }

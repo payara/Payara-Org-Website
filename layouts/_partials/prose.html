@@ -1,0 +1,50 @@
+{{- /* The text of a page from its Markdown, in one section: measure, rhythm, headings, lists, tables, code (.prose).
+       The one place `.wrap > .prose` is written.
+
+       Takes a dict:
+
+         page      (required)  the page whose .Content is printed
+         sections  (false)     true gives every `##` its own section (section.html) instead of one column of text. A
+                               section that holds a list is split: the heading and its first paragraph on the left,
+                               the list in a card (card.html) on the right, from 64rem, then the closing paragraphs
+                               under the card. A section that holds a table is a heading over a full-width table
+                               (.prose--wide). A section of plain text is a heading over its paragraphs. The words and
+                               the heading ids are the Markdown's own; only the structure around them changes.
+         center    (none)      with `sections`: the ids of the `##` headings whose section is centred (section.html,
+                               center). An id that no heading has fails the build, so a renamed heading is noticed.
+
+       Output: a section (section.html) holding <div class="prose">, or one section per `##` with `sections`. */ -}}
+{{- if not .sections -}}
+  {{- partial "section.html" (dict "inner" (printf `<div class="prose">%s</div>` .page.Content | safeHTML)) -}}
+{{- else -}}
+  {{- $parts := split (string .page.Content) "<h2 " -}}
+  {{- with strings.TrimSpace (index $parts 0) -}}
+    {{- partial "section.html" (dict "inner" (printf `<div class="prose">%s</div>` . | safeHTML)) -}}
+  {{- end -}}
+  {{- range .center }}{{ if not (strings.Contains $.page.Content (printf `<h2 id="%s"` .)) }}{{ errorf "prose.html: center names %q, and no ## heading of %s has that id" . $.page.File.Path }}{{ end }}{{ end -}}
+  {{- range after 1 $parts -}}
+    {{- $chunk := printf "<h2 %s" . -}}
+    {{- $m := findRESubmatch `(?s)^<h2 id="([^"]*)"[^>]*>(.*?)</h2>(.*)$` $chunk -}}
+    {{- if not $m }}{{ errorf "prose.html: a ## heading without an id: %.60s" $chunk }}{{ end -}}
+    {{- $m = index $m 0 -}}
+    {{- $id := index $m 1 -}}
+    {{- $title := index $m 2 | safeHTML -}}
+    {{- $rest := index $m 3 -}}
+    {{- /* Only an unordered list splits a section: the code below cuts the text at <ul> and </ul>. */ -}}
+    {{- $items := slice -}}
+    {{- if and (strings.Contains $rest "<ul>") (strings.Contains $rest "</ul>") }}{{ $items = findRE `(?s)<li>.*?</li>` $rest }}{{ end -}}
+    {{- if $items -}}
+      {{- $points := slice -}}
+      {{- range $items }}{{ $points = $points | append (replaceRE `^<li>|</li>$` "" . | safeHTML) }}{{ end -}}
+      {{- $paras := findRE `(?s)<p>.*?</p>` (index (split $rest "<ul>") 0) -}}
+      {{- $intro := slice -}}
+      {{- range $paras }}{{ $intro = $intro | append (replaceRE `^<p>|</p>$` "" . | safeHTML) }}{{ end -}}
+      {{- $tail := "" -}}
+      {{- with index (split $rest "</ul>") 1 }}{{ $tail = printf `<div class="prose">%s</div>` . }}{{ end -}}
+      {{- $inner := printf `<div class="grid">%s%s</div>` (partial "card.html" (dict "points" $points)) $tail -}}
+      {{- partial "section.html" (dict "ground" "quiet" "split" true "id" $id "title" $title "intro" $intro "inner" ($inner | safeHTML)) -}}
+    {{- else -}}
+      {{- partial "section.html" (dict "id" $id "title" $title "center" (in ($.center | default slice) $id) "inner" (printf `<div class="prose prose--wide">%s</div>` $rest | safeHTML)) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}

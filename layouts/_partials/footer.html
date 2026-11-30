@@ -1,37 +1,32 @@
-{{ $s := hugo.Data.links }}
+{{- /* The site footer, on every page. A quiet block at the end of the page: it follows the theme of the page, light on a
+       light page and dark on a dark one, as the header does. The lockup is the colour one, and its white twin shows in dark mode.
+
+       Takes the page as its context. Reads data/footer.yaml (link keys and labels), data/links.yaml (the addresses),
+       data/legal.yaml (the trademark sentence) and the menus footer_product, footer_learn, footer_community. */ -}}
+{{ $links := hugo.Data.links }}
+{{ $data := hugo.Data.footer }}
 <footer class="footer">
   <div class="wrap">
     <div class="footer__top">
       <div class="footer__brand">
-        {{ with resources.Get "img/logo/Payara_Community_Stacked_White.png" }}
-          {{ with .Resize "620x webp q90" }}
-            <img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}"
-                 alt="{{ site.Title }}">
-          {{ end }}
-        {{ end }}
+        {{ partial "logo.html" (dict "name" "community" "height" "footer" "alt" site.Title) }}
         <p>Payara Community is the open source Jakarta EE and MicroProfile runtime. Release early, release often, and everything the community builds stays open.</p>
         <div class="footer__social">
-          <a href="{{ $s.github }}" aria-label="Payara on GitHub" rel="me noopener" target="_blank">{{ partial "icon.html" "github" }}</a>
-          <a href="{{ $s.linkedin }}" aria-label="Payara on LinkedIn" rel="me noopener" target="_blank">{{ partial "icon.html" "linkedin" }}</a>
-          <a href="{{ $s.youtube }}" aria-label="Payara on YouTube" rel="me noopener" target="_blank">{{ partial "icon.html" "youtube" }}</a>
+          {{- range $data.social }}
+          <a href="{{ index $links .key }}" rel="me noopener" target="_blank">{{ partial "icon.html" .icon }}<span class="visually-hidden">{{ .label }}</span>{{ partial "new-tab-note.html" . }}</a>
+          {{- end }}
         </div>
       </div>
 
-      {{ range slice (dict "t" "Product" "m" site.Menus.footer_product) (dict "t" "Learn" "m" site.Menus.footer_learn) (dict "t" "Community" "m" site.Menus.footer_community) }}
-      <div class="footer__col">
-        <h2>{{ .t }}</h2>
-        <ul>{{ range .m }}<li><a href="{{ .URL }}" {{ partial "link-attrs.html" .URL }}>{{ .Name }}</a></li>{{ end }}</ul>
-      </div>
+      {{ range slice (dict "title" "Product" "menu" site.Menus.footer_product) (dict "title" "Learn" "menu" site.Menus.footer_learn) (dict "title" "Community" "menu" site.Menus.footer_community) }}
+        {{ $items := slice }}
+        {{ range .menu }}{{ $items = $items | append (dict "url" .URL "label" .Name) }}{{ end }}
+        {{ partial "footer-col.html" (dict "title" .title "items" $items) }}
       {{ end }}
 
-      <div class="footer__col">
-        <h2>Elsewhere</h2>
-        <ul>
-          {{ range slice (dict "u" $s.stackoverflow "t" "Stack Overflow") (dict "u" $s.github "t" "GitHub") (dict "u" $s.azulPayara "t" "Azul Payara Server") (dict "u" $s.azulPayaraMicro "t" "Azul Payara Micro") }}
-          <li><a href="{{ .u }}" {{ partial "link-attrs.html" .u }}>{{ .t }}</a></li>
-          {{ end }}
-        </ul>
-      </div>
+      {{ $items := slice }}
+      {{ range $data.elsewhere }}{{ $items = $items | append (dict "url" (index $links .key) "label" .label) }}{{ end }}
+      {{ partial "footer-col.html" (dict "title" "Elsewhere" "items" $items) }}
     </div>
 
     <div class="footer__bottom">
@@ -39,17 +34,17 @@
            rather than in a topical column, where they would compete with the
            pages people actually want. */}}
       <ul class="footer__utility">
-        <li><a href="{{ $s.termsOfUse }}" {{ partial "link-attrs.html" $s.termsOfUse }}>Terms of Use</a></li>
-        <li><a href="{{ $s.privacyPolicy }}" {{ partial "link-attrs.html" $s.privacyPolicy }}>Privacy Policy</a></li>
-        <li><a href="{{ "llms.txt" | relURL }}" target="_blank" rel="noopener">llms.txt</a></li>
+        {{- range $data.utility }}
+        {{- $url := index $links .key }}
+        {{- $attrs := partial "link-attrs.html" $url }}
+        <li><a href="{{ $url }}" {{ $attrs }}>{{ .label }}{{ if ne (string $attrs) "" }}{{ partial "new-tab-note.html" . }}{{ end }}</a></li>
+        {{- end }}
+        <li><a href="{{ "llms.txt" | relURL }}" target="_blank" rel="noopener">llms.txt{{ partial "new-tab-note.html" . }}</a></li>
+        {{/* The steward ends the row of the utility links. The legal text under it runs the full width. */}}
+        {{- $steward := index $links $data.steward.key }}
+        <li class="footer__steward"><a href="{{ $steward }}" {{ partial "link-attrs.html" $steward }}>{{ $data.steward.label }}{{ partial "new-tab-note.html" . }}</a></li>
       </ul>
-      <p>
-        © {{ now.Year }} Azul Systems, Inc. Payara and its logos are trademarks of Payara Foundation.
-        Java is a registered trademark of Oracle and/or its affiliates.
-        Jakarta EE and GlassFish are trademarks of the Eclipse Foundation.
-        All other trademarks belong to their respective owners.
-      </p>
-      <a class="footer__azul" href="{{ $s.azul }}" target="_blank" rel="noopener">Stewarded by Azul</a>
+      <p>© {{ now.Year }} Azul Systems, Inc. {{ partial "legal.html" "trademarks" }}</p>
     </div>
   </div>
 </footer>
