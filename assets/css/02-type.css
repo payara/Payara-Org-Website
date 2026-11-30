@@ -1,0 +1,315 @@
+/* Type roles. The only file in assets/css/ that sets font-family, font-size, font-weight, line-height or letter-spacing.
+   Each design system composite is applied ONCE, as the whole set of its slots, to the selectors that use it.
+   To use a role on a new element, add its selector to the role's list. Role names are the theme's:
+   --typography-<role>-<variant>-<slot>. There is one family, IBM Plex Sans Variable, for everything: the site
+   uses no fixed-width face. Where figures must line up (versions, file names, stats, tables, the terminal) the body role
+   sets font-variant-numeric: tabular-nums and every element inherits it.
+
+   Headings that wrap to two or three lines use --lineheight-unitless-heading-tight (1.1), the design system's own
+   token, instead of the role's line height of 1. h2 needs no such line: its role has 1.1.
+
+   One role per element type, picked by what the design system says the role is for: h1 d1-subtle, h2 h2-subtle,
+   h3 h3-subtle, card titles h5-subtle, links p2-interactive, body and list text p2-default, labels over a heading
+   p2-uppercase, buttons and nav links interactive-medium-default. The home hero headline is
+   the one heading kept strong, as built. No role fits a large figure, so a stat and a rail version keep a heading role. */
+@layer type {
+
+/* p2-default: body text, the standard role for content. Everything that sets no role of its own inherits it: paragraphs, list items, card text, ledes. */
+body {
+  font-family: var(--typography-p2-default-font-family);
+  font-size: var(--typography-p2-default-font-size);
+  font-weight: var(--typography-p2-default-font-weight);
+  line-height: var(--typography-p2-default-line-height);
+  letter-spacing: var(--typography-p2-default-letter-spacing);
+  text-transform: var(--typography-p2-default-text-case);
+  text-decoration: var(--typography-p2-default-text-decoration);
+  /* Figures line up in every column, list and table: Plex has tabular figures. */
+  font-variant-numeric: tabular-nums;
+}
+
+/* d1-strong: the home hero headline, kept as built. */
+.hero__title {
+  font-family: var(--typography-d1-strong-font-family);
+  font-size: var(--typography-d1-strong-font-size);
+  font-weight: var(--typography-d1-strong-font-weight);
+  line-height: var(--lineheight-unitless-heading-tight);
+  letter-spacing: var(--typography-d1-strong-letter-spacing);
+  text-transform: var(--typography-d1-strong-text-case);
+  text-decoration: var(--typography-d1-strong-text-decoration);
+}
+
+/* d1-subtle: the page h1. Azul structure: light, 400. */
+h1 {
+  font-family: var(--typography-d1-subtle-font-family);
+  font-size: var(--typography-d1-subtle-font-size);
+  font-weight: var(--typography-d1-subtle-font-weight);
+  line-height: var(--lineheight-unitless-heading-tight);
+  letter-spacing: var(--typography-d1-subtle-letter-spacing);
+  text-transform: var(--typography-d1-subtle-text-case);
+  text-decoration: var(--typography-d1-subtle-text-decoration);
+}
+
+/* h2-subtle: h2, the section heading. Its own line height is the tight one. */
+h2 {
+  font-family: var(--typography-h2-subtle-font-family);
+  font-size: var(--typography-h2-subtle-font-size);
+  font-weight: var(--typography-h2-subtle-font-weight);
+  line-height: var(--typography-h2-subtle-line-height);
+  letter-spacing: var(--typography-h2-subtle-letter-spacing);
+  text-transform: var(--typography-h2-subtle-text-case);
+  text-decoration: var(--typography-h2-subtle-text-decoration);
+}
+
+/* h3-subtle: h3, a section inside a page section. */
+h3 {
+  font-family: var(--typography-h3-subtle-font-family);
+  font-size: var(--typography-h3-subtle-font-size);
+  font-weight: var(--typography-h3-subtle-font-weight);
+  line-height: var(--lineheight-unitless-heading-tight);
+  letter-spacing: var(--typography-h3-subtle-letter-spacing);
+  text-transform: var(--typography-h3-subtle-text-case);
+  text-decoration: var(--typography-h3-subtle-text-decoration);
+}
+
+/* h4-subtle */
+h4 {
+  font-family: var(--typography-h4-subtle-font-family);
+  font-size: var(--typography-h4-subtle-font-size);
+  font-weight: var(--typography-h4-subtle-font-weight);
+  line-height: var(--lineheight-unitless-heading-tight);
+  letter-spacing: var(--typography-h4-subtle-letter-spacing);
+  text-transform: var(--typography-h4-subtle-text-case);
+  text-decoration: var(--typography-h4-subtle-text-decoration);
+}
+
+/* h5-subtle: h5 and every card title (the title of a sub-region). */
+h5,
+.card__title {
+  font-family: var(--typography-h5-subtle-font-family);
+  font-size: var(--typography-h5-subtle-font-size);
+  font-weight: var(--typography-h5-subtle-font-weight);
+  line-height: var(--lineheight-unitless-heading-tight);
+  letter-spacing: var(--typography-h5-subtle-letter-spacing);
+  text-transform: var(--typography-h5-subtle-text-case);
+  text-decoration: var(--typography-h5-subtle-text-decoration);
+}
+
+/* h6-subtle */
+h6 {
+  font-family: var(--typography-h6-subtle-font-family);
+  font-size: var(--typography-h6-subtle-font-size);
+  font-weight: var(--typography-h6-subtle-font-weight);
+  line-height: var(--lineheight-unitless-heading-tight);
+  letter-spacing: var(--typography-h6-subtle-letter-spacing);
+  text-transform: var(--typography-h6-subtle-text-case);
+  text-decoration: var(--typography-h6-subtle-text-decoration);
+}
+
+/* h2-strong: the big figure of a stat, kept as built. */
+.stats--figures dd {
+  font-family: var(--typography-h2-strong-font-family);
+  font-size: var(--typography-h2-strong-font-size);
+  font-weight: var(--typography-h2-strong-font-weight);
+  line-height: var(--typography-h2-strong-line-height);
+  letter-spacing: var(--typography-h2-strong-letter-spacing);
+  text-transform: var(--typography-h2-strong-text-case);
+  text-decoration: var(--typography-h2-strong-text-decoration);
+}
+
+/* h5-strong: a version number on the release rail, kept as built. */
+.rail__version {
+  font-family: var(--typography-h5-strong-font-family);
+  font-size: var(--typography-h5-strong-font-size);
+  font-weight: var(--typography-h5-strong-font-weight);
+  line-height: var(--typography-h5-strong-line-height);
+  letter-spacing: var(--typography-h5-strong-letter-spacing);
+  text-transform: var(--typography-h5-strong-text-case);
+  text-decoration: var(--typography-h5-strong-text-decoration);
+}
+
+/* h6-strong: a footer column label. */
+.footer__col h2 {
+  font-family: var(--typography-h6-strong-font-family);
+  font-size: var(--typography-h6-strong-font-size);
+  font-weight: var(--typography-h6-strong-font-weight);
+  line-height: var(--typography-h6-strong-line-height);
+  letter-spacing: var(--typography-h6-strong-letter-spacing);
+  text-transform: var(--typography-h6-strong-text-case);
+  text-decoration: var(--typography-h6-strong-text-decoration);
+}
+
+/* p1-medium: the value of a fact. */
+.stats--text dd {
+  font-family: var(--typography-p1-medium-font-family);
+  font-size: var(--typography-p1-medium-font-size);
+  font-weight: var(--typography-p1-medium-font-weight);
+  line-height: var(--typography-p1-medium-line-height);
+  letter-spacing: var(--typography-p1-medium-letter-spacing);
+  text-transform: var(--typography-p1-medium-text-case);
+  text-decoration: var(--typography-p1-medium-text-decoration);
+}
+
+/* p2-default: small text, summaries, table cells, meta lines. */
+.stats dt,
+.card__meta,
+.rail__label,
+.rail__month,
+.rail__note,
+.rail__tail,
+.footer,
+.edit-page,
+.hero__facts,
+.crumbs ol,
+td {
+  font-family: var(--typography-p2-default-font-family);
+  font-size: var(--typography-p2-default-font-size);
+  font-weight: var(--typography-p2-default-font-weight);
+  line-height: var(--typography-p2-default-line-height);
+  letter-spacing: var(--typography-p2-default-letter-spacing);
+  text-transform: var(--typography-p2-default-text-case);
+  text-decoration: var(--typography-p2-default-text-decoration);
+}
+
+/* p2-medium */
+.hero__facts strong,
+.rail__label span,
+th,
+.file__label {
+  font-family: var(--typography-p2-medium-font-family);
+  font-size: var(--typography-p2-medium-font-size);
+  font-weight: var(--typography-p2-medium-font-weight);
+  line-height: var(--typography-p2-medium-line-height);
+  letter-spacing: var(--typography-p2-medium-letter-spacing);
+  text-transform: var(--typography-p2-medium-text-case);
+  text-decoration: var(--typography-p2-medium-text-decoration);
+}
+
+/* p2-uppercase: the label over a heading and the small label on a card. */
+.eyebrow,
+.hero__eyebrow,
+.tag {
+  font-family: var(--typography-p2-uppercase-font-family);
+  font-size: var(--typography-p2-uppercase-font-size);
+  font-weight: var(--typography-p2-uppercase-font-weight);
+  line-height: var(--typography-p2-uppercase-line-height);
+  letter-spacing: var(--typography-p2-uppercase-letter-spacing);
+  text-transform: var(--typography-p2-uppercase-text-case);
+  text-decoration: var(--typography-p2-uppercase-text-decoration);
+}
+
+/* p3-default */
+.footer__bottom,
+.footer__utility,
+.file__format {
+  font-family: var(--typography-p3-default-font-family);
+  font-size: var(--typography-p3-default-font-size);
+  font-weight: var(--typography-p3-default-font-weight);
+  line-height: var(--typography-p3-default-line-height);
+  letter-spacing: var(--typography-p3-default-letter-spacing);
+  text-transform: var(--typography-p3-default-text-case);
+  text-decoration: var(--typography-p3-default-text-decoration);
+}
+
+/* p2-interactive: the link role (underlined). An external link keeps it inside a heavier line, such as a stat value. */
+.link--arrow,
+.link--external {
+  font-family: var(--typography-p2-interactive-font-family);
+  font-size: var(--typography-p2-interactive-font-size);
+  font-weight: var(--typography-p2-interactive-font-weight);
+  line-height: var(--typography-p2-interactive-line-height);
+  letter-spacing: var(--typography-p2-interactive-letter-spacing);
+  text-transform: var(--typography-p2-interactive-text-case);
+  text-decoration: var(--typography-p2-interactive-text-decoration);
+}
+
+/* interactive-medium-default: every button, both sizes, the row of in-page links and the nav link in the bar. The role
+   named for navigation items (interactive-large-default, 1rem) wraps the bar to two rows at 64rem, so the bar keeps this one. */
+.btn,
+.subnav a,
+.masthead__list a:not(.btn) {
+  font-family: var(--typography-interactive-medium-default-font-family);
+  font-size: var(--typography-interactive-medium-default-font-size);
+  font-weight: var(--typography-interactive-medium-default-font-weight);
+  line-height: var(--typography-interactive-medium-default-line-height);
+  letter-spacing: var(--typography-interactive-medium-default-letter-spacing);
+  text-transform: var(--typography-interactive-medium-default-text-case);
+  text-decoration: var(--typography-interactive-medium-default-text-decoration);
+}
+
+/* interactive-large-default: the nav link in the phone panel, and the theme button, a row of that panel. */
+@media (width < 64rem) and (scripting: enabled) {
+  .masthead__list a:not(.btn),
+  .masthead__list .theme-toggle {
+    font-family: var(--typography-interactive-large-default-font-family);
+    font-size: var(--typography-interactive-large-default-font-size);
+    font-weight: var(--typography-interactive-large-default-font-weight);
+    line-height: var(--typography-interactive-large-default-line-height);
+    letter-spacing: var(--typography-interactive-large-default-letter-spacing);
+    text-transform: var(--typography-interactive-large-default-text-case);
+    text-decoration: var(--typography-interactive-large-default-text-decoration);
+  }
+}
+
+/* p2-default: code, commands, file names and the terminal, in the one face. */
+code,
+kbd,
+samp,
+pre,
+.term__screen,
+.chroma,
+.file__name {
+  font-family: var(--typography-p2-default-font-family);
+  font-size: var(--typography-p2-default-font-size);
+  font-weight: var(--typography-p2-default-font-weight);
+  line-height: var(--typography-p2-default-line-height);
+  letter-spacing: var(--typography-p2-default-letter-spacing);
+  text-transform: var(--typography-p2-default-text-case);
+  text-decoration: var(--typography-p2-default-text-decoration);
+}
+
+/* p3-default: the file path in the edit strip. */
+.edit-page__path {
+  font-family: var(--typography-p3-default-font-family);
+  font-size: var(--typography-p3-default-font-size);
+  font-weight: var(--typography-p3-default-font-weight);
+  line-height: var(--typography-p3-default-line-height);
+  letter-spacing: var(--typography-p3-default-letter-spacing);
+  text-transform: var(--typography-p3-default-text-case);
+  text-decoration: var(--typography-p3-default-text-decoration);
+}
+
+/* The hero glyph grid. Plex is proportional, so each glyph sits in a cell of one fixed width (04-hero.css). Size and
+   weight come from the p3 role, and the line height is the cell height. No package token for it: 7 / 6 is the cell
+   height as a line height. Below 48rem the picture is not shown. */
+.hero__poster {
+  font-family: var(--typography-p3-default-font-family);
+  font-size: var(--typography-p3-default-font-size);
+  font-weight: var(--typography-p3-default-font-weight);
+  line-height: calc(7 / 6);
+  letter-spacing: var(--typography-p2-default-letter-spacing);
+}
+
+/* A phone: body text and the links in it one role up, p1-default and p1-interactive (1rem). The 0.875rem of p2 is small
+   to read at arm's length. Small text, labels, tables and buttons keep their roles. */
+@media (width < 48rem) {
+  body {
+    font-family: var(--typography-p1-default-font-family);
+    font-size: var(--typography-p1-default-font-size);
+    font-weight: var(--typography-p1-default-font-weight);
+    line-height: var(--typography-p1-default-line-height);
+    letter-spacing: var(--typography-p1-default-letter-spacing);
+    text-transform: var(--typography-p1-default-text-case);
+    text-decoration: var(--typography-p1-default-text-decoration);
+  }
+  .link--arrow,
+  .link--external {
+    font-family: var(--typography-p1-interactive-font-family);
+    font-size: var(--typography-p1-interactive-font-size);
+    font-weight: var(--typography-p1-interactive-font-weight);
+    line-height: var(--typography-p1-interactive-line-height);
+    letter-spacing: var(--typography-p1-interactive-letter-spacing);
+    text-transform: var(--typography-p1-interactive-text-case);
+    text-decoration: var(--typography-p1-interactive-text-decoration);
+  }
+}
+}
