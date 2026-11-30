@@ -1,19 +1,8 @@
 {{ define "main" }}
 {{ partial "page-head.html" . }}
+{{/* A text page: the row of in-page links on any page with three or more h2 headings (wants-toc.html), the artwork if
+     the front matter names one, then one text column. */}}
+{{ if partial "wants-toc.html" . }}{{ partial "subnav.html" (dict "page" .) }}{{ end }}
 {{ partial "page-art.html" . }}
-<section class="band{{ with .Params.image }}{{ if resources.Get . }} band--after-art{{ end }}{{ end }}">
-  <div class="wrap">
-    {{ if partial "wants-toc.html" . }}
-    <div class="with-toc">
-      <div class="prose" style="max-width:none">{{ .Content }}</div>
-      <nav class="toc" aria-label="On this page">
-        <strong>On this page</strong>
-        {{ .TableOfContents }}
-      </nav>
-    </div>
-    {{ else }}
-    <div class="prose">{{ .Content }}</div>
-    {{ end }}
-  </div>
-</section>
+{{ partial "prose.html" (dict "page" .) }}
 {{ end }}

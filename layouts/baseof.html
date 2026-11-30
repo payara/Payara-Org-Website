@@ -7,6 +7,8 @@
   <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}">
   {{ partial "head-assets.html" . }}
   {{ partial "seo.html" . }}
+  {{/* The dark theme and the script that turns the stored choice on before first paint: theme.html */}}
+  {{ partial "theme.html" (dict "part" "head") }}
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -14,20 +16,23 @@
   {{/* Asking a page for .Paginator CREATES one, which turned every section
        into a paginated list with /page/1/ URLs it never asked for. The pager
        is visible in the address instead: /blog/page/2/. */}}
-  <main id="main">
+  <main id="main"{{ if not .IsHome }} class="inner"{{ end }}>
     {{ block "main" . }}{{ end }}
   </main>
   {{ partial "edit-page.html" . }}
   {{ partial "footer.html" . }}
-  {{/* Two small scripts, both optional: nothing on the page depends on them. */}}
+  {{ partial "copy-button.html" . }}
+  {{/* Small scripts, all optional: nothing on the page depends on them. */}}
   {{ $js := slice "js/nav.js" }}
+  {{/* The home hero's script, only where the hero is. */}}
+  {{ if .IsHome }}{{ $js = $js | append "js/hero.js" }}{{ end }}
   {{/* The same question the layouts ask, so the script is loaded exactly
        where a table of contents is rendered. */}}
-  {{ if partial "wants-toc.html" . }}{{ $js = $js | append "js/toc.js" }}{{ end }}
+  {{ if or (partial "wants-toc.html" .) (.Store.Get "subnav") }}{{ $js = $js | append "js/toc.js" }}{{ end }}
   {{ range $js }}
-    {{ with resources.Get . | minify | fingerprint }}
+    {{ with resources.Get . }}{{ with . | minify | fingerprint }}
   <script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>
-    {{ end }}
+    {{ end }}{{ else }}{{ errorf "baseof.html: script %q is missing from assets/" . }}{{ end }}
   {{ end }}
 </body>
 </html>

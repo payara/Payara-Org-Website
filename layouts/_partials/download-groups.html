@@ -1,27 +1,62 @@
-{{- /* The artifact list, built from data/releases.yaml. `path` carries the
-       literal string VERSION, replaced here, so a release bump is one edit. */ -}}
-{{ $rel := partial "release.html" . }}
-{{ range $rel.groups }}
-<section class="dl-group" id="{{ .id }}">
-  <div class="dl-group__head">
-    <h3>{{ .title }}</h3>
-    <p>{{ .blurb }}</p>
-  </div>
-  <ul class="dl-list">
-    {{ range .artifacts }}
-      {{ $url := printf "%s/%s" $rel.base (replace .path "VERSION" $rel.version) }}
-      <li class="dl-item">
-        <div class="dl-item__text">
-          <div class="dl-item__label">{{ .label }} {{ $rel.version }}</div>
-          <div class="dl-item__note">{{ .note }}</div>
-          <div class="dl-item__file">{{ path.Base $url }}</div>
-        </div>
-        <span class="badge">{{ .format }}</span>
-        <a class="btn btn--primary btn--sm" href="{{ $url }}" {{ partial "link-attrs.html" $url }}>
-          {{ partial "icon.html" "download" }} Download
-        </a>
-      </li>
-    {{ end }}
-  </ul>
-</section>
+{{- /* The artifact list, built from data/releases.yaml through release.html, which works out each file's `url`. The
+       first file of each group is the primary action; the others are secondary.
+
+       The first two groups (server, micro) stand as product cards side by side, the files at the foot of each card.
+       Every other group is a section with its heading over one table in a card.
+
+       Takes a dict:
+
+         page   (required)  the page, passed on to release.html
+         cards  (false)     true prints the cards of the first two groups, false prints the sections of the others */ -}}
+{{ define "_partials/inline/group-files.html" }}
+<ul class="files">
+  {{- $g := .g }}{{ $rel := .rel }}{{ $docs := .docs }}
+  {{ range $i, $a := $g.artifacts }}
+  <li class="file">
+    <div class="file__text">
+      <p class="file__label" id="f-{{ $g.id }}-{{ $i }}">{{ $a.label }} {{ $rel.version }}</p>
+      <p class="file__note">{{ $a.note }}</p>
+    </div>
+    <div class="file__get">
+      {{ partial "button.html" (dict "href" $a.url "label" "Download" "kind" (cond (eq $i 0) "primary" "secondary") "small" (ne $i 0) "icon" "download" "id" (printf "g-%s-%d" $g.id $i) "labelledby" (printf "g-%s-%d f-%s-%d" $g.id $i $g.id $i)) }}
+    </div>
+  </li>
+  {{ end }}
+</ul>
+{{ range $doc := hugo.Data.docs.sections }}{{ if eq $doc.key (index $docs $g.id) }}
+{{ partial "link.html" (dict "href" (printf "%s%s" hugo.Data.docs.base $doc.path) "label" (printf "%s documentation" $g.title) "kind" "arrow") }}
+{{ end }}{{ end }}
 {{ end }}
+{{ define "_partials/inline/group-table.html" }}
+{{- $g := .g }}{{ $rel := .rel }}
+<div class="table-card table-card--stack" tabindex="0" role="region" aria-labelledby="{{ $g.id }}">
+  <table>
+    <tbody>
+      {{ range $i, $a := $g.artifacts }}
+      {{ $file := path.Base $a.url }}
+      <tr>
+        <th scope="row"><p class="file__label" id="f-{{ $g.id }}-{{ $i }}">{{ $a.label }} {{ $rel.version }}</p></th>
+        <td><p class="file__note">{{ $a.note }}</p></td>
+        <td><p class="file__name"><span class="file__stem">{{ index (split $file $rel.version) 0 }}</span><wbr>{{ $rel.version }}{{ index (split $file $rel.version) 1 }}</p></td>
+        <td><span class="file__format">{{ $a.format }}</span></td>
+        <td>{{ partial "button.html" (dict "href" $a.url "label" "Download" "kind" (cond (eq $i 0) "primary" "secondary") "small" true "icon" "download" "id" (printf "g-%s-%d" $g.id $i) "labelledby" (printf "g-%s-%d f-%s-%d" $g.id $i $g.id $i)) }}</td>
+      </tr>
+      {{ end }}
+    </tbody>
+  </table>
+</div>
+{{ end }}
+{{ $rel := partial "release.html" .page }}
+{{/* The documentation section of each product comes from data/runtimes.yaml. */}}
+{{ $docs := dict }}{{ range hugo.Data.runtimes }}{{ $docs = merge $docs (dict .id .docs) }}{{ end }}
+{{ if .cards }}<div class="grid grid--2">{{ end }}
+{{ range $gi, $g := $rel.groups }}
+{{ if eq (lt $gi 2) $.cards }}
+{{ if $.cards }}
+{{ partial "card.html" (dict "kind" "product" "id" $g.id "logo" $g.id "title" $g.title "text" $g.blurb "inner" (partial "inline/group-files.html" (dict "g" $g "rel" $rel "docs" $docs))) }}
+{{ else }}
+{{ partial "section.html" (dict "tight" true "id" $g.id "title" $g.title "level" 3 "intro" $g.blurb "inner" (partial "inline/group-table.html" (dict "g" $g "rel" $rel))) }}
+{{ end }}
+{{ end }}
+{{ end }}
+{{ if .cards }}</div>{{ end }}

@@ -38,6 +38,6 @@
 {{- end -}}
 {{- $items = $items | append (dict "@type" "ListItem" "position" (add (len $trail) 1) "name" .LinkTitle "item" .Permalink) -}}
 <script type="application/ld+json">
-{{ dict "@context" "https://schema.org" "@type" "BreadcrumbList" "itemListElement" $items | jsonify }}
+{{ dict "@context" "https://schema.org" "@type" "BreadcrumbList" "itemListElement" $items | jsonify | safeJS }}
 </script>
 {{- end -}}

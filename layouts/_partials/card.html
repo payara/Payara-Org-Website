@@ -1,0 +1,61 @@
+{{- /* A card: the page surface, a large radius and one soft shadow. The one place a card is written. The Runtimes
+       product card is the reference. Never put a card in a card.
+
+       Takes a dict:
+
+         kind        (plain)  plain; product (a lockup over a statement, left aligned); link (the whole card is one link,
+                              for a destination); feed (an article published elsewhere, a link too); accent (a ring
+                              marks the card the page recommends); dark (the dark scope, for the one dark card of a page).
+                              Any card given an `href` is a link card, whatever its kind (class card--link)
+         split       (false)  the text on the left and `inner` on the right from 64rem (a dark card for a lead or a close)
+         id          (none)   an id for the card (the anchors #server and #micro)
+         href        (none)   makes the title a link; the whole card follows it. An address with a scheme opens in a new
+                              tab and gets the hidden words and the external mark
+         title       (none)   the heading of the card
+         titleid     (none)   an id for the heading, when a row of links or a label points at it
+         level       (3)      the heading level of the title
+         logo        (none)   a product lockup: server, micro (logo.html); logoalt is its text alternative
+         logoalt     ("")     the lockup's text alternative
+         icon        (none)   a Tabler icon name drawn large over the title
+         tag         (none)   the small label over the title: a source, a kind
+         meta        (none)   a line under the title: a date (HTML passes through)
+         text        (none)   a paragraph
+         points      (none)   a list of short lines (HTML allowed for a code span)
+         inner       (none)   the foot of the card as HTML: buttons, links, files. It sits at the bottom of the card
+         arrow       (false)  an arrow at the foot of a card that is a destination, in the place of `inner`. It is a picture
+                              of the link the title already is, so it is hidden from assistive technology
+
+       Output: <article class="card card--kind"><div class="card__main"> logo, icon, tag, title, meta, text, list </div>
+       [<div class="card__body"> inner </div>] </article>. The caller puts a <li> around it where cards form a list. */ -}}
+{{- $kind := .kind | default "plain" -}}
+{{- $level := .level | default 3 -}}
+{{- $attrs := "" -}}{{- if .href }}{{ $attrs = partial "link-attrs.html" .href }}{{ end -}}
+<article class="card
+  {{- if ne $kind "plain" }} card--{{ $kind }}{{ end }}
+  {{- if and .href (ne $kind "link") }} card--link{{ end }}
+  {{- if .split }} card--split{{ end }}
+  {{- if eq $kind "dark" }} theme-payaraCommunityDark{{ end }}"
+  {{- with .id }} id="{{ . }}"{{ end }}>
+  {{- if or .logo .icon .tag .title .meta .text .points }}
+  <div class="card__main">
+    {{- with .logo }}{{ partial "logo.html" (dict "name" . "height" "product" "alt" $.logoalt) }}{{ end }}
+    {{- with .icon }}{{ partial "icon.html" (dict "name" . "size" "xl") }}{{ end }}
+    {{- with .tag }}<p class="tag">{{ . }}</p>{{ end }}
+    {{- with .title }}
+    <h{{ $level }} class="card__title"{{ with $.titleid }} id="{{ . }}"{{ end }}>
+      {{- if $.href }}<a class="card__link" href="{{ $.href }}" {{ $attrs }}>{{ . }}
+        {{- if ne (string $attrs) "" }}{{ partial "new-tab-note.html" . }}{{ partial "icon.html" "external-link" }}{{ end -}}
+      </a>{{ else }}{{ . }}{{ end -}}
+    </h{{ $level }}>
+    {{- end }}
+    {{- with .meta }}<p class="card__meta">{{ . }}</p>{{ end }}
+    {{- with .text }}<p class="card__text">{{ . }}</p>{{ end }}
+    {{- with .points }}<ul class="list">{{ range . }}<li>{{ . | safeHTML }}</li>{{ end }}</ul>{{ end }}
+  </div>
+  {{- end }}
+  {{- with .inner }}
+  <div class="card__body">{{ . }}</div>
+  {{- else }}{{ if .arrow }}
+  <div class="card__body card__arrow">{{ partial "icon.html" (dict "name" "arrow-right" "size" "m") }}</div>
+  {{- end }}{{ end }}
+</article>

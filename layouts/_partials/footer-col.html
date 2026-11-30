@@ -1,0 +1,18 @@
+{{- /* One link column of the footer: a heading over a list of links.
+
+       Takes a dict:
+
+         title  (required)  the column heading, an h2
+         items  (required)  a list of dicts with `url` (a site path or an address) and `label`
+
+       Output: <div class="footer__col"><h2>…</h2><ul><li><a>…</a></li>…</ul></div>. An address with a scheme opens in
+       a new tab (link-attrs.html adds target and rel); the hidden words "(opens in a new tab)" follow its label. */ -}}
+<div class="footer__col">
+  <h2>{{ .title }}</h2>
+  <ul>
+    {{- range .items }}
+    {{- $attrs := partial "link-attrs.html" .url }}
+    <li><a href="{{ .url }}" {{ $attrs }}>{{ .label }}{{ if ne (string $attrs) "" }}{{ partial "new-tab-note.html" . }}{{ end }}</a></li>
+    {{- end }}
+  </ul>
+</div>

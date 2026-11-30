@@ -1,0 +1,14 @@
+{{- /* A code block for a command or a short output written in a template. A fenced block in Markdown gets the same
+       markup from Hugo (markup.highlight.wrapperClass in hugo.toml), so every block looks one way.
+
+       Takes a dict:
+
+         code   (required)  the text, shown as it is
+         navy   (false)     the block stands in a navy section: a wrapper with the light scope and .navy--well paints the
+                            lighter navy, and the block inside carries the dark scope (same pair as section.html)
+
+       Output: <div class="code-block"><pre tabindex="0"><code>…</code></pre></div>, inside <div class="navy navy--well
+       theme-payaraCommunityLight"> when navy. The block is a keyboard scroll region, as Hugo's own highlighted blocks are. */ -}}
+{{- if .navy }}<div class="navy navy--well theme-payaraCommunityLight">{{ end -}}
+<div class="code-block{{ if .navy }} theme-payaraCommunityDark{{ end }}"><pre tabindex="0"><code>{{ .code }}</code></pre></div>
+{{- if .navy }}</div>{{ end -}}

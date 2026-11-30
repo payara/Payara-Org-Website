@@ -1,0 +1,57 @@
+{{- /* A section of a page: one rhythm, an optional ground, an optional heading block, then its content. The one place
+       `<section><div class="wrap">` is written.
+
+       Takes a dict:
+
+         ground       (none)   none (the page surface), quiet (grey), tint (peach) or navy (a dark block, see below)
+         tight        (false)  less air above and below, for sections that belong together
+         center       (false)  the heading and the text stand in the middle of the column (a short text that closes a page)
+         split        (false)  from 64rem the heading block is the left column and `inner` the right one, so a short text
+                               sits beside the card, the table or the facts it introduces. Below that they stack
+         id           (none)   the id of the title heading, an anchor the page can link to. With a title the section is
+                               labelled by it (aria-labelledby). Without a title the id goes on the section itself.
+         labelledby   (none)   id of a heading elsewhere that names the section, when there is no title here
+         eyebrow      (none)   the small label over the title (HTML passes through, a plain string is escaped)
+         title        (none)   the heading
+         href         (none)   makes the title a link. An address with a scheme opens in a new tab and carries the
+                               external-link icon and the hidden words, as a link of the header does
+         intro        (none)   the line under the heading: a string, or a list of strings for several paragraphs
+         level        (2)      the heading level of the title, 2 to 6
+         actions      (none)   the buttons of the section as HTML (button.html output), in a row under the intro
+         inner        (none)   the content, as HTML: a captured partial, never a plain string with markup
+
+       Output: <section class="section [section--ground] [section--tight]"><div class="wrap"> [<div class="section-head">
+       eyebrow, h<level>, intro, [<div class="btn-row"> actions </div>]</div>] inner </div></section>. A navy section is a pair of elements: the section carries .navy and
+       theme-payaraCommunityLight (it paints the light theme's inversed surface, navy in Light and in Dark mode) and its .wrap
+       carries theme-payaraCommunityDark, so text, links and buttons take the dark values with no override. */ -}}
+{{- $ground := .ground | default "none" -}}
+{{- $level := .level | default 2 -}}
+{{- $intro := slice -}}
+{{- with .intro }}{{ if reflect.IsSlice . }}{{ $intro = . }}{{ else }}{{ $intro = slice . }}{{ end }}{{ end -}}
+<section class="section
+  {{- if and (ne $ground "none") (ne $ground "navy") }} section--{{ $ground }}{{ end }}
+  {{- if .tight }} section--tight{{ end }}
+  {{- if .split }} section--split{{ end }}
+  {{- if .center }} section--center{{ end }}
+  {{- if eq $ground "navy" }} navy theme-payaraCommunityLight{{ end }}"
+  {{- if and .id (not .title) }} id="{{ .id }}"{{ end }}
+  {{- if and .id .title }} aria-labelledby="{{ .id }}"{{ else }}{{ with .labelledby }} aria-labelledby="{{ . }}"{{ end }}{{ end }}>
+  <div class="wrap{{ if eq $ground "navy" }} theme-payaraCommunityDark{{ end }}">
+    {{- if or .eyebrow .title $intro .actions }}
+    <div class="section-head">
+      {{- with .eyebrow }}<p class="eyebrow">{{ . }}</p>{{ end }}
+      {{- with .title }}<h{{ $level }}{{ with $.id }} id="{{ . }}"{{ end }}>
+        {{- if $.href -}}
+          {{- $attrs := partial "link-attrs.html" $.href -}}
+          <a class="section-head__link" href="{{ $.href }}" {{ $attrs }}>{{ . }}{{ if ne (string $attrs) "" }}{{ partial "icon.html" "external-link" }}{{ partial "new-tab-note.html" . }}{{ end }}</a>
+        {{- else }}{{ . }}{{ end -}}
+      </h{{ $level }}>{{ end }}
+      {{- range $intro }}<p>{{ . }}</p>{{ end }}
+      {{- with .actions }}<div class="btn-row">{{ . }}</div>{{ end }}
+    </div>
+    {{- end }}
+    {{- with .inner }}
+    {{ . }}
+    {{- end }}
+  </div>
+</section>

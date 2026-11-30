@@ -1,0 +1,30 @@
+{{- /* A button that is a link. The one place `<a class="btn">` is written.
+
+       Takes a dict:
+
+         href        (required)   the address; a site path comes through site-url.html or relURL in the caller
+         label       (required)   the text
+         kind        (secondary)  primary or secondary
+         small       (false)      the small size, --size-selectable-s instead of --size-selectable-m
+         icon        (none)       none, download (before the label), external or arrow (after it)
+         id          (none)       an id for the link
+         labelledby  (none)       space-separated ids for aria-labelledby, when the visible label is not the whole name
+         title       (none)       a title attribute
+
+       An address with a scheme opens in a new tab: link-attrs.html adds target and rel, and the hidden words
+       "(opens in a new tab)" follow the label. A button that does something else than navigate is a <button class="btn
+       btn--secondary btn--small"> written by hand in its own partial (the menu toggle, the pause control). */ -}}
+{{- $kind := .kind | default "secondary" -}}
+{{- $icon := .icon | default "none" -}}
+{{- $attrs := partial "link-attrs.html" .href -}}
+{{- $external := ne (string $attrs) "" -}}
+<a class="btn btn--{{ $kind }}{{ if .small }} btn--small{{ end }}" href="{{ .href }}" {{ $attrs }}
+  {{- with .id }} id="{{ . }}"{{ end }}
+  {{- with .labelledby }} aria-labelledby="{{ . }}"{{ end }}
+  {{- with .title }} title="{{ . }}"{{ end }}>
+  {{- if eq $icon "download" }}{{ partial "icon.html" "download" }}{{ end -}}
+  {{ .label }}
+  {{- if $external }}{{ partial "new-tab-note.html" . }}{{ end -}}
+  {{- if eq $icon "external" }}{{ partial "icon.html" "external-link" }}{{ end -}}
+  {{- if eq $icon "arrow" }}{{ partial "icon.html" "arrow-right" }}{{ end -}}
+</a>{{- "" -}}

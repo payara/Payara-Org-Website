@@ -1,7 +1,45 @@
-{{/* One stylesheet, concatenated in load order, minified and fingerprinted. */}}
-{{ $files := slice "css/00-fonts.css" "css/01-tokens.css" "css/02-base.css" "css/03-chrome.css" "css/04-hero.css" "css/05-components.css" "css/06-code.css" }}
-{{ $sheets := slice }}
-{{ range $files }}
+{{/* One stylesheet, concatenated in load order, minified and fingerprinted.
+
+     The design system theme comes first (copied into assets/ds/ by scripts/refresh-theme.mjs): the light theme, the
+     same theme again with phone values wrapped in a media query at the 48rem breakpoint, the light and the dark theme
+     each scoped to a class (the dark blocks and the hero, the page heads), and the font registration. The site's own sheets follow and only read its tokens. */}}
+{{/* The layer order is declared here, once, and first. Every rule of every sheet sits in one of these layers, in
+     the order of the files: ds (the theme), type, base, chrome, hero, components. A later layer wins over an
+     earlier one whatever the selectors, so the theme's tokens are only ever read, never overridden. */}}
+{{ $sheets := slice (resources.FromString "css/layers.css" "@layer ds, type, base, chrome, hero, components;") }}
+
+{{/* The theme and the font registration are copies of the design system files: they are wrapped in the ds layer
+     here instead of being edited. */}}
+{{ with resources.Get "ds/payaraCommunityLight.css" }}
+  {{ $sheets = $sheets | append (printf "@layer ds {\n%s\n}" .Content | resources.FromString "ds/payaraCommunityLight.layered.css") }}
+{{ else }}{{ warnf "theme sheet is missing from assets/ds/" }}{{ end }}
+{{ with resources.Get "ds/payaraCommunityLight_mobile.css" }}
+  {{ $sheets = $sheets | append (printf "@layer ds {\n@media (width < 48rem) {\n%s\n}\n}" .Content | resources.FromString "ds/payaraCommunityLight_mobile.layered.css") }}
+{{ else }}{{ warnf "phone theme sheet is missing from assets/ds/" }}{{ end }}
+{{ with resources.Get "ds/payaraCommunityLight.scoped.css" }}
+  {{ $sheets = $sheets | append (printf "@layer ds {\n%s\n}" .Content | resources.FromString "ds/payaraCommunityLight.scoped.layered.css") }}
+{{ else }}{{ warnf "scoped light theme sheet is missing from assets/ds/" }}{{ end }}
+{{ with resources.Get "ds/payaraCommunityLight_mobile.scoped.css" }}
+  {{ $sheets = $sheets | append (printf "@layer ds {\n@media (width < 48rem) {\n%s\n}\n}" .Content | resources.FromString "ds/payaraCommunityLight_mobile.scoped.layered.css") }}
+{{ else }}{{ warnf "scoped phone light theme sheet is missing from assets/ds/" }}{{ end }}
+{{ range slice "ds/payaraCommunityDark.scoped.css" "ds/fonts.css" }}
+  {{ with resources.Get . }}
+    {{ $sheets = $sheets | append (printf "@layer ds {\n%s\n}" .Content | resources.FromString (printf "%s.layered.css" .Name)) }}
+  {{ else }}{{ warnf "stylesheet %q is missing from assets/" . }}{{ end }}
+{{ end }}
+
+{{/* The arrow and the external mark of a link are masks. A mask needs a URL, and the SVG files live in assets/icons/,
+     which is not published, so each one is inlined as a custom property, from the same file icon.html reads. */}}
+{{ $marks := slice }}
+{{ range slice "arrow-right" "external-link" }}
+  {{ $name := . }}
+  {{ with resources.Get (printf "icons/%s.svg" $name) }}
+    {{ $marks = $marks | append (printf "--icon-%s: url(\"data:image/svg+xml;base64,%s\");" $name (.Content | base64Encode)) }}
+  {{ else }}{{ errorf "icon %q is missing from assets/icons/" $name }}{{ end }}
+{{ end }}
+{{ $sheets = $sheets | append (printf "@layer base {\n:root { %s }\n}" (delimit $marks " ") | resources.FromString "css/icons.generated.css") }}
+
+{{ range slice "css/02-type.css" "css/02-base.css" "css/03-chrome.css" "css/04-hero.css" "css/05-components.css" "css/06-code.css" }}
   {{ with resources.Get . }}
     {{ $sheets = $sheets | append . }}
   {{ else }}
@@ -11,9 +49,8 @@
 {{ with $sheets | resources.Concat "css/payara.css" | minify | fingerprint }}
 <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
 {{ end }}
-<link rel="preload" href="{{ "fonts/mulish-normal-latin.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ "fonts/ibm-plex-sans-variable-latin-normal.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
 {{ with resources.Get "img/logo/Payara_Community_Icon.png" }}
   {{ with .Resize "180x png" }}<link rel="icon" href="{{ .RelPermalink }}" type="image/png">{{ end }}
   {{ with .Resize "180x png" }}<link rel="apple-touch-icon" href="{{ .RelPermalink }}">{{ end }}
 {{ end }}
-<meta name="theme-color" content="#162241">

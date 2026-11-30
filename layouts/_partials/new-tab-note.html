@@ -1,0 +1,9 @@
+{{- /* The words a screen reader hears after a link that opens in a new tab. The one place they are written.
+
+       Takes nothing (pass the page or `.`; it is not read).
+
+       Output: <span class="visually-hidden"> (opens in a new tab)</span>. Put it inside the link, after the label, for
+       every link whose attributes come from link-attrs.html as `target="_blank"`. button.html, link.html, card.html and
+       footer-col.html call it; so does any template that writes a link by hand. The file ends without a line break: one
+       inside the link made the minifier drop the space after the link, and the icon touched the next word. */ -}}
+<span class="visually-hidden"> (opens in a new tab)</span>{{- "" -}}

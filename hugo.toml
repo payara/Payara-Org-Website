@@ -30,6 +30,7 @@ disableKinds = ["taxonomy", "term"]
   unsafe = true            # brand SVG and a few inline spans live in content
 [markup.highlight]
   noClasses = false
+  wrapperClass = "code-block"   # the one code block component (code-block.html, .code-block)
   style = "github"
   tabWidth = 2
 [markup.tableOfContents]
@@ -39,8 +40,6 @@ disableKinds = ["taxonomy", "term"]
 [params]
   description = "Payara Community is a free, open source runtime for Jakarta EE and MicroProfile applications. Monthly releases, no registration, no license key."
   # Everything about the current release lives in data/releases.yaml.
-  # Font stack: the licensed brand face first, self-hosted Mulish as the public fallback.
-  brandFontNote = "Avenir Next LT Pro is licensed; drop the woff2 files in static/fonts/ and it takes over automatically."
   # Fallback image for a shared link, when neither the page nor its section
   # names one. A lockup-on-gradient banner is right here and wrong at the top
   # of a page, where the masthead already shows the logo.

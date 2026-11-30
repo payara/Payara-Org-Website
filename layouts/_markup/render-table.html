@@ -1,17 +1,29 @@
-{{- /* Markdown tables, wrapped in their own scroll container.
+{{- /* Markdown tables, in the shared table card (.table-card).
 
-       Goldmark emits a bare <table>, and a table's minimum width is its
-       content's — so one cell holding a long path made the whole page scroll
-       sideways on a phone. `display: block; overflow: auto` on the table
-       itself would fix the scrolling and destroy the column alignment, so the
-       wrapper is the only place the overflow can live. */ -}}
-<div class="table-wrap">
+       Goldmark emits a bare <table>, and a table's minimum width is its content's, so one cell holding a long path made
+       the whole page scroll sideways on a phone. The card scrolls inside itself, and a region that scrolls has to be
+       reachable from the keyboard: role="region", tabindex="0" and a name. The name is the nearest heading above the
+       table (its id is the one Hugo gives the heading); a table with no heading above it is named by its page. */ -}}
+{{- $label := printf "%s, table %d" .Page.LinkTitle (add .Ordinal 1) -}}
+{{- $heading := "" -}}
+{{- /* The first cell is looked up in the source as plain text. A cell that holds markup is not found that way, and
+       then the table keeps the plain label, so a table is never named by a heading it does not stand under. */ -}}
+{{- with index .TBody 0 }}{{ with index . 0 -}}
+  {{- $needle := printf "| %s" (plainify .Text) -}}
+  {{- if strings.Contains $.Page.RawContent $needle -}}
+    {{- $before := index (split $.Page.RawContent $needle) 0 -}}
+    {{- with last 1 (findRESubmatch `(?m)^#{2,6}[ \t]+(.+?)[ \t]*$` $before) -}}
+      {{- $heading = anchorize (plainify (index (index . 0) 1)) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end }}{{ end -}}
+<div class="table-card" role="region" tabindex="0" {{ if $heading }}aria-labelledby="{{ $heading }}"{{ else }}aria-label="{{ $label }}"{{ end }}>
   <table>
     <thead>
       {{- range .THead }}
       <tr>
         {{- range . }}
-        <th{{ with .Alignment }}{{ if ne . "left" }} style="text-align: {{ . }}"{{ end }}{{ end }}>{{ .Text }}</th>
+        <th{{ with .Alignment }}{{ if ne . "left" }} data-align="{{ . }}"{{ end }}{{ end }}>{{ .Text }}</th>
         {{- end }}
       </tr>
       {{- end }}
@@ -20,7 +32,7 @@
       {{- range .TBody }}
       <tr>
         {{- range . }}
-        <td{{ with .Alignment }}{{ if ne . "left" }} style="text-align: {{ . }}"{{ end }}{{ end }}>{{ .Text }}</td>
+        <td{{ with .Alignment }}{{ if ne . "left" }} data-align="{{ . }}"{{ end }}{{ end }}>{{ .Text }}</td>
         {{- end }}
       </tr>
       {{- end }}
