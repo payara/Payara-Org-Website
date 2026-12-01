@@ -29,7 +29,9 @@ test.describe('table of contents', () => {
     // correct behaviour and looked like a bug.
     await page.evaluate(() => {
       const h = document.getElementById('the-payara-foundation');
-      window.scrollTo({ top: h.getBoundingClientRect().top + window.scrollY - 100, behavior: 'instant' });
+      // Just above the reading line, so the section after it is still below the line however short this one is.
+      const line = window.innerHeight / 3;
+      window.scrollTo({ top: h.getBoundingClientRect().top + window.scrollY - (line - 10), behavior: 'instant' });
     });
     await expect(toc.locator('a[aria-current]')).toHaveText(/^The Payara Foundation$/i);
 
