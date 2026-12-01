@@ -2,7 +2,7 @@
        light page and dark on a dark one, as the header does. The lockup is the colour one, and its white twin shows in dark mode.
 
        Takes the page as its context. Reads data/footer.yaml (link keys and labels), data/links.yaml (the addresses),
-       data/legal.yaml (the trademark sentence) and the menus footer_product, footer_learn, footer_community. */ -}}
+       data/legal.yaml (the trademark sentences) and the menus footer_product, footer_learn, footer_community. */ -}}
 {{ $links := hugo.Data.links }}
 {{ $data := hugo.Data.footer }}
 <footer class="footer">
@@ -35,16 +35,13 @@
            pages people actually want. */}}
       <ul class="footer__utility">
         {{- range $data.utility }}
-        {{- $url := index $links .key }}
+        {{- $url := partial "site-url.html" (index $links .key) }}
         {{- $attrs := partial "link-attrs.html" $url }}
         <li><a href="{{ $url }}" {{ $attrs }}>{{ .label }}{{ if ne (string $attrs) "" }}{{ partial "new-tab-note.html" . }}{{ end }}</a></li>
         {{- end }}
         <li><a href="{{ "llms.txt" | relURL }}" target="_blank" rel="noopener">llms.txt{{ partial "new-tab-note.html" . }}</a></li>
-        {{/* The steward ends the row of the utility links. The legal text under it runs the full width. */}}
-        {{- $steward := index $links $data.steward.key }}
-        <li class="footer__steward"><a href="{{ $steward }}" {{ partial "link-attrs.html" $steward }}>{{ $data.steward.label }}{{ partial "new-tab-note.html" . }}</a></li>
       </ul>
-      <p>© {{ now.Year }} Azul Systems, Inc. {{ partial "legal.html" "trademarks" }}</p>
+      <p>© {{ now.Year }} Payara Foundation. {{ partial "legal.html" "trademarks" }}</p>
     </div>
   </div>
 </footer>

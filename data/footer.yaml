@@ -13,10 +13,7 @@ social:
   - { key: linkedin, icon: brand-linkedin, label: "Payara on LinkedIn" }
   - { key: youtube, icon: brand-youtube, label: "Payara on YouTube" }
 
-# Beside the legal text, not in a column.
+# Beside the legal text, not in a column. Both are pages of this site (/terms-of-use/, /privacy-policy/).
 utility:
   - { key: termsOfUse, label: "Terms of Use" }
   - { key: privacyPolicy, label: "Privacy Policy" }
-
-# The steward credit at the end of the legal row.
-steward: { key: azul, label: "Stewarded by Azul" }

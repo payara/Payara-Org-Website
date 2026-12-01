@@ -1,8 +1,8 @@
 ---
 title: "About the project"
 eyebrow: "The people behind Payara Community"
-lede: "Payara Community is open source, developed in public, and stewarded by Azul since December 2025."
-description: "The story of the Payara Community project, the Payara Foundation, and Azul's stewardship since December 2025."
+lede: "Payara Community is run by Payara Foundation, it is open source and developed in public."
+description: "The story of the Payara Community project and the Payara Foundation behind it."
 ---
 
 Payara Server began as a fork of GlassFish Server Open Source Edition, launched
@@ -27,23 +27,8 @@ releases, so you can test them early and tell us what you find.
 
 The Payara Foundation was set up as a not-for-profit whose purpose was to keep
 the Community Project developed and maintained as open source software, for the
-benefit of the people using it. That commitment carried into Azul's
-stewardship: the Community Project stays open source, stays public, and stays
-free to use.
-
-## Azul
-
-In December 2025, [Azul acquired Payara](https://www.enterprisetimes.co.uk/2025/12/12/azul-acquires-payara-to-strengthen-java-leadership/),
-bringing it together with Azul's Java runtimes. Azul describes itself as the
-only company 100% focused on Java, so the runtime underneath and the server on
-top are now looked after by the same company.
-
-Here is how it works for Payara Community today:
-
-- The source is on GitHub, under open source licenses.
-- Releases are monthly and free.
-- The documentation lives at [docs.azul.com/payara-community]({{% link "docs" %}}).
-- For production, the supported builds are [Azul Payara Server]({{% link "azulPayara" %}}) and [Azul Payara Micro]({{% link "azulPayaraMicro" %}}).
+benefit of the people using it. That commitment continues: Payara
+Community stays open source, stays public, and stays free to use.
 
 ## Licensing
 

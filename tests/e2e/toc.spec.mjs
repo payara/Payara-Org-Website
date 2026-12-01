@@ -28,10 +28,10 @@ test.describe('table of contents', () => {
     // reading line. The mark then sat on the previous section, which is
     // correct behaviour and looked like a bug.
     await page.evaluate(() => {
-      const h = document.getElementById('azul');
+      const h = document.getElementById('licensing');
       window.scrollTo({ top: h.getBoundingClientRect().top + window.scrollY - 100, behavior: 'instant' });
     });
-    await expect(toc.locator('a[aria-current]')).toHaveText(/^Azul$/i);
+    await expect(toc.locator('a[aria-current]')).toHaveText(/^Licensing$/i);
 
     // Exactly one entry is ever marked.
     await expect(toc.locator('a[aria-current]')).toHaveCount(1);
@@ -44,7 +44,7 @@ test.describe('table of contents', () => {
 
   test('a page gets one when its content has three sections, and the section pages always do',
     async ({ page }) => {
-      // The rule, checked against the pages it applies to. /about/ has six
+      // The rule, checked against the pages it applies to. /about/ has five
       // content sections and gets one.
       await page.goto('about/');
       await expect(page.locator('.toc'), '/about/ should have a TOC').toBeVisible();

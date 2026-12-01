@@ -162,8 +162,6 @@
   flex-wrap: wrap;
   gap: var(--space-container-inside-s) var(--space-container-inside-m);
 }
-/* The steward link ends the row. On a narrow screen it wraps and starts a row of its own. */
-.footer__steward { margin-inline-start: auto; }
 /* Touch sizes, below 64rem: a link of the footer is a row 3rem tall (--size-selectable-m), so the gap between rows goes,
    and a social mark is as large. */
 @media (width < 64rem) {

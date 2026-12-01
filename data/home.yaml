@@ -11,7 +11,7 @@ start:
 docs:
   eyebrow: "Documentation"
   title: "Find your way around the docs"
-  intro: "The documentation lives at docs.azul.com and covers Payara Server and Payara Micro, the Jakarta EE and MicroProfile APIs, and the surrounding tooling."
+  intro: "The documentation covers Payara Server and Payara Micro, the Jakarta EE and MicroProfile APIs, and the surrounding tooling."
 community:
   eyebrow: "Community"
   title: "Built in the open, with the people who run it"

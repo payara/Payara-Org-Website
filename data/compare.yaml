@@ -26,7 +26,7 @@
   points:
     - "A multi-phase lifecycle per major release (Full, Extended and Lifetime Support) that you can plan against"
     - "Patches and CVE fixes without a version jump"
-    - "Standard or Premium support with guaranteed critical-incident response from Azul's Java engineers"
+    - "Standard or Premium support with guaranteed critical-incident response"
   actions:
     - label: "Azul Payara Server"
       link: "azulPayara"
@@ -35,5 +35,5 @@
       link: "azulPayaraMicro"
       icon: "external"
   more:
-    label: "Compare in full on azul.com"
+    label: "Compare in full"
     link: "azulPayara"

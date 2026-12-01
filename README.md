@@ -109,7 +109,8 @@ Navigation is in `hugo.toml` under `[menus]` — `main` for the header, and
 
 ## Content
 
-The site has five pages: Home, Downloads, Runtimes, About and Blog. Everything
+The site has five pages: Home, Downloads, Runtimes, About and Blog, plus the two
+legal pages (Terms of Use and Privacy Policy) that only the footer links to. Everything
 else that used to be a page is a link out (documentation, GitHub, Docker Hub,
 azul.com) or a redirect.
 
@@ -119,7 +120,9 @@ content/
 ├── _content.gotmpl              builds the redirect pages from data/redirects.yaml
 ├── downloads/_index.md          the artifacts, plus Docker images and Maven and Gradle
 ├── runtimes/_index.md           Payara Server Community and Payara Micro Community
-├── about.md                     project, Foundation, Azul stewardship
+├── terms-of-use.md              legal page, linked from the footer only
+├── privacy-policy.md            legal page, linked from the footer only
+├── about.md                     project and the Payara Foundation
 ├── blog/_index.md               the Foojay feed (data/foojay.json)
 └── 404.md
 ```

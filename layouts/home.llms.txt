@@ -14,7 +14,7 @@
 > {{ site.Params.description }} The current release is {{ $rel.version }} ({{ dateFormat "2 January 2006" $rel.date }}), built on Jakarta EE 11 and MicroProfile 7.1, and it runs on {{ $rel.javaVersions }}.
 
 Payara Community is the free, open source edition of Payara, developed in
-public on GitHub and stewarded by Azul since December 2025. Releases are
+public on GitHub, with the Payara Foundation behind it. Releases are
 monthly and each one supersedes the last: a version number is a date, so
 {{ $rel.version }} is month {{ index (split $rel.version ".") 2 }} of {{ index (split $rel.version ".") 1 }}. There is no patch stream — a fix ships in
 the following month's release. Anything that needs a fixed version supported for
