@@ -41,7 +41,7 @@ test.describe('table of contents', () => {
     // At the very bottom the last section wins, even though its heading is
     // only just above the reading line.
     await page.keyboard.press('End');
-    await expect(toc.locator('a[aria-current]')).toHaveText(/This website/i);
+    await expect(toc.locator('a[aria-current]')).toHaveText(/^Trademarks$/i);
   });
 
   test('a page gets one when its content has three sections, and the section pages always do',
