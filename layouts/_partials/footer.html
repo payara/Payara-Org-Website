@@ -10,7 +10,7 @@
     <div class="footer__top">
       <div class="footer__brand">
         {{ partial "logo.html" (dict "name" "community" "height" "footer" "alt" site.Title) }}
-        <p>Payara Community is the open source Jakarta EE and MicroProfile runtime. Release early, release often, and everything the community builds stays open.</p>
+        <p>Payara Community is an open source Jakarta EE and MicroProfile runtime. Release early, release often, and everything the community builds stays open.</p>
         <div class="footer__social">
           {{- range $data.social }}
           <a href="{{ index $links .key }}" rel="me noopener" target="_blank">{{ partial "icon.html" .icon }}<span class="visually-hidden">{{ .label }}</span>{{ partial "new-tab-note.html" . }}</a>

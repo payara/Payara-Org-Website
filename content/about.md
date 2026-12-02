@@ -39,9 +39,3 @@ Exception. There is no registration and no license key.
 ## Trademarks
 
 {{% legal "trademarks" %}}
-
-## This website
-
-This site is built with [Hugo](https://gohugo.io/) and published from a public
-repository. Corrections to it are as welcome as corrections to the code — see
-[Contribute]({{% link "contributing" %}}).
