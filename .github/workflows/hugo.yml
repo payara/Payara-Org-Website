@@ -76,7 +76,7 @@ jobs:
           args: >-
             --no-progress --max-retries 3 --accept 200..=299,429
             --scheme https --base-url https://internal.invalid/
-            --exclude '^https://internal\.invalid/' --exclude 'stackoverflow\.com' --exclude 'mvnrepository\.com'
+            --exclude '^https://internal\.invalid/' --exclude 'stackoverflow\.com' --exclude 'mvnrepository\.com' --exclude 'youtube\.com/user/payarafish'
             --exclude '^${{ steps.pages.outputs.base_url }}/'
             './public/**/*.html'
           fail: true
