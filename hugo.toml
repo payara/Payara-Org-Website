@@ -41,9 +41,9 @@ disableKinds = ["taxonomy", "term"]
   description = "Payara Community is a free, open source runtime for Jakarta EE and MicroProfile applications. Monthly releases, no registration, no license key."
   # Everything about the current release lives in data/releases.yaml.
   # Fallback image for a shared link, when neither the page nor its section
-  # names one. A lockup-on-gradient banner is right here and wrong at the top
-  # of a page, where the masthead already shows the logo.
-  socialImage = "artwork/page_header_1.jpg"
+  # names one. The fish sits in the middle 630px of a 1200x630 white canvas, so
+  # a platform that crops the card to a square still shows all of it.
+  socialImage = "artwork/social_logo.jpg"
   # Where "Edit it on GitHub" points. The branch is the one Pages deploys from,
   # so an edit made through that link is an edit to what the site serves.
   repo = "https://github.com/payara/Payara-Org-Website"

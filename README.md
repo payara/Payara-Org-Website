@@ -379,8 +379,9 @@ the site does not own. That is not an oversight, it is what they are for:
 
 | File | Where |
 | --- | --- |
-| `payara_community_release.jpg` | The generic new-release image: the social card for the home and downloads pages, and nothing on the page itself |
-| `page_header_1.jpg` | `params.socialImage` — the site-wide social card |
+| `social_logo.jpg` | The social card (`params.socialImage`, and the release artwork of the home and downloads pages): the fish alone, centred on white, kept inside the middle 630px so a square crop does not cut it |
+| `payara_community_release.jpg` | The generic new-release banner. Unused on the site now; for announcements elsewhere |
+| `page_header_1.jpg` | Unused: the orange lockup banner, formerly the social card |
 | `page_header_2.jpg` | The band under the head on both container pages |
 | `page_header_3/4.jpg` | Unused: 548px versions of 1 and 2, and Hugo resizes from the large ones |
 | `email_header_1/2.jpg` | Unused on the site: they are email banners |
