@@ -94,6 +94,7 @@ releases:
       printed to the log, fixes restart-deployment-group leaving instances not
       running, and updates the Docker JDKs to 25.0.5.1 and 21.0.13.1. One
       improvement was contributed by the community.
+    blogPost: "https://foojay.io/today/the-new-payara-community-website-is-live-december-2026-release/"
     artwork: "artwork/social_logo.jpg"
     javaVersions: "Java 21 and Java 25"
     dockerJdk: "jdk25"
