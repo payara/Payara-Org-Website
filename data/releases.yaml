@@ -73,6 +73,34 @@ groups:
         format: zip
 
 releases:
+  - version: "7.2026.12"
+    sortKey: "2026-12"
+    month: "Dec 2026"
+    specs: "Jakarta EE 11 · MicroProfile 7.1"
+    highlight: "HTTP/2 denial-of-service and path traversal fixes"
+    counts:
+      security: 5
+      bugs: 3
+      improvements: 1
+      upgrades: 11
+    date: 2026-12-09
+    name: "December 2026"
+    headline: "HTTP/2 denial-of-service and path traversal fixes"
+    summary: >-
+      The December 2026 release closes five security issues: two HTTP/2 denial
+      of service attacks (rapid reset and control frame flood), HTTP/1.1 request
+      smuggling, and path traversal in both Admin REST log viewing and
+      administrative payload upload. It also stops SSH node passwords being
+      printed to the log, fixes restart-deployment-group leaving instances not
+      running, and updates the Docker JDKs to 25.0.5.1 and 21.0.13.1. One
+      improvement was contributed by the community.
+    artwork: "artwork/social_logo.jpg"
+    javaVersions: "Java 21 and Java 25"
+    dockerJdk: "jdk25"
+    certified:
+      - "Jakarta EE 11 Platform"
+      - "Jakarta EE 11 Web Profile"
+      - "MicroProfile 7.1"
   - version: "7.2026.11"
     sortKey: "2026-11"
     month: "Nov 2026"
