@@ -168,10 +168,15 @@
 
 {{/* The current release: its name, headline and summary come from data/releases.yaml. */}}
 {{/* The headline links to the write-up of the release. The three figures are the right column from the split width up. */}}
+{{/* The blog post button first, in the primary colour, when the release has a blogPost; then the release notes button. */}}
+{{ $releaseActions := partial "button.html" (dict "href" $rel.releaseNotes "label" "Release notes" "small" true "icon" "external") }}
+{{ with $rel.blogPost }}
+  {{ $releaseActions = print (partial "button.html" (dict "href" . "label" "Blog post" "kind" "primary" "small" true "icon" "external")) $releaseActions | safeHTML }}
+{{ end }}
 {{ partial "section.html" (dict "split" true
      "eyebrow" (printf "%s release" $rel.name) "title" $rel.headline "href" $rel.blogPost
      "intro" (slice $rel.summary (delimit $rel.certified " · "))
-     "actions" (partial "button.html" (dict "href" $rel.releaseNotes "label" "Release notes" "small" true "icon" "external"))
+     "actions" $releaseActions
      "inner" (partial "inline/home-release.html" (dict "rel" $rel))) }}
 
 {{ partial "section.html" (dict "ground" "quiet" "eyebrow" $t.runtimes.eyebrow "title" $t.runtimes.title "intro" $t.runtimes.intro
